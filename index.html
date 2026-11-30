@@ -1711,8 +1711,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
     // Batch Converter
     function runBatchConvert() {
       const lines = document.getElementById("batchInput").value
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(l => l.trim())
         .filter(Boolean);
       const useUtc = document.getElementById("batchTz").value === "utc";
@@ -1825,7 +1824,6 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
         days -= 1;
       }
       if (days < 0) {
-        // Days in previous month of end date
         const prevMonthDays = useUtc
           ? new Date(Date.UTC(ep.y, ep.m, 0)).getUTCDate()
           : new Date(ep.y, ep.m, 0).getDate();
@@ -2062,11 +2060,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
 
       document.getElementById("batchSampleBtn").addEventListener("click", () => {
         const s = Math.floor(Date.now() / 1000);
-        document.getElementById("batchInput").value = `${s}
-${s * 1000}
-1700000000
-2026-11-30 15:30:00
-2027-01-01`;
+        document.getElementById("batchInput").value = [s, s * 1000, 1700000000, "2026-11-30 15:30:00", "2027-01-01"].join("\n");
         runBatchConvert();
       });
       document.getElementById("batchRunBtn").addEventListener("click", runBatchConvert);
