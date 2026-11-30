@@ -1,1750 +1,2126 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Epoch 변환기 — Unix Timestamp Converter</title>
+  <title>Epoch Converter — Unix Timestamp & Date Difference Utility</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif;
+    }
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // Tailwind configuration for dark mode and typography
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Malgun Gothic"', '"Hiragino Sans"', '"Microsoft YaHei"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Main Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .grid-2 .card {
+      margin-bottom: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Live Clock Banner */
+    .live-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .live-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .live-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+
+    .pulse-dot.paused {
+      background: var(--text-subtle);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .live-epoch {
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .live-sub-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .live-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Inputs & Buttons */
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      font-family: var(--mono);
+      transition: border-color 0.15s;
+    }
+
+    textarea {
+      font-family: var(--mono);
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .date-fields {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .date-fields {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-align: center;
+    }
+
+    .field-group input {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Result Tables / Key-Value Rows */
+    .result-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .result-row:last-child {
+      border-bottom: none;
+    }
+
+    .result-key {
+      color: var(--text-subtle);
+      font-weight: 600;
+      min-width: 115px;
+      flex-shrink: 0;
+    }
+
+    .result-val {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+      flex: 1;
+      text-align: right;
+    }
+
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-mini:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .copy-mini.copied {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .error-msg {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text-subtle);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.mono {
+      font-family: var(--mono);
+    }
+
+    .clickable-code {
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s;
+    }
+
+    .clickable-code:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Highlight Banner for Date Diff */
+    .diff-summary {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .diff-summary-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Code Snippets */
+    .snippet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .snippet-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .snippet-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .snippet-head {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .snippet-body {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: auto;
+      accent-color: var(--primary);
+    }
+
+    .add-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    @media (max-width: 640px) {
+      .add-sub-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 12.5px;
+      margin-top: 24px;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
-
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand / Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shadow-sm shadow-indigo-500/20 shrink-0">
-          <!-- Clock / Terminal Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
-          </svg>
-        </div>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⏱</div>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight" data-i18n="appTitle">
-            Epoch 변환기
-          </h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="appSubtitle">
-            Unix 타임스탬프 및 날짜·시간 변환 도구
-          </p>
+          <div class="brand-title" data-i18n="appTitle">Epoch & Timestamp 변환기</div>
+          <div class="brand-sub" data-i18n="appSub">Unix 시간 변환 · 날짜 차이 계산 · 개발자 코드 레퍼런스</div>
         </div>
       </div>
-
-      <!-- Controls: Language Switcher & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Language Pill Selector -->
-        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" role="group" aria-label="Language Selector">
-          <button type="button" data-lang-btn="ko" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer">한국어</button>
-          <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer">EN</button>
-          <button type="button" data-lang-btn="ja" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer">日本語</button>
-          <button type="button" data-lang-btn="zh" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer">中文</button>
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="ko">한국어</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="ja">日本語</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
         </div>
-
-        <!-- Dark / Light Mode Toggle -->
-        <button
-          id="themeToggleBtn"
-          type="button"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-          aria-label="Toggle dark mode"
-        >
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
-          </svg>
-        </button>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 <span id="themeText">다크 모드</span></button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
+  <main class="container">
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="tab-epoch" role="tab">⚡ <span data-i18n="tabEpoch">Epoch 변환기</span></button>
+      <button class="nav-tab" data-tab="tab-diff" role="tab">📅 <span data-i18n="tabDiff">날짜 차이 계산기</span></button>
+    </nav>
 
-    <!-- 1. HERO CARD: LIVE CURRENT UNIX EPOCH CLOCK -->
-    <section class="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-      <div class="p-5 sm:p-7">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div class="flex items-center gap-2.5">
-            <span id="livePulseDot" class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400" data-i18n="liveClockTitle">
-              현재 Unix Epoch 시간
-            </h2>
-            <span id="liveStatusBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70" data-i18n="statusLive">
-              실시간
-            </span>
+    <!-- ==================== TAB 1: EPOCH CONVERTER ==================== -->
+    <section id="tab-epoch" class="tab-panel active">
+      <!-- Live Clock -->
+      <div class="live-banner">
+        <div class="live-main">
+          <div class="live-label">
+            <span class="pulse-dot" id="liveDot"></span>
+            <span data-i18n="liveTitle">현재 실시간 Unix Epoch 타임스탬프 (초)</span>
           </div>
+          <div class="live-epoch" id="liveEpochSec">0</div>
+          <div class="live-sub-row">
+            <span>ms: <strong id="liveEpochMs">0</strong></span>
+            <span>UTC: <strong id="liveUtc">-</strong></span>
+            <span>Local: <strong id="liveLocal">-</strong></span>
+          </div>
+        </div>
+        <div class="live-actions">
+          <button class="btn btn-primary" id="copyLiveSecBtn" type="button">📋 <span data-i18n="copySec">초(s) 복사</span></button>
+          <button class="btn" id="copyLiveMsBtn" type="button">📋 <span data-i18n="copyMs">밀리초(ms) 복사</span></button>
+          <button class="btn" id="toggleLiveBtn" type="button">⏸ <span id="toggleLiveText" data-i18n="pause">일시정지</span></button>
+        </div>
+      </div>
 
-          <div class="flex items-center gap-2">
-            <!-- Pause / Resume Button -->
-            <button
-              id="pauseResumeBtn"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-            >
-              <svg id="pauseIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"></path>
-              </svg>
-              <svg id="playIcon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5v14l11-7z"></path>
-              </svg>
-              <span id="pauseResumeLabel" data-i18n="btnPause">일시정지</span>
-            </button>
+      <!-- Two-way Converters -->
+      <div class="grid-2">
+        <!-- Timestamp -> Date -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔢 <span data-i18n="tsToDateTitle">타임스탬프 → 날짜 변환</span></div>
+            <span class="badge" id="detectedUnitBadge">Seconds (s)</span>
+          </div>
+          <div class="input-row">
+            <input type="text" id="tsInput" placeholder="1700000000" />
+            <button class="btn" id="tsNowBtn" type="button" data-i18n="now">현재 시간</button>
+            <button class="btn btn-primary" id="tsConvertBtn" type="button" data-i18n="convert">변환</button>
+          </div>
+          <div id="tsResultArea"></div>
+        </div>
 
-            <!-- Copy Current Epoch Seconds Button -->
-            <button
-              id="copyLiveSecBtn"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-sm transition-colors cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-              <span data-i18n="btnCopy">복사</span>
-            </button>
+        <!-- Human Date -> Timestamp -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📆 <span data-i18n="dateToTsTitle">날짜 → 타임스탬프 변환</span></div>
+            <select id="dateToTsTz" style="width: auto; padding: 4px 8px; font-size: 12px; font-family: var(--sans);">
+              <option value="local" data-i18n="tzLocal">로컬 시간 (Local)</option>
+              <option value="utc" data-i18n="tzUtc">UTC / GMT</option>
+            </select>
+          </div>
+          <div class="date-fields">
+            <div class="field-group"><label data-i18n="lblYear">년</label><input type="number" id="d2tYear" /></div>
+            <div class="field-group"><label data-i18n="lblMonth">월</label><input type="number" id="d2tMonth" min="1" max="12" /></div>
+            <div class="field-group"><label data-i18n="lblDay">일</label><input type="number" id="d2tDay" min="1" max="31" /></div>
+            <div class="field-group"><label data-i18n="lblHour">시</label><input type="number" id="d2tHour" min="0" max="23" /></div>
+            <div class="field-group"><label data-i18n="lblMin">분</label><input type="number" id="d2tMin" min="0" max="59" /></div>
+            <div class="field-group"><label data-i18n="lblSec">초</label><input type="number" id="d2tSec" min="0" max="59" /></div>
+          </div>
+          <div class="toolbar-row">
+            <div class="toolbar-group">
+              <button class="btn btn-sm" id="d2tNowBtn" type="button" data-i18n="now">현재 시간</button>
+              <button class="btn btn-sm" id="d2tZeroBtn" type="button">00:00:00</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="d2tConvertBtn" type="button" data-i18n="convert">변환</button>
+          </div>
+          <div id="d2tResultArea"></div>
+        </div>
+      </div>
+
+      <!-- Start & End Reference Table + Duration Breakdown -->
+      <div class="grid-2">
+        <!-- Reference Timestamps -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 <span data-i18n="refTableTitle">주요 시점 시작·종료 기준표</span></div>
+            <select id="refTz" style="width: auto; padding: 4px 8px; font-size: 12px; font-family: var(--sans);">
+              <option value="local" data-i18n="tzLocal">로컬 시간 (Local)</option>
+              <option value="utc" data-i18n="tzUtc">UTC / GMT</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="colPeriod">구분</th>
+                  <th data-i18n="colStart">시작 (00:00:00)</th>
+                  <th data-i18n="colEnd">종료 (23:59:59)</th>
+                </tr>
+              </thead>
+              <tbody id="refTableBody"></tbody>
+            </table>
           </div>
         </div>
 
-        <!-- Main Large Epoch Seconds Display -->
-        <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-6">
-          <div id="liveEpochSec" class="font-mono text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums break-all">
-            0
+        <!-- Seconds to Duration -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⏳ <span data-i18n="durTitle">초(Seconds) 단위 기간 변환기</span></div>
           </div>
-          <span class="text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="unitSecondsSince">
-            초 (1970-01-01 UTC 이후)
-          </span>
+          <div class="input-row">
+            <input type="number" id="durInput" value="90061" min="0" />
+            <button class="btn btn-primary" id="durConvertBtn" type="button" data-i18n="calculate">계산</button>
+          </div>
+          <div class="toolbar-group" style="margin-bottom: 12px;">
+            <button class="btn btn-sm dur-preset" data-sec="3600" type="button">1h (3,600)</button>
+            <button class="btn btn-sm dur-preset" data-sec="86400" type="button">1d (86,400)</button>
+            <button class="btn btn-sm dur-preset" data-sec="604800" type="button">7d (604,800)</button>
+            <button class="btn btn-sm dur-preset" data-sec="2592000" type="button">30d (2,592,000)</button>
+            <button class="btn btn-sm dur-preset" data-sec="31536000" type="button">365d (31,536,000)</button>
+          </div>
+          <div id="durResultArea"></div>
+        </div>
+      </div>
+
+      <!-- Batch Converter -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📑 <span data-i18n="batchTitle">일괄 변환기 (Batch Converter)</span></div>
+          <div class="toolbar-group">
+            <select id="batchTz" style="width: auto; padding: 5px 8px; font-size: 12px; font-family: var(--sans);">
+              <option value="local" data-i18n="tzLocal">로컬 시간 (Local)</option>
+              <option value="utc" data-i18n="tzUtc">UTC / GMT</option>
+            </select>
+            <button class="btn btn-sm" id="batchSampleBtn" type="button" data-i18n="sampleFill">예시 채우기</button>
+            <button class="btn btn-primary btn-sm" id="batchRunBtn" type="button" data-i18n="batchRun">일괄 변환 실행</button>
+          </div>
+        </div>
+        <textarea id="batchInput" data-i18n-placeholder="batchPlaceholder" placeholder="한 줄에 하나씩 타임스탬프(초/밀리초) 또는 날짜 문자열(예: 2026-11-30 15:30:00)을 입력하세요..."></textarea>
+        <div id="batchResultArea" style="margin-top: 12px;"></div>
+      </div>
+
+      <!-- Developer Code Reference -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💻 <span data-i18n="codeTitle">언어별 Epoch 변환 코드 레퍼런스</span></div>
+          <input type="text" id="codeSearch" style="max-width: 240px; font-family: var(--sans);" data-i18n-placeholder="codeSearchPlaceholder" placeholder="언어 검색 (예: Python, Go, SQL)..." />
+        </div>
+        <div class="snippet-grid" id="snippetGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DATE DIFFERENCE CALCULATOR ==================== -->
+    <section id="tab-diff" class="tab-panel">
+      <!-- Date-to-Date Difference -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📐 <span data-i18n="diffTitle">두 날짜 간 정밀 차이 계산</span></div>
+          <div class="toolbar-group">
+            <select id="diffTz" style="width: auto; padding: 5px 9px; font-size: 12.5px; font-family: var(--sans);">
+              <option value="local" data-i18n="tzLocal">로컬 시간 (Local)</option>
+              <option value="utc" data-i18n="tzUtc">UTC / GMT</option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" id="diffIncludeEnd" />
+              <span data-i18n="includeEndDate">종료일 포함 (+1일)</span>
+            </label>
+          </div>
         </div>
 
-        <!-- Secondary Live Metrics Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <!-- Milliseconds -->
-          <div class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-0.5" data-i18n="labelMilliseconds">밀리초 (ms)</div>
-              <div id="liveEpochMs" class="font-mono text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 tabular-nums truncate">0</div>
-            </div>
-            <button id="copyLiveMsBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- UTC Time -->
-          <div class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-0.5" data-i18n="labelUtcTime">UTC / GMT 시간</div>
-              <div id="liveUtcTime" class="font-mono text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 truncate">-</div>
-            </div>
-            <button id="copyLiveUtcBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Local Time -->
-          <div class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-0.5">
-                <span data-i18n="labelLocalTime">로컬 시간</span>
-                <span id="liveTzBadge" class="ml-1 font-mono text-[11px] text-indigo-600 dark:text-indigo-400"></span>
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <!-- Start Date -->
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div class="toolbar-row" style="margin-bottom: 8px;">
+              <strong style="font-size: 13.5px;" data-i18n="startDateLabel">시작 일시 (Start)</strong>
+              <div class="toolbar-group">
+                <button class="btn btn-sm" id="diffStartNowBtn" type="button" data-i18n="now">현재 시간</button>
+                <button class="btn btn-sm" id="diffStartMidnightBtn" type="button">00:00:00</button>
               </div>
-              <div id="liveLocalTime" class="font-mono text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 truncate">-</div>
             </div>
-            <button id="copyLiveLocalBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 & 3. PRIMARY CONVERTERS (TWO-COLUMN GRID ON LARGE SCREENS) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-      <!-- 2. TIMESTAMP TO HUMAN-READABLE DATE CONVERTER -->
-      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="tsToDateTitle">
-              타임스탬프 → 날짜 변환
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="tsToDateDesc">
-              초, 밀리초, 마이크로초, 나노초 단위를 자동으로 감지합니다.
-            </p>
-          </div>
-          <span id="detectedUnitBadge" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
-            -
-          </span>
-        </div>
-
-        <!-- Input Row -->
-        <div class="flex flex-col sm:flex-row gap-2 mb-4">
-          <input
-            id="tsInput"
-            type="text"
-            inputmode="numeric"
-            spellcheck="false"
-            class="flex-1 px-3.5 py-2.5 rounded-xl font-mono text-sm sm:text-base bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
-            placeholder="1700000000"
-          />
-          <button
-            id="useCurrentTsBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shrink-0 cursor-pointer"
-            data-i18n="btnUseCurrent"
-          >
-            현재 시간
-          </button>
-        </div>
-
-        <!-- Error Message Container -->
-        <div id="tsErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs sm:text-sm text-rose-700 dark:text-rose-300"></div>
-
-        <!-- Conversion Results -->
-        <div id="tsResultBox" class="space-y-2.5 flex-1">
-          <!-- GMT / UTC -->
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="resultGmt">GMT / UTC</div>
-              <div id="resTsGmt" class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 break-all">-</div>
+            <div class="date-fields" style="margin-bottom: 0;">
+              <div class="field-group"><label data-i18n="lblYear">년</label><input type="number" id="diffSYear" /></div>
+              <div class="field-group"><label data-i18n="lblMonth">월</label><input type="number" id="diffSMonth" min="1" max="12" /></div>
+              <div class="field-group"><label data-i18n="lblDay">일</label><input type="number" id="diffSDay" min="1" max="31" /></div>
+              <div class="field-group"><label data-i18n="lblHour">시</label><input type="number" id="diffSHour" min="0" max="23" /></div>
+              <div class="field-group"><label data-i18n="lblMin">분</label><input type="number" id="diffSMin" min="0" max="59" /></div>
+              <div class="field-group"><label data-i18n="lblSec">초</label><input type="number" id="diffSSec" min="0" max="59" /></div>
             </div>
-            <button data-copy-target="resTsGmt" type="button" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
           </div>
 
-          <!-- Local Time -->
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span data-i18n="resultLocal">로컬 시간대</span>
-                <span id="resLocalTzInfo" class="ml-1 font-mono text-[11px] text-indigo-600 dark:text-indigo-400"></span>
+          <!-- End Date -->
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div class="toolbar-row" style="margin-bottom: 8px;">
+              <strong style="font-size: 13.5px;" data-i18n="endDateLabel">종료 일시 (End)</strong>
+              <div class="toolbar-group">
+                <button class="btn btn-sm" id="diffEndNowBtn" type="button" data-i18n="now">현재 시간</button>
+                <button class="btn btn-sm" id="diffEndEndDayBtn" type="button">23:59:59</button>
               </div>
-              <div id="resTsLocal" class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 break-all">-</div>
             </div>
-            <button data-copy-target="resTsLocal" type="button" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- ISO 8601 -->
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="resultIso">ISO 8601</div>
-              <div id="resTsIso" class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 break-all">-</div>
-            </div>
-            <button data-copy-target="resTsIso" type="button" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Relative Time -->
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="resultRelative">상대 시간</div>
-              <div id="resTsRelative" class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5 break-all">-</div>
-            </div>
-            <button data-copy-target="resTsRelative" type="button" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. HUMAN-READABLE DATE TO TIMESTAMP CONVERTER -->
-      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6 flex flex-col">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="dateToTsTitle">
-              날짜 → 타임스탬프 변환
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="dateToTsDesc">
-              연·월·일·시·분·초를 입력해 Epoch 타임스탬프로 변환합니다.
-            </p>
-          </div>
-
-          <button
-            id="resetDateNowBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
-            data-i18n="btnResetNow"
-          >
-            현재 시간으로 초기화
-          </button>
-        </div>
-
-        <!-- Timezone Mode Selector -->
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="labelTimezone">기준 시간대</span>
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <button type="button" data-d2t-tz="local" class="d2t-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-i18n="tzLocal">로컬 시간</button>
-            <button type="button" data-d2t-tz="utc" class="d2t-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-i18n="tzUtc">GMT / UTC</button>
-          </div>
-        </div>
-
-        <!-- 6-Field Date/Time Input Grid -->
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-4">
-          <div>
-            <label for="inYear" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="fieldYear">년 (YYYY)</label>
-            <input id="inYear" type="number" class="d2t-input w-full px-2.5 py-2 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="inMonth" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="fieldMonth">월 (MM)</label>
-            <input id="inMonth" type="number" min="1" max="12" class="d2t-input w-full px-2.5 py-2 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="inDay" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="fieldDay">일 (DD)</label>
-            <input id="inDay" type="number" min="1" max="31" class="d2t-input w-full px-2.5 py-2 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="inHour" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="fieldHour">시 (HH)</label>
-            <input id="inHour" type="number" min="0" max="23" class="d2t-input w-full px-2.5 py-2 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="inMinute" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="fieldMinute">분 (MM)</label>
-            <input id="inMinute" type="number" min="0" max="59" class="d2t-input w-full px-2.5 py-2 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="inSecond" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="fieldSecond">초 (SS)</label>
-            <input id="inSecond" type="number" min="0" max="59" class="d2t-input w-full px-2.5 py-2 rounded-xl font-mono text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <!-- Output Results -->
-        <div class="space-y-2.5 flex-1">
-          <!-- Epoch Seconds -->
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-indigo-700 dark:text-indigo-300" data-i18n="resEpochSeconds">Epoch 타임스탬프 (초)</div>
-              <div id="resDateEpochSec" class="font-mono text-base sm:text-lg font-bold text-indigo-950 dark:text-indigo-100 mt-0.5 tabular-nums break-all">-</div>
-            </div>
-            <button data-copy-target="resDateEpochSec" type="button" class="copy-btn p-2 rounded-lg text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Epoch Milliseconds -->
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="resEpochMillis">Epoch 타임스탬프 (밀리초)</div>
-              <div id="resDateEpochMs" class="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 mt-0.5 tabular-nums break-all">-</div>
-            </div>
-            <button data-copy-target="resDateEpochMs" type="button" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Confirmations: GMT & Local -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400" data-i18n="confirmGmt">GMT / UTC 확인</div>
-              <div id="resDateConfirmGmt" class="font-mono text-xs font-medium text-slate-800 dark:text-slate-200 mt-1 break-all">-</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400" data-i18n="confirmLocal">로컬 시간 확인</div>
-              <div id="resDateConfirmLocal" class="font-mono text-xs font-medium text-slate-800 dark:text-slate-200 mt-1 break-all">-</div>
+            <div class="date-fields" style="margin-bottom: 0;">
+              <div class="field-group"><label data-i18n="lblYear">년</label><input type="number" id="diffEYear" /></div>
+              <div class="field-group"><label data-i18n="lblMonth">월</label><input type="number" id="diffEMonth" min="1" max="12" /></div>
+              <div class="field-group"><label data-i18n="lblDay">일</label><input type="number" id="diffEDay" min="1" max="31" /></div>
+              <div class="field-group"><label data-i18n="lblHour">시</label><input type="number" id="diffEHour" min="0" max="23" /></div>
+              <div class="field-group"><label data-i18n="lblMin">분</label><input type="number" id="diffEMin" min="0" max="59" /></div>
+              <div class="field-group"><label data-i18n="lblSec">초</label><input type="number" id="diffESec" min="0" max="59" /></div>
             </div>
           </div>
         </div>
-      </section>
-    </div>
 
-    <!-- 4 & 5. QUICK REFERENCE & DURATION CONVERTER -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- 4. QUICK REFERENCE: START & END TIMESTAMPS -->
-      <section class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="quickRefTitle">
-              주요 기준 타임스탬프
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="quickRefDesc">
-              오늘, 이번 달, 올해의 시작 및 종료 시각 타임스탬프입니다.
-            </p>
-          </div>
-
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <button type="button" data-qref-tz="local" class="qref-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-i18n="tzLocal">로컬 시간</button>
-            <button type="button" data-qref-tz="utc" class="qref-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer" data-i18n="tzUtc">GMT / UTC</button>
-          </div>
+        <div class="toolbar-row">
+          <button class="btn" id="diffSwapBtn" type="button">⇄ <span data-i18n="swapDates">시작 ↔ 종료 바꾸기</span></button>
+          <button class="btn btn-primary" id="diffCalcBtn" type="button" data-i18n="calcDiffBtn">날짜 차이 계산</button>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                <th class="py-2.5 pr-3" data-i18n="colPeriod">구분</th>
-                <th class="py-2.5 px-3" data-i18n="colStart">시작 (Start)</th>
-                <th class="py-2.5 pl-3" data-i18n="colEnd">종료 (End)</th>
-              </tr>
-            </thead>
-            <tbody id="quickRefTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
-              <!-- Populated dynamically by JS -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 5. SECONDS TO DAYS, HOURS, MINUTES & SECONDS CONVERTER -->
-      <section class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6 flex flex-col">
-        <div class="mb-4">
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="durationTitle">
-            초(Seconds) → 일·시·분·초 변환
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="durationDesc">
-            초 단위 기간을 일, 시간, 분, 초로 분해합니다.
-          </p>
-        </div>
-
-        <!-- Input & Quick Presets -->
-        <div class="mb-4">
-          <input
-            id="durationInput"
-            type="number"
-            min="0"
-            value="90061"
-            class="w-full px-3.5 py-2.5 rounded-xl font-mono text-sm sm:text-base bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" data-dur-preset="3600" class="dur-preset-btn px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">3600 (1h)</button>
-            <button type="button" data-dur-preset="86400" class="dur-preset-btn px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">86400 (1d)</button>
-            <button type="button" data-dur-preset="604800" class="dur-preset-btn px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">604800 (7d)</button>
-            <button type="button" data-dur-preset="31536000" class="dur-preset-btn px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">31536000 (365d)</button>
-          </div>
-        </div>
-
-        <!-- Breakdown Tiles -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-center">
-            <div id="durDays" class="font-mono text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">1</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="unitDays">일</div>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-center">
-            <div id="durHours" class="font-mono text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">1</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="unitHours">시간</div>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-center">
-            <div id="durMinutes" class="font-mono text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">1</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="unitMinutes">분</div>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-center">
-            <div id="durSeconds" class="font-mono text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">1</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="unitSeconds">초</div>
-          </div>
-        </div>
-
-        <!-- Formatted Summary -->
-        <div class="mt-auto flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-          <div id="durSummary" class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 break-words">-</div>
-          <button data-copy-target="durSummary" type="button" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer" title="Copy">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-            </svg>
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- 6. BATCH CONVERTER -->
-    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6">
-      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="batchTitle">
-            타임스탬프 일괄 변환기 (Batch Converter)
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="batchDesc">
-            여러 개의 Unix 타임스탬프를 한 줄에 하나씩 붙여넣어 한 번에 변환하세요.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="batchSampleBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
-            data-i18n="btnLoadSample"
-          >
-            예제 불러오기
-          </button>
-          <button
-            id="batchClearBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
-            data-i18n="btnClear"
-          >
-            지우기
-          </button>
-          <button
-            id="batchCopyAllBtn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-sm transition-colors cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-            </svg>
-            <span data-i18n="btnCopyAll">전체 복사</span>
-          </button>
-        </div>
+        <div id="diffResultArea"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Input Textarea -->
-        <div class="lg:col-span-4">
-          <textarea
-            id="batchInput"
-            rows="6"
-            spellcheck="false"
-            class="w-full h-full min-h-[160px] p-3.5 rounded-xl font-mono text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
-            data-i18n-placeholder="batchPlaceholder"
-            placeholder="1700000000&#10;1700000000000&#10;0"
-          ></textarea>
+      <!-- Add / Subtract Time -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">➕➖ <span data-i18n="addSubTitle">날짜 더하기 / 빼기 계산기</span></div>
+          <select id="addSubTz" style="width: auto; padding: 5px 9px; font-size: 12.5px; font-family: var(--sans);">
+            <option value="local" data-i18n="tzLocal">로컬 시간 (Local)</option>
+            <option value="utc" data-i18n="tzUtc">UTC / GMT</option>
+          </select>
         </div>
 
-        <!-- Output Table -->
-        <div class="lg:col-span-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100/70 dark:bg-slate-900/70">
-                <th class="py-2.5 px-3" data-i18n="colInput">입력값</th>
-                <th class="py-2.5 px-3" data-i18n="colGmt">GMT / UTC</th>
-                <th class="py-2.5 px-3" data-i18n="colLocal">로컬 시간</th>
-                <th class="py-2.5 px-3" data-i18n="colIso">ISO 8601</th>
-              </tr>
-            </thead>
-            <tbody id="batchOutputBody" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 font-mono text-xs">
-              <!-- Populated dynamically by JS -->
-            </tbody>
-          </table>
+        <div class="toolbar-row">
+          <strong style="font-size: 13.5px;" data-i18n="baseDateLabel">기준 일시</strong>
+          <div class="toolbar-group">
+            <button class="btn btn-sm" id="addSubNowBtn" type="button" data-i18n="now">현재 시간</button>
+            <select id="addSubOp" style="width: auto; padding: 5px 10px; font-size: 13px; font-family: var(--sans); font-weight: 700;">
+              <option value="add" data-i18n="opAdd">+ 더하기 (Add)</option>
+              <option value="sub" data-i18n="opSub">- 빼기 (Subtract)</option>
+            </select>
+          </div>
         </div>
+
+        <div class="date-fields">
+          <div class="field-group"><label data-i18n="lblYear">년</label><input type="number" id="asYear" /></div>
+          <div class="field-group"><label data-i18n="lblMonth">월</label><input type="number" id="asMonth" min="1" max="12" /></div>
+          <div class="field-group"><label data-i18n="lblDay">일</label><input type="number" id="asDay" min="1" max="31" /></div>
+          <div class="field-group"><label data-i18n="lblHour">시</label><input type="number" id="asHour" min="0" max="23" /></div>
+          <div class="field-group"><label data-i18n="lblMin">분</label><input type="number" id="asMin" min="0" max="59" /></div>
+          <div class="field-group"><label data-i18n="lblSec">초</label><input type="number" id="asSec" min="0" max="59" /></div>
+        </div>
+
+        <div class="add-sub-grid">
+          <div class="field-group"><label data-i18n="unitYears">년</label><input type="number" id="asDeltaYear" value="0" min="0" /></div>
+          <div class="field-group"><label data-i18n="unitMonths">개월</label><input type="number" id="asDeltaMonth" value="0" min="0" /></div>
+          <div class="field-group"><label data-i18n="unitWeeks">주</label><input type="number" id="asDeltaWeek" value="0" min="0" /></div>
+          <div class="field-group"><label data-i18n="unitDays">일</label><input type="number" id="asDeltaDay" value="7" min="0" /></div>
+          <div class="field-group"><label data-i18n="unitHours">시간</label><input type="number" id="asDeltaHour" value="0" min="0" /></div>
+          <div class="field-group"><label data-i18n="unitMinutes">분</label><input type="number" id="asDeltaMin" value="0" min="0" /></div>
+          <div class="field-group"><label data-i18n="unitSeconds">초</label><input type="number" id="asDeltaSec" value="0" min="0" /></div>
+        </div>
+
+        <div class="toolbar-row" style="justify-content: flex-end;">
+          <button class="btn btn-primary" id="addSubCalcBtn" type="button" data-i18n="calcAddSubBtn">결과 날짜 계산</button>
+        </div>
+
+        <div id="addSubResultArea"></div>
       </div>
     </section>
 
-    <!-- 7. DEVELOPER CODE REFERENCE -->
-    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="codeRefTitle">
-            개발자 코드 레퍼런스: 현재 Epoch 시간 구하기
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="codeRefDesc">
-            주요 프로그래밍 언어 및 데이터베이스에서 현재 Unix 타임스탬프를 가져오는 한 줄 코드입니다.
-          </p>
-        </div>
-
-        <!-- Search Input -->
-        <div class="relative w-full sm:w-64">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
-          </svg>
-          <input
-            id="codeSearchInput"
-            type="text"
-            class="w-full pl-9 pr-3.5 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            data-i18n-placeholder="codeSearchPlaceholder"
-            placeholder="언어 검색 (예: Python, Go...)"
-          />
-        </div>
-      </div>
-
-      <!-- Snippets Grid -->
-      <div id="codeRefGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- Populated dynamically by JS -->
-      </div>
-    </section>
-
+    <footer data-i18n="footerNote">
+      모든 시간 계산은 브라우저 로컬 환경에서 즉시 처리되며 외부 서버로 전송되지 않습니다.
+    </footer>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 mt-10 py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <p data-i18n="footerNote">
-        모든 변환은 브라우저에서 100% 로컬로 처리되며 외부 서버로 전송되지 않습니다.
-      </p>
-      <p class="font-mono">
-        Unix Epoch: 1970-01-01T00:00:00Z
-      </p>
-    </div>
-  </footer>
+  <div class="toast" id="toast"></div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div
-    id="toastContainer"
-    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
-    role="status"
-    aria-live="polite"
-  >
-    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow-lg text-xs sm:text-sm font-semibold">
-      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-      </svg>
-      <span id="toastMessage">복사되었습니다!</span>
-    </div>
-  </div>
-
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    /**
-     * Epoch Converter Application
-     * Pure client-side implementation supporting ko, en, ja, zh
-     */
-    (function () {
-      'use strict';
+    const I18N = {
+      ko: {
+        appTitle: "Epoch & Timestamp 변환기",
+        appSub: "Unix 시간 변환 · 날짜 차이 계산 · 개발자 코드 레퍼런스",
+        darkMode: "다크 모드",
+        lightMode: "라이트 모드",
+        tabEpoch: "Epoch 변환기",
+        tabDiff: "날짜 차이 계산기",
+        liveTitle: "현재 실시간 Unix Epoch 타임스탬프 (초)",
+        copySec: "초(s) 복사",
+        copyMs: "밀리초(ms) 복사",
+        pause: "일시정지",
+        resume: "재개",
+        tsToDateTitle: "타임스탬프 → 날짜 변환",
+        dateToTsTitle: "날짜 → 타임스탬프 변환",
+        tzLocal: "로컬 시간 (Local)",
+        tzUtc: "UTC / GMT",
+        now: "현재 시간",
+        convert: "변환",
+        calculate: "계산",
+        lblYear: "년",
+        lblMonth: "월",
+        lblDay: "일",
+        lblHour: "시",
+        lblMin: "분",
+        lblSec: "초",
+        resUnit: "감지된 단위",
+        resGmt: "GMT / UTC",
+        resLocal: "로컬 시간",
+        resIso: "ISO 8601",
+        resRel: "상대 시간",
+        resEpochSec: "Epoch (초)",
+        resEpochMs: "Epoch (밀리초)",
+        errInvalidTs: "유효한 숫자형 Unix 타임스탬프를 입력해 주세요.",
+        errInvalidDate: "유효한 날짜와 시간을 입력해 주세요.",
+        refTableTitle: "주요 시점 시작·종료 기준표",
+        colPeriod: "구분",
+        colStart: "시작 (00:00:00)",
+        colEnd: "종료 (23:59:59)",
+        pToday: "오늘",
+        pYesterday: "어제",
+        pTomorrow: "내일",
+        pWeek: "이번 주 (월~일)",
+        pMonth: "이번 달",
+        pYear: "올해",
+        durTitle: "초(Seconds) 단위 기간 변환기",
+        durBreakdown: "기간 분해",
+        durTotalDays: "총 일수",
+        durTotalHours: "총 시간",
+        durTotalMins: "총 분",
+        batchTitle: "일괄 변환기 (Batch Converter)",
+        sampleFill: "예시 채우기",
+        batchRun: "일괄 변환 실행",
+        batchPlaceholder: "한 줄에 하나씩 타임스탬프(초/밀리초) 또는 날짜 문자열(예: 2026-11-30 15:30:00)을 입력하세요...",
+        colInput: "입력값",
+        colType: "유형",
+        colOutputMain: "변환 결과",
+        colOutputSub: "보조 결과",
+        codeTitle: "언어별 Epoch 변환 코드 레퍼런스",
+        codeSearchPlaceholder: "언어 검색 (예: Python, Go, SQL)...",
+        diffTitle: "두 날짜 간 정밀 차이 계산",
+        includeEndDate: "종료일 포함 (+1일)",
+        startDateLabel: "시작 일시 (Start)",
+        endDateLabel: "종료 일시 (End)",
+        swapDates: "시작 ↔ 종료 바꾸기",
+        calcDiffBtn: "날짜 차이 계산",
+        diffCalendarLabel: "달력 기준 정확한 차이",
+        diffTotalDays: "총 일수",
+        diffTotalWeeks: "총 주수",
+        diffTotalHours: "총 시간",
+        diffTotalMins: "총 분",
+        diffTotalSecs: "총 초",
+        diffTotalMs: "총 밀리초",
+        diffStartEpoch: "시작 Epoch (초 / ms)",
+        diffEndEpoch: "종료 Epoch (초 / ms)",
+        diffReverseNote: "※ 종료 일시가 시작 일시보다 앞서 있어 절대값 기준으로 계산되었습니다.",
+        addSubTitle: "날짜 더하기 / 빼기 계산기",
+        baseDateLabel: "기준 일시",
+        opAdd: "+ 더하기 (Add)",
+        opSub: "- 빼기 (Subtract)",
+        calcAddSubBtn: "결과 날짜 계산",
+        resResultLocal: "결과 로컬 일시",
+        resResultUtc: "결과 UTC 일시",
+        unitYears: "년",
+        unitMonths: "개월",
+        unitWeeks: "주",
+        unitDays: "일",
+        unitHours: "시간",
+        unitMinutes: "분",
+        unitSeconds: "초",
+        copy: "복사",
+        copied: "복사됨!",
+        footerNote: "모든 시간 계산은 브라우저 로컬 환경에서 즉시 처리되며 외부 서버로 전송되지 않습니다."
+      },
+      en: {
+        appTitle: "Epoch & Timestamp Converter",
+        appSub: "Unix Time Conversion · Date Difference · Developer Code Reference",
+        darkMode: "Dark Mode",
+        lightMode: "Light Mode",
+        tabEpoch: "Epoch Converter",
+        tabDiff: "Date Difference",
+        liveTitle: "Current Real-Time Unix Epoch Timestamp (Seconds)",
+        copySec: "Copy (s)",
+        copyMs: "Copy (ms)",
+        pause: "Pause",
+        resume: "Resume",
+        tsToDateTitle: "Timestamp → Human Date",
+        dateToTsTitle: "Human Date → Timestamp",
+        tzLocal: "Local Time",
+        tzUtc: "UTC / GMT",
+        now: "Now",
+        convert: "Convert",
+        calculate: "Calculate",
+        lblYear: "Year",
+        lblMonth: "Month",
+        lblDay: "Day",
+        lblHour: "Hour",
+        lblMin: "Min",
+        lblSec: "Sec",
+        resUnit: "Detected Unit",
+        resGmt: "GMT / UTC",
+        resLocal: "Local Time",
+        resIso: "ISO 8601",
+        resRel: "Relative Time",
+        resEpochSec: "Epoch (Seconds)",
+        resEpochMs: "Epoch (Millis)",
+        errInvalidTs: "Please enter a valid numeric Unix timestamp.",
+        errInvalidDate: "Please enter a valid date and time.",
+        refTableTitle: "Start & End Reference Timestamps",
+        colPeriod: "Period",
+        colStart: "Start (00:00:00)",
+        colEnd: "End (23:59:59)",
+        pToday: "Today",
+        pYesterday: "Yesterday",
+        pTomorrow: "Tomorrow",
+        pWeek: "This Week (Mon–Sun)",
+        pMonth: "This Month",
+        pYear: "This Year",
+        durTitle: "Seconds to Duration Breakdown",
+        durBreakdown: "Breakdown",
+        durTotalDays: "Total Days",
+        durTotalHours: "Total Hours",
+        durTotalMins: "Total Minutes",
+        batchTitle: "Batch Converter",
+        sampleFill: "Load Sample",
+        batchRun: "Convert All",
+        batchPlaceholder: "Enter one timestamp (s/ms) or date string (e.g. 2026-11-30 15:30:00) per line...",
+        colInput: "Input",
+        colType: "Type",
+        colOutputMain: "Primary Result",
+        colOutputSub: "Secondary Result",
+        codeTitle: "Epoch Code Snippets by Language",
+        codeSearchPlaceholder: "Search language (e.g. Python, Go, SQL)...",
+        diffTitle: "Date-to-Date Difference Calculator",
+        includeEndDate: "Include end date (+1 day)",
+        startDateLabel: "Start Date & Time",
+        endDateLabel: "End Date & Time",
+        swapDates: "Swap Start ↔ End",
+        calcDiffBtn: "Calculate Difference",
+        diffCalendarLabel: "Exact Calendar Duration",
+        diffTotalDays: "Total Days",
+        diffTotalWeeks: "Total Weeks",
+        diffTotalHours: "Total Hours",
+        diffTotalMins: "Total Minutes",
+        diffTotalSecs: "Total Seconds",
+        diffTotalMs: "Total Milliseconds",
+        diffStartEpoch: "Start Epoch (s / ms)",
+        diffEndEpoch: "End Epoch (s / ms)",
+        diffReverseNote: "Note: End date is earlier than start date; showing absolute duration.",
+        addSubTitle: "Add / Subtract Time Calculator",
+        baseDateLabel: "Base Date & Time",
+        opAdd: "+ Add",
+        opSub: "- Subtract",
+        calcAddSubBtn: "Calculate Target Date",
+        resResultLocal: "Result (Local)",
+        resResultUtc: "Result (UTC)",
+        unitYears: "Years",
+        unitMonths: "Months",
+        unitWeeks: "Weeks",
+        unitDays: "Days",
+        unitHours: "Hours",
+        unitMinutes: "Minutes",
+        unitSeconds: "Seconds",
+        copy: "Copy",
+        copied: "Copied!",
+        footerNote: "All calculations run locally in your browser; no data is sent to any external server."
+      },
+      ja: {
+        appTitle: "Epoch & タイムスタンプ変換ツール",
+        appSub: "Unix時間変換 · 日時差分計算 · 開発者向けコードリファレンス",
+        darkMode: "ダークモード",
+        lightMode: "ライトモード",
+        tabEpoch: "Epoch 変換",
+        tabDiff: "日時差分計算",
+        liveTitle: "現在のリアルタイム Unix Epoch タイムスタンプ（秒）",
+        copySec: "秒(s)をコピー",
+        copyMs: "ミリ秒(ms)をコピー",
+        pause: "一時停止",
+        resume: "再開",
+        tsToDateTitle: "タイムスタンプ → 日時変換",
+        dateToTsTitle: "日時 → タイムスタンプ変換",
+        tzLocal: "ローカル時間 (Local)",
+        tzUtc: "UTC / GMT",
+        now: "現在時刻",
+        convert: "変換",
+        calculate: "計算",
+        lblYear: "年",
+        lblMonth: "月",
+        lblDay: "日",
+        lblHour: "時",
+        lblMin: "分",
+        lblSec: "秒",
+        resUnit: "検出単位",
+        resGmt: "GMT / UTC",
+        resLocal: "ローカル時間",
+        resIso: "ISO 8601",
+        resRel: "相対時間",
+        resEpochSec: "Epoch（秒）",
+        resEpochMs: "Epoch（ミリ秒）",
+        errInvalidTs: "有効な数値の Unix タイムスタンプを入力してください。",
+        errInvalidDate: "有効な日付と時刻を入力してください。",
+        refTableTitle: "主要期間の開始・終了タイムスタンプ一覧",
+        colPeriod: "期間",
+        colStart: "開始 (00:00:00)",
+        colEnd: "終了 (23:59:59)",
+        pToday: "今日",
+        pYesterday: "昨日",
+        pTomorrow: "明日",
+        pWeek: "今週（月〜日）",
+        pMonth: "今月",
+        pYear: "今年",
+        durTitle: "秒数から期間への変換",
+        durBreakdown: "内訳",
+        durTotalDays: "合計日数",
+        durTotalHours: "合計時間",
+        durTotalMins: "合計分",
+        batchTitle: "一括変換ツール (Batch Converter)",
+        sampleFill: "サンプル入力",
+        batchRun: "一括変換を実行",
+        batchPlaceholder: "1行に1つずつタイムスタンプ（秒/ミリ秒）または日時文字列（例: 2026-11-30 15:30:00）を入力してください...",
+        colInput: "入力値",
+        colType: "種別",
+        colOutputMain: "変換結果",
+        colOutputSub: "補足結果",
+        codeTitle: "言語別 Epoch 変換コードリファレンス",
+        codeSearchPlaceholder: "言語を検索（例: Python, Go, SQL）...",
+        diffTitle: "2つの日時の差分計算",
+        includeEndDate: "終了日を含める (+1日)",
+        startDateLabel: "開始日時 (Start)",
+        endDateLabel: "終了日時 (End)",
+        swapDates: "開始 ↔ 終了を入れ替え",
+        calcDiffBtn: "日時差分を計算",
+        diffCalendarLabel: "カレンダー基準の正確な期間",
+        diffTotalDays: "合計日数",
+        diffTotalWeeks: "合計週数",
+        diffTotalHours: "合計時間",
+        diffTotalMins: "合計分",
+        diffTotalSecs: "合計秒",
+        diffTotalMs: "合計ミリ秒",
+        diffStartEpoch: "開始 Epoch (秒 / ms)",
+        diffEndEpoch: "終了 Epoch (秒 / ms)",
+        diffReverseNote: "※ 終了日時が開始日時より前のため、絶対値で計算しています。",
+        addSubTitle: "日時の加算・減算計算機",
+        baseDateLabel: "基準日時",
+        opAdd: "+ 加算 (Add)",
+        opSub: "- 減算 (Subtract)",
+        calcAddSubBtn: "計算結果を表示",
+        resResultLocal: "結果（ローカル時間）",
+        resResultUtc: "結果（UTC）",
+        unitYears: "年",
+        unitMonths: "ヶ月",
+        unitWeeks: "週間",
+        unitDays: "日",
+        unitHours: "時間",
+        unitMinutes: "分",
+        unitSeconds: "秒",
+        copy: "コピー",
+        copied: "コピー完了!",
+        footerNote: "すべての計算はブラウザ内でローカル処理され、外部サーバーへ送信されることはありません。"
+      },
+      zh: {
+        appTitle: "Epoch & 时间戳转换器",
+        appSub: "Unix 时间转换 · 日期差值计算 · 开发者代码参考",
+        darkMode: "深色模式",
+        lightMode: "浅色模式",
+        tabEpoch: "Epoch 转换器",
+        tabDiff: "日期差值计算",
+        liveTitle: "当前实时 Unix Epoch 时间戳（秒）",
+        copySec: "复制秒(s)",
+        copyMs: "复制毫秒(ms)",
+        pause: "暂停",
+        resume: "继续",
+        tsToDateTitle: "时间戳 → 日期时间",
+        dateToTsTitle: "日期时间 → 时间戳",
+        tzLocal: "本地时间 (Local)",
+        tzUtc: "UTC / GMT",
+        now: "当前时间",
+        convert: "转换",
+        calculate: "计算",
+        lblYear: "年",
+        lblMonth: "月",
+        lblDay: "日",
+        lblHour: "时",
+        lblMin: "分",
+        lblSec: "秒",
+        resUnit: "识别单位",
+        resGmt: "GMT / UTC",
+        resLocal: "本地时间",
+        resIso: "ISO 8601",
+        resRel: "相对时间",
+        resEpochSec: "Epoch（秒）",
+        resEpochMs: "Epoch（毫秒）",
+        errInvalidTs: "请输入有效的数字型 Unix 时间戳。",
+        errInvalidDate: "请输入有效的日期和时间。",
+        refTableTitle: "常用时间段起止时间戳对照表",
+        colPeriod: "时间段",
+        colStart: "开始 (00:00:00)",
+        colEnd: "结束 (23:59:59)",
+        pToday: "今天",
+        pYesterday: "昨天",
+        pTomorrow: "明天",
+        pWeek: "本周（周一至周日）",
+        pMonth: "本月",
+        pYear: "今年",
+        durTitle: "秒数时长分解器",
+        durBreakdown: "时长分解",
+        durTotalDays: "总天数",
+        durTotalHours: "总小时数",
+        durTotalMins: "总分钟数",
+        batchTitle: "批量转换器 (Batch Converter)",
+        sampleFill: "填充示例",
+        batchRun: "执行批量转换",
+        batchPlaceholder: "每行输入一个时间戳（秒/毫秒）或日期字符串（例如: 2026-11-30 15:30:00）...",
+        colInput: "输入内容",
+        colType: "类型",
+        colOutputMain: "主要结果",
+        colOutputSub: "附加结果",
+        codeTitle: "各编程语言 Epoch 转换代码示例",
+        codeSearchPlaceholder: "搜索语言（如 Python, Go, SQL）...",
+        diffTitle: "两个日期之间的精确差值计算",
+        includeEndDate: "包含结束日期 (+1天)",
+        startDateLabel: "开始时间 (Start)",
+        endDateLabel: "结束时间 (End)",
+        swapDates: "交换开始 ↔ 结束",
+        calcDiffBtn: "计算日期差值",
+        diffCalendarLabel: "按日历计算的精确间隔",
+        diffTotalDays: "总天数",
+        diffTotalWeeks: "总周数",
+        diffTotalHours: "总小时数",
+        diffTotalMins: "总分钟数",
+        diffTotalSecs: "总秒数",
+        diffTotalMs: "总毫秒数",
+        diffStartEpoch: "开始 Epoch (秒 / ms)",
+        diffEndEpoch: "结束 Epoch (秒 / ms)",
+        diffReverseNote: "※ 结束时间早于开始时间，已按绝对值计算间隔。",
+        addSubTitle: "日期加减计算器",
+        baseDateLabel: "基准日期时间",
+        opAdd: "+ 增加 (Add)",
+        opSub: "- 减去 (Subtract)",
+        calcAddSubBtn: "计算目标日期",
+        resResultLocal: "计算结果（本地时间）",
+        resResultUtc: "计算结果（UTC）",
+        unitYears: "年",
+        unitMonths: "个月",
+        unitWeeks: "周",
+        unitDays: "天",
+        unitHours: "小时",
+        unitMinutes: "分钟",
+        unitSeconds: "秒",
+        copy: "复制",
+        copied: "已复制!",
+        footerNote: "所有时间计算均在浏览器本地完成，不会向任何外部服务器发送数据。"
+      }
+    };
 
-      /* =====================================================================
-         1. LOCALIZATION DICTIONARY (ko, en, ja, zh)
-         ===================================================================== */
-      const TRANSLATIONS = {
-        ko: {
-          pageTitle: 'Epoch 변환기 — Unix 타임스탬프 변환 도구',
-          appTitle: 'Epoch 변환기',
-          appSubtitle: 'Unix 타임스탬프 및 날짜·시간 변환 도구',
-          liveClockTitle: '현재 Unix Epoch 시간',
-          statusLive: '실시간',
-          statusPaused: '일시정지됨',
-          btnPause: '일시정지',
-          btnResume: '재개',
-          btnCopy: '복사',
-          btnUseCurrent: '현재 시간',
-          btnResetNow: '현재 시간으로 초기화',
-          btnLoadSample: '예제 불러오기',
-          btnClear: '지우기',
-          btnCopyAll: '전체 복사',
-          unitSecondsSince: '초 (1970-01-01 UTC 이후)',
-          labelMilliseconds: '밀리초 (ms)',
-          labelUtcTime: 'UTC / GMT 시간',
-          labelLocalTime: '로컬 시간',
-          tsToDateTitle: '타임스탬프 → 날짜 변환',
-          tsToDateDesc: '초, 밀리초, 마이크로초, 나노초 단위를 자동으로 감지합니다.',
-          resultGmt: 'GMT / UTC',
-          resultLocal: '로컬 시간대',
-          resultIso: 'ISO 8601',
-          resultRelative: '상대 시간',
-          unitAutoSec: '감지됨: 초 (s)',
-          unitAutoMs: '감지됨: 밀리초 (ms)',
-          unitAutoUs: '감지됨: 마이크로초 (µs)',
-          unitAutoNs: '감지됨: 나노초 (ns)',
-          errInvalidTs: '유효한 숫자 형식의 타임스탬프를 입력해 주세요.',
-          errOutOfRange: '표현 가능한 날짜 범위를 벗어났습니다.',
-          dateToTsTitle: '날짜 → 타임스탬프 변환',
-          dateToTsDesc: '연·월·일·시·분·초를 입력해 Epoch 타임스탬프로 변환합니다.',
-          labelTimezone: '기준 시간대',
-          tzLocal: '로컬 시간',
-          tzUtc: 'GMT / UTC',
-          fieldYear: '년 (YYYY)',
-          fieldMonth: '월 (MM)',
-          fieldDay: '일 (DD)',
-          fieldHour: '시 (HH)',
-          fieldMinute: '분 (MM)',
-          fieldSecond: '초 (SS)',
-          resEpochSeconds: 'Epoch 타임스탬프 (초)',
-          resEpochMillis: 'Epoch 타임스탬프 (밀리초)',
-          confirmGmt: 'GMT / UTC 확인',
-          confirmLocal: '로컬 시간 확인',
-          quickRefTitle: '주요 기준 타임스탬프',
-          quickRefDesc: '오늘, 이번 달, 올해의 시작 및 종료 시각 타임스탬프입니다.',
-          colPeriod: '구분',
-          colStart: '시작 (Start)',
-          colEnd: '종료 (End)',
-          periodToday: '오늘',
-          periodMonth: '이번 달',
-          periodYear: '올해',
-          durationTitle: '초(Seconds) → 일·시·분·초 변환',
-          durationDesc: '초 단위 기간을 일, 시간, 분, 초로 분해합니다.',
-          unitDays: '일',
-          unitHours: '시간',
-          unitMinutes: '분',
-          unitSeconds: '초',
-          durationFormat: (d, h, m, s) => `${d}일 ${h}시간 ${m}분 ${s}초`,
-          batchTitle: '타임스탬프 일괄 변환기 (Batch Converter)',
-          batchDesc: '여러 개의 Unix 타임스탬프를 한 줄에 하나씩 붙여넣어 한 번에 변환하세요.',
-          batchPlaceholder: '한 줄에 하나씩 타임스탬프 입력...\n예:\n1700000000\n1700000000000',
-          colInput: '입력값',
-          colGmt: 'GMT / UTC',
-          colLocal: '로컬 시간',
-          colIso: 'ISO 8601',
-          batchEmpty: '변환할 타임스탬프를 왼쪽 입력창에 입력하세요.',
-          batchInvalid: '유효하지 않음',
-          codeRefTitle: '개발자 코드 레퍼런스: 현재 Epoch 시간 구하기',
-          codeRefDesc: '주요 프로그래밍 언어 및 데이터베이스에서 현재 Unix 타임스탬프를 가져오는 한 줄 코드입니다.',
-          codeSearchPlaceholder: '언어 검색 (예: Python, Go...)',
-          codeNoResults: '일치하는 언어 스니펫이 없습니다.',
-          footerNote: '모든 변환은 브라우저에서 100% 로컬로 처리되며 외부 서버로 전송되지 않습니다.',
-          toastCopied: '클립보드에 복사되었습니다!',
-          toastNothingToCopy: '복사할 내용이 없습니다.',
-          relNow: '방금 전',
-        },
-        en: {
-          pageTitle: 'Epoch Converter — Unix Timestamp Converter',
-          appTitle: 'Epoch Converter',
-          appSubtitle: 'Unix Timestamp & Human-Readable Date Tool',
-          liveClockTitle: 'Current Unix Epoch Time',
-          statusLive: 'Live',
-          statusPaused: 'Paused',
-          btnPause: 'Pause',
-          btnResume: 'Resume',
-          btnCopy: 'Copy',
-          btnUseCurrent: 'Use Current',
-          btnResetNow: 'Reset to Now',
-          btnLoadSample: 'Load Sample',
-          btnClear: 'Clear',
-          btnCopyAll: 'Copy All',
-          unitSecondsSince: 'seconds since Jan 01 1970 (UTC)',
-          labelMilliseconds: 'Milliseconds (ms)',
-          labelUtcTime: 'UTC / GMT Time',
-          labelLocalTime: 'Local Time',
-          tsToDateTitle: 'Timestamp to Human Date',
-          tsToDateDesc: 'Automatically detects seconds, milliseconds, microseconds, and nanoseconds.',
-          resultGmt: 'GMT / UTC',
-          resultLocal: 'Your Local Time Zone',
-          resultIso: 'ISO 8601',
-          resultRelative: 'Relative Time',
-          unitAutoSec: 'Detected: Seconds (s)',
-          unitAutoMs: 'Detected: Milliseconds (ms)',
-          unitAutoUs: 'Detected: Microseconds (µs)',
-          unitAutoNs: 'Detected: Nanoseconds (ns)',
-          errInvalidTs: 'Please enter a valid numeric Unix timestamp.',
-          errOutOfRange: 'Timestamp is outside the valid Date range.',
-          dateToTsTitle: 'Human Date to Timestamp',
-          dateToTsDesc: 'Convert a calendar date and time into a Unix epoch timestamp.',
-          labelTimezone: 'Time Zone',
-          tzLocal: 'Local Time',
-          tzUtc: 'GMT / UTC',
-          fieldYear: 'Year (YYYY)',
-          fieldMonth: 'Month (MM)',
-          fieldDay: 'Day (DD)',
-          fieldHour: 'Hour (HH)',
-          fieldMinute: 'Min (MM)',
-          fieldSecond: 'Sec (SS)',
-          resEpochSeconds: 'Epoch Timestamp (Seconds)',
-          resEpochMillis: 'Epoch Timestamp (Milliseconds)',
-          confirmGmt: 'GMT / UTC Confirmation',
-          confirmLocal: 'Local Time Confirmation',
-          quickRefTitle: 'Quick Reference: Start & End',
-          quickRefDesc: 'Start and end epoch timestamps for today, this month, and this year.',
-          colPeriod: 'Period',
-          colStart: 'Start',
-          colEnd: 'End',
-          periodToday: 'Today',
-          periodMonth: 'This Month',
-          periodYear: 'This Year',
-          durationTitle: 'Seconds to Days, Hours, Mins & Secs',
-          durationDesc: 'Break down any duration in seconds into human-readable units.',
-          unitDays: 'Days',
-          unitHours: 'Hours',
-          unitMinutes: 'Minutes',
-          unitSeconds: 'Seconds',
-          durationFormat: (d, h, m, s) => `${d}d ${h}h ${m}m ${s}s`,
-          batchTitle: 'Batch Timestamp Converter',
-          batchDesc: 'Paste multiple Unix timestamps (one per line) to convert them all at once.',
-          batchPlaceholder: 'Enter one timestamp per line...\ne.g.\n1700000000\n1700000000000',
-          colInput: 'Input',
-          colGmt: 'GMT / UTC',
-          colLocal: 'Local Time',
-          colIso: 'ISO 8601',
-          batchEmpty: 'Paste timestamps on the left to see batch conversion results.',
-          batchInvalid: 'Invalid',
-          codeRefTitle: 'Developer Reference: Get Current Epoch Time',
-          codeRefDesc: 'One-line snippets to retrieve the current Unix timestamp in popular languages & databases.',
-          codeSearchPlaceholder: 'Filter language (e.g. Python, Go...)',
-          codeNoResults: 'No matching language snippets found.',
-          footerNote: 'All conversions run 100% locally in your browser with zero external requests.',
-          toastCopied: 'Copied to clipboard!',
-          toastNothingToCopy: 'Nothing to copy.',
-          relNow: 'just now',
-        },
-        ja: {
-          pageTitle: 'Epoch 変換ツール — Unix タイムスタンプ変換',
-          appTitle: 'Epoch 変換ツール',
-          appSubtitle: 'Unix タイムスタンプ・日時変換ユーティリティ',
-          liveClockTitle: '現在の Unix Epoch 時間',
-          statusLive: 'リアルタイム',
-          statusPaused: '一時停止中',
-          btnPause: '一時停止',
-          btnResume: '再開',
-          btnCopy: 'コピー',
-          btnUseCurrent: '現在時刻',
-          btnResetNow: '現在時刻にリセット',
-          btnLoadSample: 'サンプル読込',
-          btnClear: 'クリア',
-          btnCopyAll: 'すべてコピー',
-          unitSecondsSince: '秒 (1970-01-01 UTC からの経過)',
-          labelMilliseconds: 'ミリ秒 (ms)',
-          labelUtcTime: 'UTC / GMT 時刻',
-          labelLocalTime: 'ローカル時刻',
-          tsToDateTitle: 'タイムスタンプ → 日時変換',
-          tsToDateDesc: '秒・ミリ秒・マイクロ秒・ナノ秒を自動判別して変換します。',
-          resultGmt: 'GMT / UTC',
-          resultLocal: 'ローカルタイムゾーン',
-          resultIso: 'ISO 8601',
-          resultRelative: '相対時間',
-          unitAutoSec: '自動判別: 秒 (s)',
-          unitAutoMs: '自動判別: ミリ秒 (ms)',
-          unitAutoUs: '自動判別: マイクロ秒 (µs)',
-          unitAutoNs: '自動判別: ナノ秒 (ns)',
-          errInvalidTs: '有効な数値のタイムスタンプを入力してください。',
-          errOutOfRange: '日付として表現できる範囲を超えています。',
-          dateToTsTitle: '日時 → タイムスタンプ変換',
-          dateToTsDesc: '年・月・日・時・分・秒から Unix タイムスタンプを計算します。',
-          labelTimezone: '基準タイムゾーン',
-          tzLocal: 'ローカル時刻',
-          tzUtc: 'GMT / UTC',
-          fieldYear: '年 (YYYY)',
-          fieldMonth: '月 (MM)',
-          fieldDay: '日 (DD)',
-          fieldHour: '時 (HH)',
-          fieldMinute: '分 (MM)',
-          fieldSecond: '秒 (SS)',
-          resEpochSeconds: 'Epoch タイムスタンプ (秒)',
-          resEpochMillis: 'Epoch タイムスタンプ (ミリ秒)',
-          confirmGmt: 'GMT / UTC 確認',
-          confirmLocal: 'ローカル時刻 確認',
-          quickRefTitle: 'クイックリファレンス (開始・終了)',
-          quickRefDesc: '今日・今月・今年の開始および終了タイムスタンプ一覧です。',
-          colPeriod: '期間',
-          colStart: '開始 (Start)',
-          colEnd: '終了 (End)',
-          periodToday: '今日',
-          periodMonth: '今月',
-          periodYear: '今年',
-          durationTitle: '秒 → 日・時間・分・秒 変換',
-          durationDesc: '秒単位の期間を日・時間・分・秒に分解します。',
-          unitDays: '日',
-          unitHours: '時間',
-          unitMinutes: '分',
-          unitSeconds: '秒',
-          durationFormat: (d, h, m, s) => `${d}日 ${h}時間 ${m}分 ${s}秒`,
-          batchTitle: '一括変換ツール (Batch Converter)',
-          batchDesc: '複数の Unix タイムスタンプを1行に1つずつ貼り付けて一括変換できます。',
-          batchPlaceholder: '1行に1つタイムスタンプを入力...\n例:\n1700000000\n1700000000000',
-          colInput: '入力値',
-          colGmt: 'GMT / UTC',
-          colLocal: 'ローカル時刻',
-          colIso: 'ISO 8601',
-          batchEmpty: '左の入力欄にタイムスタンプを貼り付けてください。',
-          batchInvalid: '無効な値',
-          codeRefTitle: '開発者コードリファレンス: 現在の Epoch 時刻を取得',
-          codeRefDesc: '主要なプログラミング言語・DBで現在の Unix タイムスタンプを取得するワンライナーです。',
-          codeSearchPlaceholder: '言語を検索 (例: Python, Go...)',
-          codeNoResults: '一致する言語スニペットが見つかりません。',
-          footerNote: 'すべての変換処理はブラウザ内で完結し、外部サーバーには送信されません。',
-          toastCopied: 'クリップボードにコピーしました！',
-          toastNothingToCopy: 'コピーする内容がありません。',
-          relNow: 'たった今',
-        },
-        zh: {
-          pageTitle: 'Epoch 时间戳转换器 — Unix Timestamp Converter',
-          appTitle: 'Epoch 时间戳转换器',
-          appSubtitle: 'Unix 时间戳与可读日期时间转换工具',
-          liveClockTitle: '当前 Unix Epoch 时间戳',
-          statusLive: '实时更新',
-          statusPaused: '已暂停',
-          btnPause: '暂停',
-          btnResume: '继续',
-          btnCopy: '复制',
-          btnUseCurrent: '当前时间',
-          btnResetNow: '重置为当前时间',
-          btnLoadSample: '加载示例',
-          btnClear: '清空',
-          btnCopyAll: '全部复制',
-          unitSecondsSince: '秒 (自 1970-01-01 UTC 起)',
-          labelMilliseconds: '毫秒 (ms)',
-          labelUtcTime: 'UTC / GMT 时间',
-          labelLocalTime: '本地时间',
-          tsToDateTitle: '时间戳 → 日期时间',
-          tsToDateDesc: '自动识别秒、毫秒、微秒和纳秒级时间戳。',
-          resultGmt: 'GMT / UTC',
-          resultLocal: '本地时区时间',
-          resultIso: 'ISO 8601',
-          resultRelative: '相对时间',
-          unitAutoSec: '自动识别: 秒 (s)',
-          unitAutoMs: '自动识别: 毫秒 (ms)',
-          unitAutoUs: '自动识别: 微秒 (µs)',
-          unitAutoNs: '自动识别: 纳秒 (ns)',
-          errInvalidTs: '请输入有效的数字时间戳。',
-          errOutOfRange: '时间戳超出有效日期范围。',
-          dateToTsTitle: '日期时间 → 时间戳',
-          dateToTsDesc: '输入年、月、日、时、分、秒，转换为 Unix 时间戳。',
-          labelTimezone: '基准时区',
-          tzLocal: '本地时间',
-          tzUtc: 'GMT / UTC',
-          fieldYear: '年 (YYYY)',
-          fieldMonth: '月 (MM)',
-          fieldDay: '日 (DD)',
-          fieldHour: '时 (HH)',
-          fieldMinute: '分 (MM)',
-          fieldSecond: '秒 (SS)',
-          resEpochSeconds: 'Epoch 时间戳 (秒)',
-          resEpochMillis: 'Epoch 时间戳 (毫秒)',
-          confirmGmt: 'GMT / UTC 确认',
-          confirmLocal: '本地时间确认',
-          quickRefTitle: '常用起止时间戳参考',
-          quickRefDesc: '今天、本月和今年的开始与结束时间戳。',
-          colPeriod: '时间段',
-          colStart: '开始 (Start)',
-          colEnd: '结束 (End)',
-          periodToday: '今天',
-          periodMonth: '本月',
-          periodYear: '今年',
-          durationTitle: '秒数 → 天·时·分·秒 换算',
-          durationDesc: '将秒数快速拆分为天、小时、分钟和秒。',
-          unitDays: '天',
-          unitHours: '小时',
-          unitMinutes: '分钟',
-          unitSeconds: '秒',
-          durationFormat: (d, h, m, s) => `${d}天 ${h}小时 ${m}分钟 ${s}秒`,
-          batchTitle: '批量时间戳转换器 (Batch Converter)',
-          batchDesc: '每行粘贴一个 Unix 时间戳，一次性批量转换。',
-          batchPlaceholder: '每行输入一个时间戳...\n例如:\n1700000000\n1700000000000',
-          colInput: '输入值',
-          colGmt: 'GMT / UTC',
-          colLocal: '本地时间',
-          colIso: 'ISO 8601',
-          batchEmpty: '请在左侧输入时间戳以查看批量转换结果。',
-          batchInvalid: '无效',
-          codeRefTitle: '开发者代码参考：获取当前 Epoch 时间戳',
-          codeRefDesc: '常用编程语言和数据库获取当前 Unix 时间戳的单行代码。',
-          codeSearchPlaceholder: '搜索语言 (如: Python, Go...)',
-          codeNoResults: '未找到匹配的语言代码片段。',
-          footerNote: '所有转换均在浏览器本地完成，不会向外部服务器发送任何数据。',
-          toastCopied: '已复制到剪贴板！',
-          toastNothingToCopy: '没有可复制的内容。',
-          relNow: '刚刚',
-        },
+    const CODE_SNIPPETS = [
+      {
+        lang: "JavaScript / TypeScript",
+        code: `// Current Epoch (seconds & ms)
+const nowSec = Math.floor(Date.now() / 1000);
+const nowMs  = Date.now();
+
+// Timestamp (s) -> Date
+const date = new Date(1700000000 * 1000);
+
+// Date -> Timestamp (s)
+const epoch = Math.floor(new Date("2026-11-30T12:00:00Z").getTime() / 1000);`
+      },
+      {
+        lang: "Python",
+        code: `import time
+from datetime import datetime, timezone
+
+# Current Epoch (seconds)
+now_sec = int(time.time())
+
+# Timestamp -> UTC datetime
+dt = datetime.fromtimestamp(1700000000, tz=timezone.utc)
+
+# datetime -> Timestamp
+epoch = int(datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc).timestamp())`
+      },
+      {
+        lang: "Java (8+)",
+        code: `import java.time.Instant;
+
+// Current Epoch (seconds)
+long nowSec = Instant.now().getEpochSecond();
+
+// Timestamp -> Instant
+Instant instant = Instant.ofEpochSecond(1700000000L);
+
+// ISO String -> Epoch
+long epoch = Instant.parse("2026-11-30T12:00:00Z").getEpochSecond();`
+      },
+      {
+        lang: "Go",
+        code: `package main
+import "time"
+
+// Current Epoch (seconds)
+nowSec := time.Now().Unix()
+
+// Timestamp -> time.Time (UTC)
+t := time.Unix(1700000000, 0).UTC()
+
+// time.Time -> Epoch
+epoch := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC).Unix()`
+      },
+      {
+        lang: "Rust",
+        code: `use std::time::{SystemTime, UNIX_EPOCH};
+
+// Current Epoch (seconds)
+let now_sec = SystemTime::now()
+    .duration_since(UNIX_EPOCH)
+    .unwrap()
+    .as_secs();`
+      },
+      {
+        lang: "PostgreSQL / MySQL",
+        code: `-- PostgreSQL
+SELECT EXTRACT(EPOCH FROM NOW())::BIGINT;
+SELECT TO_TIMESTAMP(1700000000) AT TIME ZONE 'UTC';
+
+-- MySQL
+SELECT UNIX_TIMESTAMP();
+SELECT FROM_UNIXTIME(1700000000);`
+      },
+      {
+        lang: "Linux Bash / macOS",
+        code: `# Current Epoch (seconds)
+date +%s
+
+# Timestamp -> Date (Linux GNU date)
+date -u -d @1700000000 "+%Y-%m-%d %H:%M:%S UTC"
+
+# Timestamp -> Date (macOS BSD date)
+date -u -r 1700000000 "+%Y-%m-%d %H:%M:%S UTC"`
+      },
+      {
+        lang: "C# (.NET)",
+        code: `// Current Epoch (seconds)
+long nowSec = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+// Timestamp -> DateTimeOffset
+DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
+      }
+    ];
+
+    let currentLang = localStorage.getItem("epoch_lang") || "ko";
+    if (!I18N[currentLang]) currentLang = "ko";
+    let isLiveRunning = true;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, btnEl) {
+      try {
+        await navigator.clipboard.writeText(String(text));
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = String(text);
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(`${t("copied")} (${text})`);
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.classList.add("copied");
+        btnEl.textContent = t("copied");
+        setTimeout(() => {
+          btnEl.classList.remove("copied");
+          btnEl.textContent = orig;
+        }, 1200);
+      }
+    }
+
+    function pad(n, len = 2) {
+      return String(Math.trunc(Math.abs(n))).padStart(len, "0");
+    }
+
+    function formatUtc(date) {
+      if (isNaN(date.getTime())) return "Invalid Date";
+      return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())} UTC`;
+    }
+
+    function formatLocal(date) {
+      if (isNaN(date.getTime())) return "Invalid Date";
+      const tzOffsetMin = -date.getTimezoneOffset();
+      const sign = tzOffsetMin >= 0 ? "+" : "-";
+      const absMin = Math.abs(tzOffsetMin);
+      const offH = pad(Math.floor(absMin / 60));
+      const offM = pad(absMin % 60);
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())} (UTC${sign}${offH}:${offM})`;
+    }
+
+    function formatRelative(targetMs) {
+      const diffSec = Math.round((targetMs - Date.now()) / 1000);
+      const rtf = new Intl.RelativeTimeFormat(currentLang, { numeric: "auto" });
+      const abs = Math.abs(diffSec);
+      if (abs < 60) return rtf.format(diffSec, "second");
+      if (abs < 3600) return rtf.format(Math.round(diffSec / 60), "minute");
+      if (abs < 86400) return rtf.format(Math.round(diffSec / 3600), "hour");
+      if (abs < 2592000) return rtf.format(Math.round(diffSec / 86400), "day");
+      if (abs < 31536000) return rtf.format(Math.round(diffSec / 2592000), "month");
+      return rtf.format(Math.round(diffSec / 31536000), "year");
+    }
+
+    function renderKvRows(rows) {
+      return `<div class="result-box">` + rows.map(r => `
+        <div class="result-row">
+          <div class="result-key">${r.key}</div>
+          <div class="result-val">${r.val}</div>
+          ${r.copy !== false ? `<button class="copy-mini" type="button" data-copy="${String(r.copyVal ?? r.val).replace(/"/g, "&quot;")}">${t("copy")}</button>` : ""}
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    // Live Clock
+    function updateLiveClock() {
+      if (!isLiveRunning) return;
+      const now = new Date();
+      const ms = now.getTime();
+      const sec = Math.floor(ms / 1000);
+      document.getElementById("liveEpochSec").textContent = sec;
+      document.getElementById("liveEpochMs").textContent = ms;
+      document.getElementById("liveUtc").textContent = formatUtc(now);
+      document.getElementById("liveLocal").textContent = formatLocal(now);
+    }
+
+    // Timestamp -> Date
+    function parseTimestampToMs(raw) {
+      const trimmed = String(raw).trim();
+      if (!trimmed || !/^-?\d+(\.\d+)?$/.test(trimmed)) return null;
+      const num = Number(trimmed);
+      if (!Number.isFinite(num)) return null;
+      const absIntDigits = String(Math.floor(Math.abs(num))).length;
+      if (absIntDigits <= 11) {
+        return { ms: Math.round(num * 1000), unit: "Seconds (s)" };
+      } else if (absIntDigits <= 14) {
+        return { ms: Math.round(num), unit: "Milliseconds (ms)" };
+      } else if (absIntDigits <= 17) {
+        return { ms: Math.round(num / 1000), unit: "Microseconds (µs)" };
+      } else {
+        return { ms: Math.round(num / 1e6), unit: "Nanoseconds (ns)" };
+      }
+    }
+
+    function runTsToDate() {
+      const input = document.getElementById("tsInput").value;
+      const parsed = parseTimestampToMs(input);
+      const area = document.getElementById("tsResultArea");
+      if (!parsed) {
+        area.innerHTML = `<div class="error-msg">${t("errInvalidTs")}</div>`;
+        return;
+      }
+      document.getElementById("detectedUnitBadge").textContent = parsed.unit;
+      const d = new Date(parsed.ms);
+      if (isNaN(d.getTime())) {
+        area.innerHTML = `<div class="error-msg">${t("errInvalidTs")}</div>`;
+        return;
+      }
+      area.innerHTML = renderKvRows([
+        { key: t("resUnit"), val: parsed.unit, copy: false },
+        { key: t("resGmt"), val: formatUtc(d) },
+        { key: t("resLocal"), val: formatLocal(d) },
+        { key: t("resIso"), val: d.toISOString() },
+        { key: t("resRel"), val: formatRelative(parsed.ms), copy: false }
+      ]);
+    }
+
+    // Date -> Timestamp
+    function fillDateFields(prefix, date, useUtc = false) {
+      document.getElementById(`${prefix}Year`).value = useUtc ? date.getUTCFullYear() : date.getFullYear();
+      document.getElementById(`${prefix}Month`).value = (useUtc ? date.getUTCMonth() : date.getMonth()) + 1;
+      document.getElementById(`${prefix}Day`).value = useUtc ? date.getUTCDate() : date.getDate();
+      document.getElementById(`${prefix}Hour`).value = useUtc ? date.getUTCHours() : date.getHours();
+      document.getElementById(`${prefix}Min`).value = useUtc ? date.getUTCMinutes() : date.getMinutes();
+      document.getElementById(`${prefix}Sec`).value = useUtc ? date.getUTCSeconds() : date.getSeconds();
+    }
+
+    function readDateFields(prefix, useUtc = false) {
+      const y = Number(document.getElementById(`${prefix}Year`).value);
+      const m = Number(document.getElementById(`${prefix}Month`).value);
+      const d = Number(document.getElementById(`${prefix}Day`).value);
+      const h = Number(document.getElementById(`${prefix}Hour`).value || 0);
+      const min = Number(document.getElementById(`${prefix}Min`).value || 0);
+      const s = Number(document.getElementById(`${prefix}Sec`).value || 0);
+      if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d) || m < 1 || m > 12 || d < 1 || d > 31) {
+        return null;
+      }
+      const dt = useUtc
+        ? new Date(Date.UTC(y, m - 1, d, h, min, s))
+        : new Date(y, m - 1, d, h, min, s);
+      if (isNaN(dt.getTime())) return null;
+      return dt;
+    }
+
+    function runDateToTs() {
+      const useUtc = document.getElementById("dateToTsTz").value === "utc";
+      const dt = readDateFields("d2t", useUtc);
+      const area = document.getElementById("d2tResultArea");
+      if (!dt) {
+        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
+        return;
+      }
+      const ms = dt.getTime();
+      const sec = Math.floor(ms / 1000);
+      area.innerHTML = renderKvRows([
+        { key: t("resEpochSec"), val: sec },
+        { key: t("resEpochMs"), val: ms },
+        { key: t("resGmt"), val: formatUtc(dt) },
+        { key: t("resLocal"), val: formatLocal(dt) },
+        { key: t("resIso"), val: dt.toISOString() }
+      ]);
+    }
+
+    // Reference Table
+    function renderRefTable() {
+      const useUtc = document.getElementById("refTz").value === "utc";
+      const now = new Date();
+      const y = useUtc ? now.getUTCFullYear() : now.getFullYear();
+      const m = useUtc ? now.getUTCMonth() : now.getMonth();
+      const d = useUtc ? now.getUTCDate() : now.getDate();
+      const dow = useUtc ? now.getUTCDay() : now.getDay(); // 0=Sun
+      const diffToMon = dow === 0 ? -6 : 1 - dow;
+
+      const makeRange = (sy, sm, sd, ey, em, ed) => {
+        const s = useUtc ? Date.UTC(sy, sm, sd, 0, 0, 0) : new Date(sy, sm, sd, 0, 0, 0).getTime();
+        const e = useUtc ? Date.UTC(ey, em, ed, 23, 59, 59) : new Date(ey, em, ed, 23, 59, 59).getTime();
+        return [Math.floor(s / 1000), Math.floor(e / 1000)];
       };
 
-      /* =====================================================================
-         2. DEVELOPER CODE SNIPPETS DATA
-         ===================================================================== */
-      const CODE_SNIPPETS = [
-        { lang: 'JavaScript', code: 'Math.floor(Date.now() / 1000)', note: { ko: '초 단위 (밀리초는 Date.now())', en: 'Seconds (Date.now() for ms)', ja: '秒単位 (ミリ秒は Date.now())', zh: '秒级 (毫秒请用 Date.now())' } },
-        { lang: 'Python', code: 'import time; int(time.time())', note: { ko: '표준 라이브러리 time 모듈', en: 'Standard library time module', ja: '標準ライブラリ time モジュール', zh: '标准库 time 模块' } },
-        { lang: 'Java', code: 'Instant.now().getEpochSecond()', note: { ko: 'Java 8+ (java.time.Instant)', en: 'Java 8+ (java.time.Instant)', ja: 'Java 8+ (java.time.Instant)', zh: 'Java 8+ (java.time.Instant)' } },
-        { lang: 'Go', code: 'time.Now().Unix()', note: { ko: '밀리초는 UnixMilli() 사용', en: 'Use UnixMilli() for ms', ja: 'ミリ秒は UnixMilli() を使用', zh: '毫秒请使用 UnixMilli()' } },
-        { lang: 'PHP', code: 'time()', note: { ko: '현재 Unix 타임스탬프 반환', en: 'Returns current Unix timestamp', ja: '現在の Unix タイムスタンプを返却', zh: '返回当前 Unix 时间戳' } },
-        { lang: 'C#', code: 'DateTimeOffset.UtcNow.ToUnixTimeSeconds()', note: { ko: '.NET 4.6+ / .NET Core', en: '.NET 4.6+ / .NET Core', ja: '.NET 4.6+ / .NET Core', zh: '.NET 4.6+ / .NET Core' } },
-        { lang: 'Ruby', code: 'Time.now.to_i', note: { ko: '정수형 초 단위 반환', en: 'Returns integer seconds', ja: '整数型の秒単位を返却', zh: '返回整数秒' } },
-        { lang: 'Rust', code: 'SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs()', note: { ko: 'std::time::{SystemTime, UNIX_EPOCH}', en: 'std::time::{SystemTime, UNIX_EPOCH}', ja: 'std::time::{SystemTime, UNIX_EPOCH}', zh: 'std::time::{SystemTime, UNIX_EPOCH}' } },
-        { lang: 'Bash / Linux', code: 'date +%s', note: { ko: 'GNU/BSD 쉘 명령어', en: 'GNU/BSD shell command', ja: 'GNU/BSD シェルコマンド', zh: 'GNU/BSD 命令行' } },
-        { lang: 'MySQL', code: 'SELECT UNIX_TIMESTAMP();', note: { ko: '현재 세션 기준 초 반환', en: 'Returns seconds as unsigned int', ja: '現在のタイムスタンプを返却', zh: '返回当前秒级时间戳' } },
-        { lang: 'PostgreSQL', code: 'SELECT EXTRACT(EPOCH FROM NOW())::BIGINT;', note: { ko: '정수 캐스팅 포함', en: 'Cast to BIGINT for whole seconds', ja: '整数キャスト付き', zh: '转换为 BIGINT 整数秒' } },
+      const rows = [
+        { label: t("pToday"), range: makeRange(y, m, d, y, m, d) },
+        { label: t("pYesterday"), range: makeRange(y, m, d - 1, y, m, d - 1) },
+        { label: t("pTomorrow"), range: makeRange(y, m, d + 1, y, m, d + 1) },
+        { label: t("pWeek"), range: makeRange(y, m, d + diffToMon, y, m, d + diffToMon + 6) },
+        { label: t("pMonth"), range: makeRange(y, m, 1, y, m + 1, 0) },
+        { label: t("pYear"), range: makeRange(y, 0, 1, y, 11, 31) }
       ];
 
-      /* =====================================================================
-         3. APPLICATION STATE
-         ===================================================================== */
-      const state = {
-        lang: 'ko', // Default language: Korean
-        isPaused: false,
-        liveNowMs: Date.now(),
-        d2tTz: 'local', // 'local' | 'utc'
-        qrefTz: 'local', // 'local' | 'utc'
-        batchExportText: '',
-      };
+      document.getElementById("refTableBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          <td><span class="clickable-code" data-copy="${r.range[0]}">${r.range[0]}</span></td>
+          <td><span class="clickable-code" data-copy="${r.range[1]}">${r.range[1]}</span></td>
+        </tr>
+      `).join("");
+    }
 
-      let toastTimer = null;
-
-      /* =====================================================================
-         4. HELPER UTILITIES
-         ===================================================================== */
-      const $ = (id) => document.getElementById(id);
-      const t = (key) => (TRANSLATIONS[state.lang] && TRANSLATIONS[state.lang][key]) || TRANSLATIONS.en[key] || key;
-
-      /**
-       * Safely read/write localStorage inside try/catch for restricted iframes
-       */
-      function safeStorageGet(key) {
-        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    // Seconds Duration Breakdown
+    function runDurationCalc() {
+      const raw = Number(document.getElementById("durInput").value);
+      const area = document.getElementById("durResultArea");
+      if (!Number.isFinite(raw) || raw < 0) {
+        area.innerHTML = `<div class="error-msg">${t("errInvalidTs")}</div>`;
+        return;
       }
-      function safeStorageSet(key, val) {
-        try { window.localStorage.setItem(key, val); } catch (e) { /* ignore */ }
-      }
+      const totalSec = Math.floor(raw);
+      const days = Math.floor(totalSec / 86400);
+      const rem1 = totalSec % 86400;
+      const hours = Math.floor(rem1 / 3600);
+      const rem2 = rem1 % 3600;
+      const mins = Math.floor(rem2 / 60);
+      const secs = rem2 % 60;
 
-      /**
-       * Show floating toast notification (replaces alert())
-       */
-      function showToast(message) {
-        const container = $('toastContainer');
-        const msgEl = $('toastMessage');
-        msgEl.textContent = message;
-        container.classList.remove('opacity-0', 'translate-y-2');
-        container.classList.add('opacity-100', 'translate-y-0');
+      const breakdownStr = `${days}${t("unitDays")} ${hours}${t("unitHours")} ${mins}${t("unitMinutes")} ${secs}${t("unitSeconds")}`;
+      area.innerHTML = renderKvRows([
+        { key: t("durBreakdown"), val: breakdownStr },
+        { key: t("durTotalDays"), val: (totalSec / 86400).toFixed(4) },
+        { key: t("durTotalHours"), val: (totalSec / 3600).toFixed(2) },
+        { key: t("durTotalMins"), val: (totalSec / 60).toFixed(2) }
+      ]);
+    }
 
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          container.classList.remove('opacity-100', 'translate-y-0');
-          container.classList.add('opacity-0', 'translate-y-2');
-        }, 2000);
-      }
-
-      /**
-       * Copy text to clipboard using document.execCommand('copy') for reliable iFrame support
-       */
-      function copyToClipboard(text) {
-        if (!text || text === '-') {
-          showToast(t('toastNothingToCopy'));
-          return;
-        }
-        try {
-          const textarea = document.createElement('textarea');
-          textarea.value = String(text);
-          textarea.setAttribute('readonly', '');
-          textarea.style.position = 'fixed';
-          textarea.style.left = '-9999px';
-          textarea.style.top = '0';
-          document.body.appendChild(textarea);
-          textarea.select();
-          textarea.setSelectionRange(0, textarea.value.length);
-          const ok = document.execCommand('copy');
-          document.body.removeChild(textarea);
-          if (ok) {
-            showToast(t('toastCopied'));
-          }
-        } catch (err) {
-          console.error('Copy failed:', err);
-        }
+    // Batch Converter
+    function runBatchConvert() {
+      const lines = document.getElementById("batchInput").value
+        .split(/?
+/)
+        .map(l => l.trim())
+        .filter(Boolean);
+      const useUtc = document.getElementById("batchTz").value === "utc";
+      const area = document.getElementById("batchResultArea");
+      if (!lines.length) {
+        area.innerHTML = "";
+        return;
       }
 
-      /**
-       * Pad number with leading zero
-       */
-      function pad2(n) {
-        return String(n).padStart(2, '0');
-      }
-
-      /**
-       * Get user's local timezone name and UTC offset string (e.g., Asia/Seoul, UTC+09:00)
-       */
-      function getLocalTimezoneLabel(date = new Date()) {
-        let tzName = '';
-        try {
-          tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        } catch (e) {
-          tzName = '';
-        }
-        const offsetMin = -date.getTimezoneOffset();
-        const sign = offsetMin >= 0 ? '+' : '-';
-        const absMin = Math.abs(offsetMin);
-        const hh = pad2(Math.floor(absMin / 60));
-        const mm = pad2(absMin % 60);
-        const offsetStr = `UTC${sign}${hh}:${mm}`;
-        return tzName ? `${tzName} (${offsetStr})` : offsetStr;
-      }
-
-      /**
-       * Format Date object cleanly in UTC or Local time
-       */
-      function formatDateHuman(date, isUtc) {
-        try {
-          const localeMap = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
-          const locale = localeMap[state.lang] || 'en-US';
-          const options = {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            weekday: 'short',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false,
-            timeZone: isUtc ? 'UTC' : undefined,
-          };
-          const formatted = new Intl.DateTimeFormat(locale, options).format(date);
-          return isUtc ? `${formatted} GMT` : formatted;
-        } catch (e) {
-          return isUtc ? date.toUTCString() : date.toString();
-        }
-      }
-
-      /**
-       * Format compact YYYY-MM-DD HH:mm:ss string for tables
-       */
-      function formatDateCompact(date, isUtc) {
-        const y = isUtc ? date.getUTCFullYear() : date.getFullYear();
-        const mo = pad2((isUtc ? date.getUTCMonth() : date.getMonth()) + 1);
-        const d = pad2(isUtc ? date.getUTCDate() : date.getDate());
-        const h = pad2(isUtc ? date.getUTCHours() : date.getHours());
-        const mi = pad2(isUtc ? date.getUTCMinutes() : date.getMinutes());
-        const s = pad2(isUtc ? date.getUTCSeconds() : date.getSeconds());
-        return `${y}-${mo}-${d} ${h}:${mi}:${s}`;
-      }
-
-      /**
-       * Format localized relative time string using Intl.RelativeTimeFormat
-       */
-      function formatRelativeTime(targetMs, baseMs = Date.now()) {
-        const diffSec = Math.round((targetMs - baseMs) / 1000);
-        if (Math.abs(diffSec) < 2) return t('relNow');
-
-        const units = [
-          { unit: 'year', secs: 31536000 },
-          { unit: 'month', secs: 2592000 },
-          { unit: 'week', secs: 604800 },
-          { unit: 'day', secs: 86400 },
-          { unit: 'hour', secs: 3600 },
-          { unit: 'minute', secs: 60 },
-          { unit: 'second', secs: 1 },
-        ];
-
-        const localeMap = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
-        const locale = localeMap[state.lang] || 'en';
-
-        for (const { unit, secs } of units) {
-          if (Math.abs(diffSec) >= secs || unit === 'second') {
-            const value = Math.round(diffSec / secs);
-            try {
-              const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
-              return rtf.format(value, unit);
-            } catch (e) {
-              return value > 0 ? `+${value} ${unit}` : `${value} ${unit}`;
-            }
+      const rowsHtml = lines.map(line => {
+        const parsedTs = parseTimestampToMs(line);
+        if (parsedTs) {
+          const d = new Date(parsedTs.ms);
+          if (!isNaN(d.getTime())) {
+            const main = useUtc ? formatUtc(d) : formatLocal(d);
+            return `<tr>
+              <td class="mono">${line}</td>
+              <td><span class="badge">${parsedTs.unit}</span></td>
+              <td class="mono">${main}</td>
+              <td class="mono">${d.toISOString()}</td>
+            </tr>`;
           }
         }
-        return t('relNow');
-      }
-
-      /**
-       * Parse raw timestamp string and auto-detect unit (s, ms, µs, ns)
-       * Follows epochconverter.com magnitude heuristics
-       */
-      function parseEpochTimestamp(rawInput) {
-        const trimmed = String(rawInput || '').trim();
-        if (!trimmed || !/^-?\d+(\.\d+)?$/.test(trimmed)) {
-          return { error: 'invalid' };
+        // Try parsing as date string
+        let normalized = line;
+        if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(line)) {
+          normalized = line.replace(/\s+/, "T") + (useUtc ? "Z" : "");
+        } else if (/^\d{4}-\d{2}-\d{2}$/.test(line)) {
+          normalized = line + (useUtc ? "T00:00:00Z" : "T00:00:00");
         }
-
-        const num = Number(trimmed);
-        if (!Number.isFinite(num)) {
-          return { error: 'invalid' };
+        const dt = new Date(normalized);
+        if (!isNaN(dt.getTime())) {
+          const sec = Math.floor(dt.getTime() / 1000);
+          return `<tr>
+            <td class="mono">${line}</td>
+            <td><span class="badge">Date</span></td>
+            <td class="mono"><span class="clickable-code" data-copy="${sec}">${sec} (s)</span></td>
+            <td class="mono"><span class="clickable-code" data-copy="${dt.getTime()}">${dt.getTime()} (ms)</span></td>
+          </tr>`;
         }
+        return `<tr>
+          <td class="mono">${line}</td>
+          <td>-</td>
+          <td colspan="2" style="color: var(--danger);">${t("errInvalidDate")}</td>
+        </tr>`;
+      }).join("");
 
-        const absVal = Math.abs(num);
-        let unitKey = 'unitAutoSec';
-        let ms = num * 1000;
+      area.innerHTML = `<div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>${t("colInput")}</th>
+            <th>${t("colType")}</th>
+            <th>${t("colOutputMain")}</th>
+            <th>${t("colOutputSub")}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>`;
+    }
 
-        if (absVal >= 1e17) {
-          // Nanoseconds
-          unitKey = 'unitAutoNs';
-          ms = num / 1e6;
-        } else if (absVal >= 1e14) {
-          // Microseconds
-          unitKey = 'unitAutoUs';
-          ms = num / 1e3;
-        } else if (absVal >= 1e11) {
-          // Milliseconds
-          unitKey = 'unitAutoMs';
-          ms = num;
-        } else {
-          // Seconds
-          unitKey = 'unitAutoSec';
-          ms = num * 1000;
-        }
+    // Code Snippets
+    function renderSnippets() {
+      const q = document.getElementById("codeSearch").value.trim().toLowerCase();
+      const filtered = CODE_SNIPPETS.filter(s => s.lang.toLowerCase().includes(q));
+      document.getElementById("snippetGrid").innerHTML = filtered.map(s => `
+        <div class="snippet-card">
+          <div class="snippet-head">
+            <span>${s.lang}</span>
+            <button class="copy-mini" type="button" data-copy="${s.code.replace(/"/g, "&quot;")}">${t("copy")}</button>
+          </div>
+          <div class="snippet-body">${s.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+        </div>
+      `).join("");
+    }
 
-        const date = new Date(ms);
-        if (Number.isNaN(date.getTime())) {
-          return { error: 'range' };
-        }
-
-        return { date, ms, unitKey };
+    // ==================== DATE DIFFERENCE CALCULATOR ====================
+    function calcCalendarDiff(startDate, endDate, useUtc) {
+      let reversed = false;
+      let s = new Date(startDate.getTime());
+      let e = new Date(endDate.getTime());
+      if (e.getTime() < s.getTime()) {
+        reversed = true;
+        [s, e] = [e, s];
       }
 
-      /* =====================================================================
-         5. THEME MANAGEMENT (LIGHT / DARK)
-         ===================================================================== */
-      function initTheme() {
-        const saved = safeStorageGet('epoch_theme');
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = saved ? saved === 'dark' : prefersDark;
-        document.documentElement.classList.toggle('dark', isDark);
+      const getParts = (dt) => useUtc
+        ? { y: dt.getUTCFullYear(), m: dt.getUTCMonth(), d: dt.getUTCDate(), h: dt.getUTCHours(), min: dt.getUTCMinutes(), sec: dt.getUTCSeconds() }
+        : { y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), h: dt.getHours(), min: dt.getMinutes(), sec: dt.getSeconds() };
+
+      const sp = getParts(s);
+      const ep = getParts(e);
+
+      let years = ep.y - sp.y;
+      let months = ep.m - sp.m;
+      let days = ep.d - sp.d;
+      let hours = ep.h - sp.h;
+      let minutes = ep.min - sp.min;
+      let seconds = ep.sec - sp.sec;
+
+      if (seconds < 0) {
+        seconds += 60;
+        minutes -= 1;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours -= 1;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days -= 1;
+      }
+      if (days < 0) {
+        // Days in previous month of end date
+        const prevMonthDays = useUtc
+          ? new Date(Date.UTC(ep.y, ep.m, 0)).getUTCDate()
+          : new Date(ep.y, ep.m, 0).getDate();
+        days += prevMonthDays;
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
       }
 
-      function toggleTheme() {
-        const isDark = document.documentElement.classList.toggle('dark');
-        safeStorageSet('epoch_theme', isDark ? 'dark' : 'light');
+      return { years, months, days, hours, minutes, seconds, reversed };
+    }
+
+    function runDateDiff() {
+      const useUtc = document.getElementById("diffTz").value === "utc";
+      const includeEnd = document.getElementById("diffIncludeEnd").checked;
+      const sDate = readDateFields("diffS", useUtc);
+      let eDate = readDateFields("diffE", useUtc);
+      const area = document.getElementById("diffResultArea");
+
+      if (!sDate || !eDate) {
+        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
+        return;
       }
 
-      /* =====================================================================
-         6. LIVE EPOCH CLOCK
-         ===================================================================== */
-      function renderLiveClock() {
-        const nowMs = state.liveNowMs;
-        const nowSec = Math.floor(nowMs / 1000);
-        const nowDate = new Date(nowMs);
-
-        $('liveEpochSec').textContent = String(nowSec);
-        $('liveEpochMs').textContent = String(nowMs);
-        $('liveUtcTime').textContent = formatDateCompact(nowDate, true) + ' UTC';
-        $('liveLocalTime').textContent = formatDateCompact(nowDate, false);
-        $('liveTzBadge').textContent = getLocalTimezoneLabel(nowDate);
+      if (includeEnd) {
+        eDate = new Date(eDate.getTime() + 86400 * 1000);
       }
 
-      function tickLiveClock() {
-        if (!state.isPaused) {
-          state.liveNowMs = Date.now();
-          renderLiveClock();
-        }
+      const cal = calcCalendarDiff(sDate, eDate, useUtc);
+      const absMs = Math.abs(eDate.getTime() - sDate.getTime());
+      const totalSec = Math.floor(absMs / 1000);
+      const totalMin = totalSec / 60;
+      const totalHours = totalSec / 3600;
+      const totalDays = totalSec / 86400;
+      const wholeWeeks = Math.floor(Math.floor(totalDays) / 7);
+      const remDays = Math.floor(totalDays) % 7;
+
+      const summaryStr = `${cal.years}${t("unitYears")} ${cal.months}${t("unitMonths")} ${cal.days}${t("unitDays")} ${cal.hours}${t("unitHours")} ${cal.minutes}${t("unitMinutes")} ${cal.seconds}${t("unitSeconds")}`;
+      const weeksStr = `${wholeWeeks}${t("unitWeeks")} ${remDays}${t("unitDays")}`;
+
+      area.innerHTML = `
+        ${cal.reversed ? `<div class="error-msg" style="margin-bottom: 12px;">${t("diffReverseNote")}</div>` : ""}
+        <div class="diff-summary">
+          <div>
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-subtle); margin-bottom: 2px;">${t("diffCalendarLabel")}</div>
+            <div class="diff-summary-text">${summaryStr}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-copy="${summaryStr}">${t("copy")}</button>
+        </div>
+        ${renderKvRows([
+          { key: t("diffTotalDays"), val: `${totalDays.toFixed(4)} (${Math.floor(totalDays).toLocaleString()} ${t("unitDays")})`, copyVal: totalDays.toFixed(4) },
+          { key: t("diffTotalWeeks"), val: weeksStr },
+          { key: t("diffTotalHours"), val: totalHours.toLocaleString(undefined, { maximumFractionDigits: 2 }), copyVal: totalHours.toFixed(2) },
+          { key: t("diffTotalMins"), val: totalMin.toLocaleString(undefined, { maximumFractionDigits: 2 }), copyVal: Math.floor(totalMin) },
+          { key: t("diffTotalSecs"), val: totalSec.toLocaleString(), copyVal: totalSec },
+          { key: t("diffTotalMs"), val: absMs.toLocaleString(), copyVal: absMs },
+          { key: t("diffStartEpoch"), val: `${Math.floor(sDate.getTime() / 1000)} / ${sDate.getTime()}`, copyVal: Math.floor(sDate.getTime() / 1000) },
+          { key: t("diffEndEpoch"), val: `${Math.floor(eDate.getTime() / 1000)} / ${eDate.getTime()}`, copyVal: Math.floor(eDate.getTime() / 1000) }
+        ])}
+      `;
+    }
+
+    // Add / Subtract Time
+    function runAddSub() {
+      const useUtc = document.getElementById("addSubTz").value === "utc";
+      const op = document.getElementById("addSubOp").value === "sub" ? -1 : 1;
+      const base = readDateFields("as", useUtc);
+      const area = document.getElementById("addSubResultArea");
+      if (!base) {
+        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
+        return;
       }
 
-      function togglePauseClock() {
-        state.isPaused = !state.isPaused;
-        const dot = $('livePulseDot');
-        const badge = $('liveStatusBadge');
-        const pauseIcon = $('pauseIcon');
-        const playIcon = $('playIcon');
-        const label = $('pauseResumeLabel');
+      const dy = Number(document.getElementById("asDeltaYear").value || 0) * op;
+      const dm = Number(document.getElementById("asDeltaMonth").value || 0) * op;
+      const dw = Number(document.getElementById("asDeltaWeek").value || 0) * op;
+      const dd = Number(document.getElementById("asDeltaDay").value || 0) * op;
+      const dh = Number(document.getElementById("asDeltaHour").value || 0) * op;
+      const dmin = Number(document.getElementById("asDeltaMin").value || 0) * op;
+      const ds = Number(document.getElementById("asDeltaSec").value || 0) * op;
 
-        if (state.isPaused) {
-          dot.classList.add('opacity-30');
-          badge.textContent = t('statusPaused');
-          badge.className = 'text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70';
-          pauseIcon.classList.add('hidden');
-          playIcon.classList.remove('hidden');
-          label.textContent = t('btnResume');
-        } else {
-          state.liveNowMs = Date.now();
-          renderLiveClock();
-          dot.classList.remove('opacity-30');
-          badge.textContent = t('statusLive');
-          badge.className = 'text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70';
-          pauseIcon.classList.remove('hidden');
-          playIcon.classList.add('hidden');
-          label.textContent = t('btnPause');
-        }
-      }
-
-      /* =====================================================================
-         7. TIMESTAMP -> HUMAN DATE CONVERTER
-         ===================================================================== */
-      function updateTsToDate() {
-        const raw = $('tsInput').value;
-        const parsed = parseEpochTimestamp(raw);
-        const errBox = $('tsErrorBox');
-        const resBox = $('tsResultBox');
-        const unitBadge = $('detectedUnitBadge');
-
-        if (parsed.error) {
-          errBox.textContent = parsed.error === 'range' ? t('errOutOfRange') : t('errInvalidTs');
-          errBox.classList.remove('hidden');
-          resBox.classList.add('opacity-40');
-          unitBadge.textContent = '-';
-          return;
-        }
-
-        errBox.classList.add('hidden');
-        resBox.classList.remove('opacity-40');
-
-        const { date, ms, unitKey } = parsed;
-        unitBadge.textContent = t(unitKey);
-        $('resTsGmt').textContent = formatDateHuman(date, true);
-        $('resLocalTzInfo').textContent = getLocalTimezoneLabel(date);
-        $('resTsLocal').textContent = formatDateHuman(date, false);
-        $('resTsIso').textContent = date.toISOString();
-        $('resTsRelative').textContent = formatRelativeTime(ms);
-      }
-
-      /* =====================================================================
-         8. HUMAN DATE -> TIMESTAMP CONVERTER
-         ===================================================================== */
-      function populateDateInputsWithNow() {
-        const now = new Date();
-        const isUtc = state.d2tTz === 'utc';
-        $('inYear').value = isUtc ? now.getUTCFullYear() : now.getFullYear();
-        $('inMonth').value = (isUtc ? now.getUTCMonth() : now.getMonth()) + 1;
-        $('inDay').value = isUtc ? now.getUTCDate() : now.getDate();
-        $('inHour').value = isUtc ? now.getUTCHours() : now.getHours();
-        $('inMinute').value = isUtc ? now.getUTCMinutes() : now.getMinutes();
-        $('inSecond').value = isUtc ? now.getUTCSeconds() : now.getSeconds();
-        updateDateToTs();
-      }
-
-      function updateDateToTs() {
-        const y = parseInt($('inYear').value, 10);
-        const mo = parseInt($('inMonth').value, 10);
-        const d = parseInt($('inDay').value, 10);
-        const h = parseInt($('inHour').value, 10) || 0;
-        const mi = parseInt($('inMinute').value, 10) || 0;
-        const s = parseInt($('inSecond').value, 10) || 0;
-
-        if (Number.isNaN(y) || Number.isNaN(mo) || Number.isNaN(d)) {
-          $('resDateEpochSec').textContent = '-';
-          $('resDateEpochMs').textContent = '-';
-          $('resDateConfirmGmt').textContent = '-';
-          $('resDateConfirmLocal').textContent = '-';
-          return;
-        }
-
-        let date;
-        if (state.d2tTz === 'utc') {
-          date = new Date(Date.UTC(y, mo - 1, d, h, mi, s));
-        } else {
-          date = new Date(y, mo - 1, d, h, mi, s);
-        }
-
-        if (Number.isNaN(date.getTime())) {
-          $('resDateEpochSec').textContent = '-';
-          $('resDateEpochMs').textContent = '-';
-          $('resDateConfirmGmt').textContent = '-';
-          $('resDateConfirmLocal').textContent = '-';
-          return;
-        }
-
-        const ms = date.getTime();
-        const sec = Math.floor(ms / 1000);
-        $('resDateEpochSec').textContent = String(sec);
-        $('resDateEpochMs').textContent = String(ms);
-        $('resDateConfirmGmt').textContent = formatDateCompact(date, true) + ' UTC';
-        $('resDateConfirmLocal').textContent = formatDateCompact(date, false);
-      }
-
-      function updateD2tTzButtons() {
-        document.querySelectorAll('.d2t-tz-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-d2t-tz') === state.d2tTz;
-          btn.className = active
-            ? 'd2t-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
-            : 'd2t-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
-        });
-      }
-
-      /* =====================================================================
-         9. QUICK REFERENCE: START & END TIMESTAMPS
-         ===================================================================== */
-      function renderQuickReference() {
-        const now = new Date();
-        const isUtc = state.qrefTz === 'utc';
-        const y = isUtc ? now.getUTCFullYear() : now.getFullYear();
-        const mo = isUtc ? now.getUTCMonth() : now.getMonth();
-        const d = isUtc ? now.getUTCDate() : now.getDate();
-
-        const makeDate = (yr, mn, dy, hr, mi, sc) =>
-          isUtc ? new Date(Date.UTC(yr, mn, dy, hr, mi, sc)) : new Date(yr, mn, dy, hr, mi, sc);
-
-        const rows = [
-          {
-            label: t('periodToday'),
-            start: makeDate(y, mo, d, 0, 0, 0),
-            end: makeDate(y, mo, d, 23, 59, 59),
-          },
-          {
-            label: t('periodMonth'),
-            start: makeDate(y, mo, 1, 0, 0, 0),
-            end: makeDate(y, mo + 1, 0, 23, 59, 59),
-          },
-          {
-            label: t('periodYear'),
-            start: makeDate(y, 0, 1, 0, 0, 0),
-            end: makeDate(y, 11, 31, 23, 59, 59),
-          },
-        ];
-
-        const tbody = $('quickRefTableBody');
-        tbody.innerHTML = rows.map((row) => {
-          const startSec = Math.floor(row.start.getTime() / 1000);
-          const endSec = Math.floor(row.end.getTime() / 1000);
-          const startHuman = formatDateCompact(row.start, isUtc);
-          const endHuman = formatDateCompact(row.end, isUtc);
-
-          return `
-            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="py-3 pr-3 font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">${row.label}</td>
-              <td class="py-3 px-3">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${startSec}</span>
-                  <button type="button" data-copy-raw="${startSec}" class="copy-raw-btn p-1 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer" title="Copy">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
-                  </button>
-                </div>
-                <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${startHuman}</div>
-              </td>
-              <td class="py-3 pl-3">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${endSec}</span>
-                  <button type="button" data-copy-raw="${endSec}" class="copy-raw-btn p-1 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer" title="Copy">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
-                  </button>
-                </div>
-                <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${endHuman}</div>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      function updateQrefTzButtons() {
-        document.querySelectorAll('.qref-tz-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-qref-tz') === state.qrefTz;
-          btn.className = active
-            ? 'qref-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
-            : 'qref-tz-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
-        });
-      }
-
-      /* =====================================================================
-         10. SECONDS TO DAYS / HOURS / MINUTES / SECONDS CONVERTER
-         ===================================================================== */
-      function updateDurationConverter() {
-        const raw = Number($('durationInput').value);
-        const totalSec = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0;
-
-        const days = Math.floor(totalSec / 86400);
-        const remAfterDays = totalSec % 86400;
-        const hours = Math.floor(remAfterDays / 3600);
-        const remAfterHours = remAfterDays % 3600;
-        const minutes = Math.floor(remAfterHours / 60);
-        const seconds = remAfterHours % 60;
-
-        $('durDays').textContent = days.toLocaleString();
-        $('durHours').textContent = String(hours);
-        $('durMinutes').textContent = String(minutes);
-        $('durSeconds').textContent = String(seconds);
-
-        const formatter = TRANSLATIONS[state.lang].durationFormat;
-        $('durSummary').textContent = formatter(days.toLocaleString(), hours, minutes, seconds);
-      }
-
-      /* =====================================================================
-         11. BATCH CONVERTER
-         ===================================================================== */
-      function updateBatchConverter() {
-        const lines = $('batchInput').value
-          .split(/\r?\n/)
-          .map((l) => l.trim())
-          .filter((l) => l.length > 0);
-
-        const tbody = $('batchOutputBody');
-
-        if (lines.length === 0) {
-          state.batchExportText = '';
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="4" class="py-8 px-4 text-center font-sans text-xs sm:text-sm text-slate-400 dark:text-slate-500">
-                ${t('batchEmpty')}
-              </td>
-            </tr>
-          `;
-          return;
-        }
-
-        const exportRows = [`Input\tGMT / UTC\tLocal Time\tISO 8601`];
-
-        tbody.innerHTML = lines.map((line) => {
-          const parsed = parseEpochTimestamp(line);
-          if (parsed.error) {
-            exportRows.push(`${line}\t${t('batchInvalid')}\t-\t-`);
-            return `
-              <tr class="bg-rose-50/40 dark:bg-rose-950/20">
-                <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(line)}</td>
-                <td colspan="3" class="py-2.5 px-3 font-sans text-rose-600 dark:text-rose-400">${t('batchInvalid')}</td>
-              </tr>
-            `;
-          }
-
-          const gmt = formatDateCompact(parsed.date, true) + ' UTC';
-          const local = formatDateCompact(parsed.date, false);
-          const iso = parsed.date.toISOString();
-          exportRows.push(`${line}\t${gmt}\t${local}\t${iso}`);
-
-          return `
-            <tr class="hover:bg-slate-100/70 dark:hover:bg-slate-900/60 transition-colors">
-              <td class="py-2.5 px-3 font-semibold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">${escapeHtml(line)}</td>
-              <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">${gmt}</td>
-              <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">${local}</td>
-              <td class="py-2.5 px-3 text-slate-600 dark:text-slate-400 whitespace-nowrap">${iso}</td>
-            </tr>
-          `;
-        }).join('');
-
-        state.batchExportText = exportRows.join('\n');
-      }
-
-      /**
-       * Escape HTML entities to prevent XSS when rendering user text in tables
-       */
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      /* =====================================================================
-         12. DEVELOPER CODE REFERENCE
-         ===================================================================== */
-      function renderCodeReference() {
-        const query = ($('codeSearchInput').value || '').trim().toLowerCase();
-        const filtered = CODE_SNIPPETS.filter((item) =>
-          item.lang.toLowerCase().includes(query) || item.code.toLowerCase().includes(query)
-        );
-
-        const grid = $('codeRefGrid');
-
-        if (filtered.length === 0) {
-          grid.innerHTML = `
-            <div class="col-span-full py-8 text-center text-sm text-slate-400 dark:text-slate-500">
-              ${t('codeNoResults')}
-            </div>
-          `;
-          return;
-        }
-
-        grid.innerHTML = filtered.map((item) => {
-          const note = item.note[state.lang] || item.note.en;
-          return `
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(item.lang)}</span>
-                <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(note)}</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
-                <code class="font-mono text-xs text-indigo-700 dark:text-indigo-300 overflow-x-auto whitespace-nowrap">${escapeHtml(item.code)}</code>
-                <button
-                  type="button"
-                  data-copy-raw="${escapeHtml(item.code)}"
-                  class="copy-raw-btn p-1.5 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors shrink-0 cursor-pointer"
-                  title="${t('btnCopy')}"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      /* =====================================================================
-         13. LANGUAGE SWITCHING
-         ===================================================================== */
-      function applyLanguage(lang) {
-        if (!TRANSLATIONS[lang]) lang = 'ko';
-        state.lang = lang;
-        safeStorageSet('epoch_lang', lang);
-
-        document.documentElement.lang = lang;
-        document.title = t('pageTitle');
-
-        // Update static i18n text nodes
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (TRANSLATIONS[lang][key]) {
-            el.textContent = TRANSLATIONS[lang][key];
-          }
-        });
-
-        // Update i18n placeholders
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-          const key = el.getAttribute('data-i18n-placeholder');
-          if (TRANSLATIONS[lang][key]) {
-            el.setAttribute('placeholder', TRANSLATIONS[lang][key]);
-          }
-        });
-
-        // Update active state on language buttons
-        document.querySelectorAll('.lang-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-lang-btn') === lang;
-          btn.className = active
-            ? 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
-            : 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
-        });
-
-        // Update pause/resume dynamic labels
-        $('liveStatusBadge').textContent = state.isPaused ? t('statusPaused') : t('statusLive');
-        $('pauseResumeLabel').textContent = state.isPaused ? t('btnResume') : t('btnPause');
-
-        // Re-render all dynamic sections with the new locale
-        renderLiveClock();
-        updateTsToDate();
-        updateDateToTs();
-        renderQuickReference();
-        updateDurationConverter();
-        updateBatchConverter();
-        renderCodeReference();
-      }
-
-      /* =====================================================================
-         14. EVENT LISTENERS & INITIALIZATION
-         ===================================================================== */
-      function bindEvents() {
-        // Language switcher buttons
-        document.querySelectorAll('.lang-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            applyLanguage(btn.getAttribute('data-lang-btn'));
-          });
-        });
-
-        // Theme toggle
-        $('themeToggleBtn').addEventListener('click', toggleTheme);
-
-        // Live clock controls
-        $('pauseResumeBtn').addEventListener('click', togglePauseClock);
-        $('copyLiveSecBtn').addEventListener('click', () => copyToClipboard($('liveEpochSec').textContent));
-        $('copyLiveMsBtn').addEventListener('click', () => copyToClipboard($('liveEpochMs').textContent));
-        $('copyLiveUtcBtn').addEventListener('click', () => copyToClipboard($('liveUtcTime').textContent));
-        $('copyLiveLocalBtn').addEventListener('click', () => copyToClipboard($('liveLocalTime').textContent));
-
-        // Timestamp -> Date converter
-        $('tsInput').addEventListener('input', updateTsToDate);
-        $('useCurrentTsBtn').addEventListener('click', () => {
-          $('tsInput').value = String(Math.floor(Date.now() / 1000));
-          updateTsToDate();
-        });
-
-        // Date -> Timestamp converter
-        document.querySelectorAll('.d2t-input').forEach((input) => {
-          input.addEventListener('input', updateDateToTs);
-        });
-        $('resetDateNowBtn').addEventListener('click', populateDateInputsWithNow);
-        document.querySelectorAll('.d2t-tz-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.d2tTz = btn.getAttribute('data-d2t-tz');
-            updateD2tTzButtons();
-            updateDateToTs();
-          });
-        });
-
-        // Quick Reference timezone toggle
-        document.querySelectorAll('.qref-tz-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.qrefTz = btn.getAttribute('data-qref-tz');
-            updateQrefTzButtons();
-            renderQuickReference();
-          });
-        });
-
-        // Duration converter
-        $('durationInput').addEventListener('input', updateDurationConverter);
-        document.querySelectorAll('.dur-preset-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            $('durationInput').value = btn.getAttribute('data-dur-preset');
-            updateDurationConverter();
-          });
-        });
-
-        // Batch converter
-        $('batchInput').addEventListener('input', updateBatchConverter);
-        $('batchSampleBtn').addEventListener('click', () => {
-          const nowSec = Math.floor(Date.now() / 1000);
-          $('batchInput').value = [
-            nowSec,
-            nowSec * 1000,
-            1700000000,
-            946684800,
-            0,
-          ].join('\n');
-          updateBatchConverter();
-        });
-        $('batchClearBtn').addEventListener('click', () => {
-          $('batchInput').value = '';
-          updateBatchConverter();
-        });
-        $('batchCopyAllBtn').addEventListener('click', () => {
-          copyToClipboard(state.batchExportText);
-        });
-
-        // Developer code search
-        $('codeSearchInput').addEventListener('input', renderCodeReference);
-
-        // Delegated click handler for all copy buttons (target ID or raw value)
-        document.addEventListener('click', (e) => {
-          const targetBtn = e.target.closest('.copy-btn');
-          if (targetBtn) {
-            const targetId = targetBtn.getAttribute('data-copy-target');
-            const targetEl = $(targetId);
-            if (targetEl) copyToClipboard(targetEl.textContent);
-            return;
-          }
-
-          const rawBtn = e.target.closest('.copy-raw-btn');
-          if (rawBtn) {
-            copyToClipboard(rawBtn.getAttribute('data-copy-raw'));
-          }
-        });
-      }
-
-      function init() {
-        initTheme();
-        bindEvents();
-
-        // Pre-fill initial values
-        $('tsInput').value = String(Math.floor(Date.now() / 1000));
-        updateD2tTzButtons();
-        updateQrefTzButtons();
-        populateDateInputsWithNow();
-
-        // Restore saved language or default to Korean ('ko')
-        const savedLang = safeStorageGet('epoch_lang');
-        applyLanguage(savedLang && TRANSLATIONS[savedLang] ? savedLang : 'ko');
-
-        // Start live clock interval
-        setInterval(tickLiveClock, 250);
-      }
-
-      // Initialize once DOM is ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+      const res = new Date(base.getTime());
+      if (useUtc) {
+        res.setUTCFullYear(res.getUTCFullYear() + dy);
+        res.setUTCMonth(res.getUTCMonth() + dm);
+        res.setUTCDate(res.getUTCDate() + dw * 7 + dd);
+        res.setUTCHours(res.getUTCHours() + dh);
+        res.setUTCMinutes(res.getUTCMinutes() + dmin);
+        res.setUTCSeconds(res.getUTCSeconds() + ds);
       } else {
-        init();
+        res.setFullYear(res.getFullYear() + dy);
+        res.setMonth(res.getMonth() + dm);
+        res.setDate(res.getDate() + dw * 7 + dd);
+        res.setHours(res.getHours() + dh);
+        res.setMinutes(res.getMinutes() + dmin);
+        res.setSeconds(res.getSeconds() + ds);
       }
-    })();
+
+      area.innerHTML = renderKvRows([
+        { key: t("resResultLocal"), val: formatLocal(res) },
+        { key: t("resResultUtc"), val: formatUtc(res) },
+        { key: t("resIso"), val: res.toISOString() },
+        { key: t("resEpochSec"), val: Math.floor(res.getTime() / 1000) },
+        { key: t("resEpochMs"), val: res.getTime() }
+      ]);
+    }
+
+    // Apply I18N
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("epoch_lang", lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (I18N[lang][key]) el.setAttribute("placeholder", I18N[lang][key]);
+      });
+
+      document.getElementById("toggleLiveText").textContent = isLiveRunning ? t("pause") : t("resume");
+      updateThemeLabel();
+      renderRefTable();
+      runTsToDate();
+      runDateToTs();
+      runDurationCalc();
+      runDateDiff();
+      runAddSub();
+      if (document.getElementById("batchInput").value.trim()) runBatchConvert();
+    }
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("themeText").textContent = isDark ? t("lightMode") : t("darkMode");
+    }
+
+    // Event Delegation for Copy
+    document.addEventListener("click", (e) => {
+      const copyTarget = e.target.closest("[data-copy]");
+      if (copyTarget) {
+        copyText(copyTarget.getAttribute("data-copy"), copyTarget.classList.contains("copy-mini") ? copyTarget : null);
+      }
+    });
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      // Theme init
+      if (localStorage.getItem("epoch_theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem("epoch_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+        updateThemeLabel();
+      });
+
+      // Language buttons
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      });
+
+      // Main tabs
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(tab.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Live controls
+      document.getElementById("copyLiveSecBtn").addEventListener("click", () => {
+        copyText(document.getElementById("liveEpochSec").textContent);
+      });
+      document.getElementById("copyLiveMsBtn").addEventListener("click", () => {
+        copyText(document.getElementById("liveEpochMs").textContent);
+      });
+      document.getElementById("toggleLiveBtn").addEventListener("click", () => {
+        isLiveRunning = !isLiveRunning;
+        document.getElementById("liveDot").classList.toggle("paused", !isLiveRunning);
+        document.getElementById("toggleLiveText").textContent = isLiveRunning ? t("pause") : t("resume");
+      });
+
+      // Populate initial defaults
+      const now = new Date();
+      document.getElementById("tsInput").value = Math.floor(now.getTime() / 1000);
+      fillDateFields("d2t", now, false);
+      fillDateFields("diffS", new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0), false);
+      fillDateFields("diffE", now, false);
+      fillDateFields("as", now, false);
+
+      // Tab 1 Listeners
+      document.getElementById("tsNowBtn").addEventListener("click", () => {
+        document.getElementById("tsInput").value = Math.floor(Date.now() / 1000);
+        runTsToDate();
+      });
+      document.getElementById("tsConvertBtn").addEventListener("click", runTsToDate);
+      document.getElementById("tsInput").addEventListener("input", runTsToDate);
+
+      document.getElementById("d2tNowBtn").addEventListener("click", () => {
+        fillDateFields("d2t", new Date(), document.getElementById("dateToTsTz").value === "utc");
+        runDateToTs();
+      });
+      document.getElementById("d2tZeroBtn").addEventListener("click", () => {
+        document.getElementById("d2tHour").value = 0;
+        document.getElementById("d2tMin").value = 0;
+        document.getElementById("d2tSec").value = 0;
+        runDateToTs();
+      });
+      document.getElementById("d2tConvertBtn").addEventListener("click", runDateToTs);
+      document.getElementById("dateToTsTz").addEventListener("change", runDateToTs);
+
+      document.getElementById("refTz").addEventListener("change", renderRefTable);
+
+      document.getElementById("durConvertBtn").addEventListener("click", runDurationCalc);
+      document.getElementById("durInput").addEventListener("input", runDurationCalc);
+      document.querySelectorAll(".dur-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("durInput").value = btn.dataset.sec;
+          runDurationCalc();
+        });
+      });
+
+      document.getElementById("batchSampleBtn").addEventListener("click", () => {
+        const s = Math.floor(Date.now() / 1000);
+        document.getElementById("batchInput").value = `${s}
+${s * 1000}
+1700000000
+2026-11-30 15:30:00
+2027-01-01`;
+        runBatchConvert();
+      });
+      document.getElementById("batchRunBtn").addEventListener("click", runBatchConvert);
+      document.getElementById("batchTz").addEventListener("change", runBatchConvert);
+
+      document.getElementById("codeSearch").addEventListener("input", renderSnippets);
+
+      // Tab 2 Listeners
+      document.getElementById("diffStartNowBtn").addEventListener("click", () => {
+        fillDateFields("diffS", new Date(), document.getElementById("diffTz").value === "utc");
+        runDateDiff();
+      });
+      document.getElementById("diffStartMidnightBtn").addEventListener("click", () => {
+        document.getElementById("diffSHour").value = 0;
+        document.getElementById("diffSMin").value = 0;
+        document.getElementById("diffSSec").value = 0;
+        runDateDiff();
+      });
+      document.getElementById("diffEndNowBtn").addEventListener("click", () => {
+        fillDateFields("diffE", new Date(), document.getElementById("diffTz").value === "utc");
+        runDateDiff();
+      });
+      document.getElementById("diffEndEndDayBtn").addEventListener("click", () => {
+        document.getElementById("diffEHour").value = 23;
+        document.getElementById("diffEMin").value = 59;
+        document.getElementById("diffESec").value = 59;
+        runDateDiff();
+      });
+      document.getElementById("diffSwapBtn").addEventListener("click", () => {
+        const fields = ["Year", "Month", "Day", "Hour", "Min", "Sec"];
+        fields.forEach(f => {
+          const sEl = document.getElementById(`diffS${f}`);
+          const eEl = document.getElementById(`diffE${f}`);
+          [sEl.value, eEl.value] = [eEl.value, sEl.value];
+        });
+        runDateDiff();
+      });
+      document.getElementById("diffCalcBtn").addEventListener("click", runDateDiff);
+      document.getElementById("diffTz").addEventListener("change", runDateDiff);
+      document.getElementById("diffIncludeEnd").addEventListener("change", runDateDiff);
+
+      document.getElementById("addSubNowBtn").addEventListener("click", () => {
+        fillDateFields("as", new Date(), document.getElementById("addSubTz").value === "utc");
+        runAddSub();
+      });
+      document.getElementById("addSubCalcBtn").addEventListener("click", runAddSub);
+      document.getElementById("addSubTz").addEventListener("change", runAddSub);
+      document.getElementById("addSubOp").addEventListener("change", runAddSub);
+
+      renderSnippets();
+      applyLanguage(currentLang);
+      updateLiveClock();
+      setInterval(updateLiveClock, 100);
+    });
   </script>
 </body>
 </html>
