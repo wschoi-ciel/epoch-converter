@@ -31,6 +31,10 @@
       --danger-soft: #fef2f2;
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
+      --clock-bezel: #1e293b;
+      --clock-dial: #ffffff;
+      --clock-hand: #0f172a;
+      --clock-second: #dc2626;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow: 0 4px 12px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.05);
       --radius: 14px;
@@ -62,6 +66,10 @@
       --danger-soft: rgba(248, 113, 113, 0.14);
       --code-bg: #030712;
       --code-text: #e2e8f0;
+      --clock-bezel: #e2e8f0;
+      --clock-dial: #0f172a;
+      --clock-hand: #f8fafc;
+      --clock-second: #f87171;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
@@ -513,6 +521,18 @@
       color: #fff;
     }
 
+    .btn-navy {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #fff;
+    }
+
     .btn-sm {
       padding: 5px 10px;
       font-size: 12px;
@@ -575,6 +595,156 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+    }
+
+    /* Analog World Clock Grid (Inspired by epochconverter.com/clock) */
+    .wc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 18px;
+    }
+
+    .wc-add-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wc-add-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .wc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .wc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .wc-grid { grid-template-columns: 1fr; }
+    }
+
+    .wc-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wc-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .wc-remove-btn {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-subtle);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .wc-remove-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .wc-city {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .wc-sub {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+      min-height: 16px;
+    }
+
+    .wc-dial-wrap {
+      margin: 14px auto;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wc-dial-svg {
+      width: 136px;
+      height: 136px;
+      overflow: visible;
+    }
+
+    .wc-date-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .wc-time-line {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .wc-time-line:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .wc-custom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     /* Key-Value Output Box */
@@ -1210,7 +1380,6 @@
 
     <!-- ==================== TAB 3: WEEK NUMBERS ==================== -->
     <section id="tab-week" class="tab-panel">
-      <!-- Current Week Summary Stats -->
       <div class="grid-3">
         <div class="stat-card">
           <div class="stat-label" data-i18n="wkCurIso">현재 ISO 8601 주차</div>
@@ -1230,7 +1399,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Date -> Week Number -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">🔍 <span data-i18n="wkDateLookupTitle">특정 날짜의 주차 조회</span></div>
@@ -1247,7 +1415,6 @@
           <div id="wkDateResultArea"></div>
         </div>
 
-        <!-- Week Number -> Start/End Dates -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">📆 <span data-i18n="wkNumLookupTitle">주차 번호 → 시작·종료일 조회</span></div>
@@ -1264,7 +1431,6 @@
         </div>
       </div>
 
-      <!-- Full Year Week Numbers Table -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">📋 <span data-i18n="wkTableTitle">연간 ISO 주차 전체 일람표</span></div>
@@ -1318,7 +1484,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Date -> Day of Year -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">📅 <span data-i18n="doyFromDateTitle">날짜 → 연중 일수(1~366) 계산</span></div>
@@ -1335,7 +1500,6 @@
           <div id="doyResultArea"></div>
         </div>
 
-        <!-- Day Number -> Date -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">🔢 <span data-i18n="doyToDateTitle">연중 일수(Day #) → 날짜 변환</span></div>
@@ -1351,7 +1515,6 @@
         </div>
       </div>
 
-      <!-- Month Start Day Numbers Reference -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">📑 <span data-i18n="doyMonthRefTitle">월별 시작·종료 연중 일수 기준표</span></div>
@@ -1373,55 +1536,49 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: WORLD CLOCK & TIME ZONES ==================== -->
+    <!-- ==================== TAB 5: WORLD CLOCK (ANALOG DIAL CARDS) ==================== -->
     <section id="tab-tz" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🌍 <span data-i18n="tzConvTitle">글로벌 시간대 일괄 변환기 (World Time Zones)</span></div>
+          <div>
+            <div class="card-title">🌍 <span data-i18n="wcTitle">세계 시계 (World Clock)</span></div>
+            <div style="font-size: 12.5px; color: var(--text-subtle); margin-top: 2px;" data-i18n="wcSubtitle">주요 도시의 현재 현지 시각 및 아날로그 시계</div>
+          </div>
           <div class="toolbar-group">
             <label class="checkbox-label">
               <input type="checkbox" id="tzLiveMode" checked />
               <span data-i18n="tzLiveFollow">실시간 현재 시각 연동</span>
             </label>
+            <button class="btn btn-sm" id="wcResetBtn" type="button" data-i18n="wcResetDefault">기본 4개 도시로 초기화</button>
           </div>
         </div>
 
-        <div class="toolbar-row">
-          <div class="toolbar-group" style="flex: 1; min-width: 260px;">
-            <input type="text" id="tzCustomInput" placeholder="1700000000 또는 2026-11-30 15:30:00" />
+        <!-- Add City Bar (Matching reference screenshot) -->
+        <div class="wc-toolbar">
+          <div class="wc-add-group">
+            <span class="wc-add-label" data-i18n="wcAddCityLabel">도시 추가</span>
+            <select id="wcCitySelect" style="width: auto; min-width: 240px; padding: 7px 10px; font-size: 13px; font-family: var(--sans);"></select>
+            <button class="btn btn-navy" id="wcAddCityBtn" type="button" data-i18n="wcAddCityBtn">도시 추가</button>
           </div>
           <div class="toolbar-group">
-            <select id="tzInputBasis" style="width: auto; padding: 8px 10px; font-size: 13px; font-family: var(--sans);">
-              <option value="local" data-i18n="tzInputLocal">입력 기준: 로컬 시간</option>
-              <option value="utc" data-i18n="tzInputUtc">입력 기준: UTC</option>
+            <input type="text" id="tzCustomInput" style="width: 225px; padding: 7px 10px; font-size: 13px;" data-i18n-placeholder="wcTimePlaceholder" placeholder="특정 Epoch 또는 날짜 입력..." />
+            <select id="tzInputBasis" style="width: auto; padding: 7px 9px; font-size: 12.5px; font-family: var(--sans);">
+              <option value="local" data-i18n="tzInputLocal">로컬 기준</option>
+              <option value="utc" data-i18n="tzInputUtc">UTC 기준</option>
             </select>
-            <button class="btn" id="tzSetNowBtn" type="button" data-i18n="now">현재 시간</button>
-            <button class="btn btn-primary" id="tzApplyBtn" type="button" data-i18n="convert">변환</button>
+            <button class="btn btn-sm" id="tzApplyBtn" type="button" data-i18n="convert">적용</button>
           </div>
         </div>
 
-        <div id="tzErrorArea" style="margin-bottom: 10px;"></div>
+        <div id="tzErrorArea" style="margin-bottom: 12px;"></div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="colCityZone">도시 / 타임존</th>
-                <th data-i18n="colOffset">UTC 오프셋</th>
-                <th data-i18n="colLocalDateTime">현지 날짜 및 시각</th>
-                <th data-i18n="colDayDiff">로컬 대비 날짜</th>
-                <th data-i18n="colAction">복사</th>
-              </tr>
-            </thead>
-            <tbody id="tzTableBody"></tbody>
-          </table>
-        </div>
+        <!-- Analog Clock Cards Grid -->
+        <div class="wc-grid" id="wcGrid"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 6: COUNTDOWN & LEAP YEAR ==================== -->
     <section id="tab-cd" class="tab-panel">
-      <!-- Countdown Timer -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">⏳ <span data-i18n="cdTitle">목표 시각 실시간 카운트다운</span></div>
@@ -1464,7 +1621,6 @@
         <div id="cdMetaArea"></div>
       </div>
 
-      <!-- Leap Year Checker -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">📅 <span data-i18n="leapTitle">윤년 (Leap Year) 판별기 및 연도 정보</span></div>
@@ -1612,15 +1768,16 @@
         resDoyNum: "연중 일수 번호",
         resDoyRemain: "해당 연도 남은 일수",
         resTargetDate: "변환된 날짜",
-        tzConvTitle: "글로벌 시간대 일괄 변환기 (World Time Zones)",
+        wcTitle: "세계 시계 (World Clock)",
+        wcSubtitle: "주요 도시의 현재 현지 시각 및 아날로그 시계",
+        wcAddCityLabel: "도시 추가",
+        wcAddCityBtn: "도시 추가",
+        wcSelectPlaceholder: "도시 또는 시간대를 선택하세요",
+        wcResetDefault: "기본 4개 도시로 초기화",
+        wcTimePlaceholder: "특정 Epoch 또는 날짜 입력...",
         tzLiveFollow: "실시간 현재 시각 연동",
-        tzInputLocal: "입력 기준: 로컬 시간",
-        tzInputUtc: "입력 기준: UTC",
-        colCityZone: "도시 / 타임존",
-        colOffset: "UTC 오프셋",
-        colLocalDateTime: "현지 날짜 및 시각",
-        colDayDiff: "로컬 대비 날짜",
-        colAction: "복사",
+        tzInputLocal: "로컬 기준",
+        tzInputUtc: "UTC 기준",
         cdTitle: "목표 시각 실시간 카운트다운",
         cdEventPlaceholder: "이벤트 이름 입력 (예: 프로젝트 런칭, 새해 카운트다운)...",
         presetEod: "오늘 자정",
@@ -1659,7 +1816,7 @@
         menuDiff: "Date Difference",
         menuWeek: "Week Numbers",
         menuDoy: "Day of Year",
-        menuTz: "Time Zones",
+        menuTz: "World Clock",
         menuCd: "Countdown & Leap",
         liveTitle: "Current Real-Time Unix Epoch Timestamp (Seconds)",
         copySec: "Copy (s)",
@@ -1772,15 +1929,16 @@
         resDoyNum: "Day of Year",
         resDoyRemain: "Remaining Days",
         resTargetDate: "Converted Date",
-        tzConvTitle: "World Clock & Multi-Time Zone Converter",
+        wcTitle: "World Clock",
+        wcSubtitle: "The current local time in major cities around the world",
+        wcAddCityLabel: "Add city",
+        wcAddCityBtn: "Add city",
+        wcSelectPlaceholder: "Choose a city or time zone",
+        wcResetDefault: "Reset to 4 Default Cities",
+        wcTimePlaceholder: "Custom Epoch or date...",
         tzLiveFollow: "Live Real-Time Sync",
-        tzInputLocal: "Input Basis: Local Time",
-        tzInputUtc: "Input Basis: UTC",
-        colCityZone: "City / Time Zone",
-        colOffset: "UTC Offset",
-        colLocalDateTime: "Date & Time",
-        colDayDiff: "Relative Day",
-        colAction: "Copy",
+        tzInputLocal: "Local Basis",
+        tzInputUtc: "UTC Basis",
         cdTitle: "Live Target Date Countdown",
         cdEventPlaceholder: "Event label (e.g. Product Launch, New Year)...",
         presetEod: "End of Today",
@@ -1819,7 +1977,7 @@
         menuDiff: "日時差分・加減算",
         menuWeek: "週番号 (Week #)",
         menuDoy: "年間通算日 (Day #)",
-        menuTz: "世界時計・時差",
+        menuTz: "世界時計",
         menuCd: "カウントダウン・閏年",
         liveTitle: "現在のリアルタイム Unix Epoch タイムスタンプ（秒）",
         copySec: "秒(s)をコピー",
@@ -1932,15 +2090,16 @@
         resDoyNum: "年間通算日",
         resDoyRemain: "年の残り日数",
         resTargetDate: "変換された日付",
-        tzConvTitle: "世界時計・タイムゾーン一括変換",
+        wcTitle: "世界時計 (World Clock)",
+        wcSubtitle: "世界の主要都市の現在時刻とアナログ時計",
+        wcAddCityLabel: "都市を追加",
+        wcAddCityBtn: "都市を追加",
+        wcSelectPlaceholder: "都市またはタイムゾーンを選択",
+        wcResetDefault: "基本4都市に戻す",
+        wcTimePlaceholder: "Epoch または日時を入力...",
         tzLiveFollow: "リアルタイム現在時刻に連動",
-        tzInputLocal: "入力基準: ローカル時間",
-        tzInputUtc: "入力基準: UTC",
-        colCityZone: "都市 / タイムゾーン",
-        colOffset: "UTC オフセット",
-        colLocalDateTime: "現地日時",
-        colDayDiff: "ローカルとの日付差",
-        colAction: "コピー",
+        tzInputLocal: "ローカル基準",
+        tzInputUtc: "UTC 基準",
         cdTitle: "目標日時のリアルタイムカウントダウン",
         cdEventPlaceholder: "イベント名（例: リリース日、新年カウントダウン）...",
         presetEod: "今日の24時",
@@ -1979,7 +2138,7 @@
         menuDiff: "日期差值 · 加减",
         menuWeek: "周数 (Week #)",
         menuDoy: "年中第几天 (Day #)",
-        menuTz: "世界时区",
+        menuTz: "世界时钟",
         menuCd: "倒计时 · 闰年",
         liveTitle: "当前实时 Unix Epoch 时间戳（秒）",
         copySec: "复制秒(s)",
@@ -2092,15 +2251,16 @@
         resDoyNum: "年中第几天",
         resDoyRemain: "当年剩余天数",
         resTargetDate: "转换后日期",
-        tzConvTitle: "世界时钟与多时区批量转换器",
+        wcTitle: "世界时钟 (World Clock)",
+        wcSubtitle: "全球主要城市的当前当地时间与模拟指针表盘",
+        wcAddCityLabel: "添加城市",
+        wcAddCityBtn: "添加城市",
+        wcSelectPlaceholder: "选择城市或时区",
+        wcResetDefault: "恢复默认4个城市",
+        wcTimePlaceholder: "输入指定 Epoch 或日期...",
         tzLiveFollow: "同步当前实时时间",
-        tzInputLocal: "输入基准：本地时间",
-        tzInputUtc: "输入基准：UTC",
-        colCityZone: "城市 / 时区",
-        colOffset: "UTC 偏移",
-        colLocalDateTime: "当地日期与时间",
-        colDayDiff: "相对本地日期",
-        colAction: "复制",
+        tzInputLocal: "本地基准",
+        tzInputUtc: "UTC 基准",
         cdTitle: "目标时间实时倒计时",
         cdEventPlaceholder: "输入事件名称（如：项目上线、新年倒计时）...",
         presetEod: "今晚零点",
@@ -2132,20 +2292,37 @@
       }
     };
 
-    const WORLD_ZONES = [
-      { id: "UTC", label: "UTC / GMT (Coordinated Universal Time)" },
-      { id: "Asia/Seoul", label: "Seoul (KST)" },
-      { id: "Asia/Tokyo", label: "Tokyo (JST)" },
-      { id: "Asia/Shanghai", label: "Beijing / Shanghai (CST)" },
-      { id: "Asia/Singapore", label: "Singapore (SGT)" },
-      { id: "Asia/Kolkata", label: "Mumbai / New Delhi (IST)" },
-      { id: "Europe/London", label: "London (GMT / BST)" },
-      { id: "Europe/Paris", label: "Paris / Berlin (CET / CEST)" },
-      { id: "America/New_York", label: "New York (EST / EDT)" },
-      { id: "America/Chicago", label: "Chicago (CST / CDT)" },
-      { id: "America/Los_Angeles", label: "San Francisco / LA (PST / PDT)" },
-      { id: "Australia/Sydney", label: "Sydney (AEST / AEDT)" }
+    const CITY_CATALOG = [
+      { id: "Asia/Seoul", city: "Seoul", sub: "Korea Standard Time" },
+      { id: "Europe/London", city: "London", sub: "Dublin, Lisbon" },
+      { id: "America/New_York", city: "New York", sub: "Washington DC, Toronto" },
+      { id: "Europe/Berlin", city: "Berlin", sub: "Paris, Rome, Madrid" },
+      { id: "UTC", city: "UTC / GMT", sub: "Greenwich Mean Time" },
+      { id: "Asia/Tokyo", city: "Tokyo", sub: "Osaka, Sapporo" },
+      { id: "Asia/Shanghai", city: "Beijing", sub: "Shanghai, Hong Kong, Taipei" },
+      { id: "Asia/Singapore", city: "Singapore", sub: "Kuala Lumpur" },
+      { id: "Asia/Kolkata", city: "Mumbai", sub: "New Delhi, Bangalore" },
+      { id: "Asia/Dubai", city: "Dubai", sub: "Abu Dhabi, Muscat" },
+      { id: "Europe/Paris", city: "Paris", sub: "Brussels, Amsterdam" },
+      { id: "America/Chicago", city: "Chicago", sub: "Mexico City, Dallas" },
+      { id: "America/Los_Angeles", city: "Los Angeles", sub: "San Francisco, Seattle" },
+      { id: "America/Sao_Paulo", city: "São Paulo", sub: "Rio de Janeiro" },
+      { id: "Australia/Sydney", city: "Sydney", sub: "Melbourne" }
     ];
+
+    const DEFAULT_CITY_IDS = ["Asia/Seoul", "Europe/London", "America/New_York", "Europe/Berlin"];
+
+    let activeCityIds = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("epoch_wc_cities") || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return [...DEFAULT_CITY_IDS];
+    })();
+
+    function saveActiveCities() {
+      localStorage.setItem("epoch_wc_cities", JSON.stringify(activeCityIds));
+    }
 
     const CODE_SNIPPETS = [
       {
@@ -2348,7 +2525,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
 
     function getISOWeekInfo(y, m1to12, d) {
       const target = new Date(Date.UTC(y, m1to12 - 1, d));
-      const dayNum = target.getUTCDay() || 7; // 1=Mon .. 7=Sun
+      const dayNum = target.getUTCDay() || 7;
       const thursday = new Date(Date.UTC(y, m1to12 - 1, d + 4 - dayNum));
       const isoYear = thursday.getUTCFullYear();
       const yearStart = new Date(Date.UTC(isoYear, 0, 1));
@@ -2396,7 +2573,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       }
 
       if (document.getElementById("tzLiveMode").checked) {
-        renderWorldZones(now);
+        updateWorldClocks(now);
       }
 
       updateCountdownTick(now);
@@ -2949,64 +3126,141 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       document.getElementById("doyMonthTableBody").innerHTML = rows;
     }
 
-    // ==================== TAB 5: WORLD TIME ZONES ====================
-    function getTzOffsetString(date, timeZone) {
+    // ==================== TAB 5: ANALOG WORLD CLOCK CARDS ====================
+    function getNumericOffset(date, timeZone) {
       try {
         const parts = new Intl.DateTimeFormat("en-US", {
           timeZone,
-          timeZoneName: "shortOffset"
+          timeZoneName: "longOffset"
         }).formatToParts(date);
         const tzPart = parts.find(p => p.type === "timeZoneName");
-        return tzPart ? tzPart.value.replace("GMT", "UTC") : "UTC";
-      } catch (e) {
-        return "UTC";
-      }
+        if (tzPart) {
+          const cleaned = tzPart.value.replace("GMT", "");
+          return cleaned || "+00:00";
+        }
+      } catch (e) {}
+      return "+00:00";
     }
 
-    function formatInTimeZone(date, timeZone) {
-      const parts = new Intl.DateTimeFormat("en-CA", {
+    function getZoneClockParts(date, timeZone) {
+      const parts = new Intl.DateTimeFormat("en-US", {
         timeZone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
+        hour: "numeric",
+        minute: "numeric",
+        second: "numeric",
         hour12: false
       }).formatToParts(date);
       const map = {};
-      parts.forEach(p => { map[p.type] = p.value; });
-      const hh = map.hour === "24" ? "00" : map.hour;
-      return {
-        ymd: `${map.year}-${map.month}-${map.day}`,
-        full: `${map.year}-${map.month}-${map.day} ${hh}:${map.minute}:${map.second}`
-      };
+      parts.forEach(p => { map[p.type] = Number(p.value); });
+      const hour24 = map.hour === 24 ? 0 : (map.hour || 0);
+      const minute = map.minute || 0;
+      const second = map.second || 0;
+
+      const dateStr = new Intl.DateTimeFormat(currentLang, {
+        timeZone,
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      }).format(date);
+
+      const timeStr = new Intl.DateTimeFormat(currentLang, {
+        timeZone,
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(date);
+
+      const offsetStr = getNumericOffset(date, timeZone);
+
+      return { hour24, minute, second, dateStr, timeStr, offsetStr };
     }
 
-    function renderWorldZones(targetDate) {
-      const localYmd = formatYMD(targetDate.getFullYear(), targetDate.getMonth() + 1, targetDate.getDate());
-      const localMidUtc = Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
-      const rtf = new Intl.RelativeTimeFormat(currentLang, { numeric: "auto" });
+    function buildDialTicksSvg() {
+      let ticks = "";
+      for (let i = 0; i < 12; i++) {
+        const angle = i * 30;
+        ticks += `<line x1="50" y1="7.5" x2="50" y2="14.5" stroke="var(--clock-bezel)" stroke-width="3.2" stroke-linecap="butt" transform="rotate(${angle} 50 50)" />`;
+      }
+      return ticks;
+    }
 
-      const rows = WORLD_ZONES.map(z => {
-        const fmt = formatInTimeZone(targetDate, z.id);
-        const offset = getTzOffsetString(targetDate, z.id);
-        const [zy, zm, zd] = fmt.ymd.split("-").map(Number);
-        const zoneMidUtc = Date.UTC(zy, zm - 1, zd);
-        const dayDiff = Math.round((zoneMidUtc - localMidUtc) / 86400000);
-        const relDay = rtf.format(dayDiff, "day");
-        const badgeCls = dayDiff === 0 ? "badge" : (dayDiff > 0 ? "badge badge-success" : "badge badge-warning");
+    const DIAL_TICKS_MARKUP = buildDialTicksSvg();
 
-        return `<tr>
-          <td><strong>${z.label}</strong></td>
-          <td class="mono">${offset}</td>
-          <td class="mono tabular">${fmt.full}</td>
-          <td><span class="${badgeCls}">${relDay}</span></td>
-          <td><button class="copy-mini" type="button" data-copy="${fmt.full} (${offset})">${t("copy")}</button></td>
-        </tr>`;
+    function populateCitySelect() {
+      const sel = document.getElementById("wcCitySelect");
+      const available = CITY_CATALOG.filter(c => !activeCityIds.includes(c.id));
+      if (available.length === 0) {
+        sel.innerHTML = `<option value="">—</option>`;
+        sel.disabled = true;
+      } else {
+        sel.disabled = false;
+        sel.innerHTML = `<option value="">${t("wcSelectPlaceholder")}</option>` +
+          available.map(c => `<option value="${c.id}">${c.city} (${c.sub})</option>`).join("");
+      }
+    }
+
+    function renderWorldClockCards(targetDate = new Date()) {
+      const grid = document.getElementById("wcGrid");
+      grid.innerHTML = activeCityIds.map(zoneId => {
+        const meta = CITY_CATALOG.find(c => c.id === zoneId) || { id: zoneId, city: zoneId, sub: "" };
+        const safeId = zoneId.replace(/[^a-zA-Z0-9]/g, "_");
+        return `
+          <div class="wc-card" data-zone="${zoneId}">
+            <button class="wc-remove-btn" type="button" data-remove-zone="${zoneId}" title="Remove">×</button>
+            <div>
+              <div class="wc-city">${meta.city}</div>
+              <div class="wc-sub">${meta.sub}</div>
+            </div>
+            <div class="wc-dial-wrap">
+              <svg class="wc-dial-svg" viewBox="0 0 100 100" aria-label="${meta.city} analog clock">
+                <circle cx="50" cy="50" r="45.5" fill="var(--clock-dial)" stroke="var(--clock-bezel)" stroke-width="4.5" />
+                ${DIAL_TICKS_MARKUP}
+                <line id="hand-h-${safeId}" x1="50" y1="50" x2="50" y2="26" stroke="var(--clock-hand)" stroke-width="4.4" stroke-linecap="round" />
+                <line id="hand-m-${safeId}" x1="50" y1="50" x2="50" y2="17" stroke="var(--clock-hand)" stroke-width="3.2" stroke-linecap="round" />
+                <line id="hand-s-${safeId}" x1="50" y1="59" x2="50" y2="14" stroke="var(--clock-second)" stroke-width="1.5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="3.6" fill="var(--clock-hand)" />
+                <circle cx="50" cy="50" r="1.2" fill="var(--clock-second)" />
+              </svg>
+            </div>
+            <div>
+              <div class="wc-date-line" id="wc-date-${safeId}">-</div>
+              <div class="wc-time-line tabular" id="wc-time-${safeId}" data-copy="">-</div>
+            </div>
+          </div>
+        `;
       }).join("");
 
-      document.getElementById("tzTableBody").innerHTML = rows;
+      populateCitySelect();
+      updateWorldClocks(targetDate);
+    }
+
+    function updateWorldClocks(targetDate) {
+      activeCityIds.forEach(zoneId => {
+        const safeId = zoneId.replace(/[^a-zA-Z0-9]/g, "_");
+        const hEl = document.getElementById(`hand-h-${safeId}`);
+        if (!hEl) return;
+        const mEl = document.getElementById(`hand-m-${safeId}`);
+        const sEl = document.getElementById(`hand-s-${safeId}`);
+        const dateEl = document.getElementById(`wc-date-${safeId}`);
+        const timeEl = document.getElementById(`wc-time-${safeId}`);
+
+        const p = getZoneClockParts(targetDate, zoneId);
+        const secAngle = p.second * 6;
+        const minAngle = (p.minute + p.second / 60) * 6;
+        const hourAngle = ((p.hour24 % 12) + p.minute / 60 + p.second / 3600) * 30;
+
+        hEl.setAttribute("transform", `rotate(${hourAngle.toFixed(2)} 50 50)`);
+        mEl.setAttribute("transform", `rotate(${minAngle.toFixed(2)} 50 50)`);
+        sEl.setAttribute("transform", `rotate(${secAngle.toFixed(2)} 50 50)`);
+
+        dateEl.textContent = p.dateStr;
+        const fullTimeText = `${p.timeStr} ${p.offsetStr}`;
+        timeEl.textContent = fullTimeText;
+        const meta = CITY_CATALOG.find(c => c.id === zoneId);
+        timeEl.setAttribute("data-copy", `${meta ? meta.city : zoneId}: ${p.dateStr} ${fullTimeText}`);
+      });
     }
 
     function applyCustomTzInput() {
@@ -3014,7 +3268,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       const errArea = document.getElementById("tzErrorArea");
       errArea.innerHTML = "";
       if (!raw) {
-        renderWorldZones(new Date());
+        updateWorldClocks(new Date());
         return;
       }
       document.getElementById("tzLiveMode").checked = false;
@@ -3022,7 +3276,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       if (parsedTs) {
         const d = new Date(parsedTs.ms);
         if (!isNaN(d.getTime())) {
-          renderWorldZones(d);
+          updateWorldClocks(d);
           return;
         }
       }
@@ -3038,7 +3292,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
         errArea.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
         return;
       }
-      renderWorldZones(dt);
+      updateWorldClocks(dt);
     }
 
     // ==================== TAB 6: COUNTDOWN & LEAP YEAR ====================
@@ -3172,7 +3426,8 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       renderDoyProgress();
       runDoyFromDate();
       runDoyToDate();
-      renderWorldZones(new Date());
+      populateCitySelect();
+      updateWorldClocks(new Date());
       updateCountdownTick(new Date());
       runLeapYearCheck();
       if (document.getElementById("batchInput").value.trim()) runBatchConvert();
@@ -3185,9 +3440,20 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
 
     // Global Click Delegation
     document.addEventListener("click", (e) => {
+      const removeZoneBtn = e.target.closest("[data-remove-zone]");
+      if (removeZoneBtn) {
+        const zId = removeZoneBtn.getAttribute("data-remove-zone");
+        if (activeCityIds.length > 1) {
+          activeCityIds = activeCityIds.filter(id => id !== zId);
+          saveActiveCities();
+          renderWorldClockCards(new Date());
+        }
+        return;
+      }
       const copyTarget = e.target.closest("[data-copy]");
       if (copyTarget) {
-        copyText(copyTarget.getAttribute("data-copy"), copyTarget.classList.contains("copy-mini") ? copyTarget : null);
+        const val = copyTarget.getAttribute("data-copy");
+        if (val) copyText(val, copyTarget.classList.contains("copy-mini") ? copyTarget : null);
         return;
       }
       const leapPill = e.target.closest("[data-leap-year]");
@@ -3255,7 +3521,6 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       document.getElementById("doyRevYear").value = y;
       document.getElementById("doyRevNum").value = getDayOfYear(y, m, d);
 
-      // Default countdown: New Year's Day next year
       fillDateFields("cd", new Date(y + 1, 0, 1, 0, 0, 0), false, true);
       document.getElementById("leapYearInput").value = y;
 
@@ -3369,20 +3634,33 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       document.getElementById("doyCalcBtn").addEventListener("click", runDoyFromDate);
       document.getElementById("doyRevCalcBtn").addEventListener("click", runDoyToDate);
 
-      // Tab 5 Listeners (Time Zones)
+      // Tab 5 Listeners (Analog World Clock Cards)
+      document.getElementById("wcAddCityBtn").addEventListener("click", () => {
+        const val = document.getElementById("wcCitySelect").value;
+        if (val && !activeCityIds.includes(val)) {
+          activeCityIds.push(val);
+          saveActiveCities();
+          renderWorldClockCards(document.getElementById("tzLiveMode").checked ? new Date() : undefined);
+          if (!document.getElementById("tzLiveMode").checked) applyCustomTzInput();
+        }
+      });
+
+      document.getElementById("wcResetBtn").addEventListener("click", () => {
+        activeCityIds = [...DEFAULT_CITY_IDS];
+        saveActiveCities();
+        document.getElementById("tzCustomInput").value = "";
+        document.getElementById("tzErrorArea").innerHTML = "";
+        document.getElementById("tzLiveMode").checked = true;
+        renderWorldClockCards(new Date());
+      });
+
       document.getElementById("tzLiveMode").addEventListener("change", (e) => {
         if (e.target.checked) {
           document.getElementById("tzErrorArea").innerHTML = "";
-          renderWorldZones(new Date());
+          updateWorldClocks(new Date());
         } else {
           applyCustomTzInput();
         }
-      });
-      document.getElementById("tzSetNowBtn").addEventListener("click", () => {
-        const cur = new Date();
-        document.getElementById("tzCustomInput").value = Math.floor(cur.getTime() / 1000);
-        document.getElementById("tzLiveMode").checked = false;
-        renderWorldZones(cur);
       });
       document.getElementById("tzApplyBtn").addEventListener("click", applyCustomTzInput);
       document.getElementById("tzInputBasis").addEventListener("change", () => {
@@ -3420,6 +3698,7 @@ DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
       document.getElementById("leapYearInput").addEventListener("input", runLeapYearCheck);
 
       renderSnippets();
+      renderWorldClockCards(new Date());
       applyLanguage(currentLang);
       updateLiveClock();
       setInterval(updateLiveClock, 100);
