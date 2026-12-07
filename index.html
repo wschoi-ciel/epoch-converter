@@ -3,8 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Epoch Converter — Unix Timestamp & Date-Time Suite</title>
+  <title>Epoch Converter — Unix 타임스탬프 변환기 &amp; 날짜·시간 계산 도구</title>
+  <meta name="description" content="실시간 Unix Epoch 타임스탬프(초·밀리초)와 날짜·시간 상호 변환, 날짜 차이 계산, ISO 주차, 연중 일수, 세계 시계, 카운트다운 및 JavaScript·Python·Java·SQL·Excel 변환 코드 가이드를 제공합니다." />
+  <meta name="keywords" content="Unix Timestamp, Epoch Converter, 유닉스 타임스탬프 변환기, 타임스탬프 날짜 변환, 밀리초 변환, KST UTC 변환, 날짜 차이 계산기, ISO 주차, 세계 시계, 2038년 문제" />
+  <meta name="author" content="Epoch Converter" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://epoch-converter.vercel.app/" />
+
+  <!-- Multilingual Alternate Links (SEO) -->
+  <link rel="alternate" hreflang="x-default" href="https://epoch-converter.vercel.app/" />
+  <link rel="alternate" hreflang="ko" href="https://epoch-converter.vercel.app/?lang=ko" />
+  <link rel="alternate" hreflang="en" href="https://epoch-converter.vercel.app/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://epoch-converter.vercel.app/?lang=ja" />
+  <link rel="alternate" hreflang="zh" href="https://epoch-converter.vercel.app/?lang=zh" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Epoch Converter" />
+  <meta property="og:title" content="Epoch Converter — Unix 타임스탬프 &amp; 날짜·시간 변환 도구" />
+  <meta property="og:description" content="10자리 초(Seconds) 및 13자리 밀리초(Milliseconds) 유닉스 타임스탬프 즉시 변환, 세계 시계, 날짜 차이 계산 및 개발자 코드 레퍼런스." />
+  <meta property="og:url" content="https://epoch-converter.vercel.app/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Epoch Converter — Unix Timestamp &amp; Date-Time Suite" />
+  <meta name="twitter:description" content="실시간 Unix Epoch 타임스탬프 변환기, 날짜 차이 계산, 세계 시계 및 개발자 코드 스니펫." />
+
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231e3a8a'/%3E%3Ccircle cx='32' cy='32' r='25.5' fill='%23ffffff' stroke='%2393c5fd' stroke-width='1.5'/%3E%3Cline x1='32' y1='10' x2='32' y2='15' stroke='%231e293b' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='32' y1='49' x2='32' y2='54' stroke='%231e293b' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='10' y1='32' x2='15' y2='32' stroke='%231e293b' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='49' y1='32' x2='54' y2='32' stroke='%231e293b' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='13' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='51' cy='21' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='51' cy='43' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='43' cy='51' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='21' cy='51' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='13' cy='43' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='13' cy='21' r='1.4' fill='%2364748b'/%3E%3Ccircle cx='21' cy='13' r='1.4' fill='%2364748b'/%3E%3Cline x1='32' y1='32' x2='21.5' y2='23.5' stroke='%230f172a' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='44.5' y2='19.5' stroke='%232563eb' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='32' y1='36' x2='32' y2='13' stroke='%23dc2626' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='1.2' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Structured Data (WebApplication & FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Epoch Converter",
+        "url": "https://epoch-converter.vercel.app/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "inLanguage": ["ko", "en", "ja", "zh"],
+        "description": "Unix Epoch 타임스탬프와 인간이 읽을 수 있는 날짜·시간 상호 변환, 날짜 차이 계산, 세계 시계 및 개발자 코드 레퍼런스 도구",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "초(10자리)와 밀리초(13자리) 타임스탬프는 어떻게 구분하여 입력하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "별도로 단위를 선택할 필요 없이 숫자만 입력하면 자릿수를 자동으로 감지합니다. 11자리 이하 정수는 초(Seconds), 12~14자리는 밀리초(Milliseconds), 15~17자리는 마이크로초(Microseconds), 18자리 이상은 나노초(Nanoseconds)로 자동 변환됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "한국 표준시(KST, UTC+9)와 협정 세계시(UTC)는 어떤 기준으로 변환되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "유닉스 타임스탬프 자체는 타임존이 없는 UTC 기준 절대 경과 시간입니다. 타임스탬프를 날짜로 변환할 때 GMT/UTC 기준 시각과 사용자 브라우저 시간대(한국의 경우 KST, UTC+9) 시각을 동시에 표시하며, 날짜를 타임스탬프로 변환할 때는 상단 드롭다운에서 로컬 시간(Local) 또는 UTC/GMT 기준을 직접 선택할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1970년 1월 1일 이전의 날짜도 변환할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네, 가능합니다. 1970년 1월 1일 00:00:00 UTC 이전 시점은 음수(-) 유닉스 타임스탬프로 표현되며, 음수 값을 입력하거나 1970년 이전 날짜를 입력하면 정상적으로 상호 변환됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 타임스탬프나 날짜 데이터가 서버에 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 모든 시간 계산 및 변환 로직은 사용자의 웹 브라우저 내부(JavaScript)에서만 실행되며 입력된 데이터는 외부 서버로 전송되거나 저장되지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #f1f5f9;
@@ -78,7 +164,7 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       transition: background 0.2s, color 0.2s;
     }
@@ -110,6 +196,8 @@
       display: flex;
       align-items: center;
       gap: 11px;
+      text-decoration: none;
+      color: inherit;
     }
 
     .brand-icon {
@@ -595,7 +683,7 @@
       gap: 6px;
     }
 
-    /* Analog World Clock Grid (Inspired by epochconverter.com/clock) */
+    /* Analog World Clock Grid */
     .wc-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1038,6 +1126,102 @@
       .add-sub-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
+    /* Editorial Guide & FAQ Section */
+    .guide-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border);
+    }
+
+    .guide-section-header {
+      margin-bottom: 18px;
+    }
+
+    .guide-section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .guide-section-header p {
+      font-size: 13.5px;
+      color: var(--text-subtle);
+      margin-top: 3px;
+    }
+
+    .guide-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.78;
+      word-break: keep-all;
+    }
+
+    .guide-prose p strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .faq-item[open] {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .faq-item summary {
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 16px 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 11px;
+      word-break: keep-all;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -1058,20 +1242,47 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Footer */
     footer {
       text-align: center;
       color: var(--text-subtle);
       font-size: 12.5px;
-      margin-top: 28px;
-      padding-top: 16px;
+      margin-top: 32px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .footer-sep {
+      color: var(--border-strong);
+      user-select: none;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-icon">
           <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
             <circle cx="32" cy="32" r="28" fill="#ffffff"/>
@@ -1086,10 +1297,10 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title" data-i18n="appTitle">Epoch & DateTime 변환기</div>
+          <div class="brand-title" data-i18n="appTitle">Epoch &amp; DateTime 변환기</div>
           <div class="brand-sub" data-i18n="appSub">Unix 타임스탬프 · 날짜·시간 유틸리티 · 개발자 코드 레퍼런스</div>
         </div>
-      </div>
+      </a>
       <div class="header-controls">
         <div class="lang-group" role="group" aria-label="Language selector">
           <button class="lang-btn active" data-lang="ko">한국어</button>
@@ -1244,15 +1455,6 @@
         </div>
         <textarea id="batchInput" data-i18n-placeholder="batchPlaceholder" placeholder="한 줄에 하나씩 타임스탬프(초/밀리초) 또는 날짜 문자열(예: 2026-11-30 15:30:00)을 입력하세요..."></textarea>
         <div id="batchResultArea" style="margin-top: 12px;"></div>
-      </div>
-
-      <!-- Developer Code Reference -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">💻 <span data-i18n="codeTitle">언어별 Epoch 변환 코드 레퍼런스</span></div>
-          <input type="text" id="codeSearch" style="max-width: 240px; font-family: var(--sans);" data-i18n-placeholder="codeSearchPlaceholder" placeholder="언어 검색 (예: Python, Go, SQL)..." />
-        </div>
-        <div class="snippet-grid" id="snippetGrid"></div>
       </div>
     </section>
 
@@ -1542,7 +1744,6 @@
           </div>
         </div>
 
-        <!-- Add City Bar -->
         <div class="wc-toolbar">
           <div class="wc-add-group">
             <span class="wc-add-label" data-i18n="wcAddCityLabel">도시 추가</span>
@@ -1560,8 +1761,6 @@
         </div>
 
         <div id="tzErrorArea" style="margin-bottom: 12px;"></div>
-
-        <!-- Analog Clock Cards Grid -->
         <div class="wc-grid" id="wcGrid"></div>
       </div>
     </section>
@@ -1626,8 +1825,97 @@
       </div>
     </section>
 
-    <footer data-i18n="footerNote">
-      모든 시간 계산은 브라우저 로컬 환경에서 즉시 처리되며 외부 서버로 전송되지 않습니다.
+    <!-- ==================== ALWAYS-VISIBLE BOTTOM TEXT GUIDE SECTION ==================== -->
+    <article class="guide-section" aria-labelledby="guideMainHeading">
+      <div class="guide-section-header">
+        <h2 id="guideMainHeading" data-i18n="guideHeading">유닉스 타임스탬프(Unix Timestamp) 완벽 가이드 &amp; 개발자 레퍼런스</h2>
+        <p data-i18n="guideSub">개념 원리, 초·밀리초 단위 차이, 2038년 문제, 언어별 코드 스니펫 및 자주 묻는 질문</p>
+      </div>
+
+      <!-- 1. Concept & 2038 Problem (800~1,500 chars) -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📘 <span data-i18n="guideConceptTitle">유닉스 타임스탬프란 무엇인가? (기준 시점·단위·2038년 문제)</span></h3>
+          <span class="badge">UTC 1970-01-01 00:00:00</span>
+        </div>
+        <div class="guide-prose" id="guideConceptBody">
+          <p><strong>유닉스 타임스탬프(Unix Timestamp)</strong>는 유닉스(Unix) 운영체제에서 시간을 측정하기 위해 도입된 표준 시간 표현 방식으로, 협정 세계시(UTC) 기준 <strong>1970년 1월 1일 0시 0분 0초(유닉스 에포크, Unix Epoch)</strong>로부터 경과한 시간을 단 하나의 숫자로 나타냅니다. 날짜와 시각을 '2026-12-07 11:19:00'처럼 문자열로 다루면 국가별 표기 형식, 윤년, 월별 일수 차이, 서머타임(DST), 그리고 타임존(시간대) 오프셋 때문에 시스템 간 데이터 정렬과 연산이 매우 복잡해집니다. 반면 유닉스 타임스탬프는 전 세계 어디서나 동일한 기준 시점으로부터 흐른 단일 정수(Integer)이므로 데이터베이스 인덱싱, 로그 기록, API 통신, 분산 서버 간 시간 동기화에 압도적인 효율성을 제공합니다.</p>
+          <p>실무 개발 환경에서는 주로 두 가지 정밀도 단위가 사용됩니다. 첫째는 1초 단위로 증가하는 <strong>초(Seconds)</strong> 타임스탬프로, 현재 시점 기준 10자리 정수로 표현되며 표준 POSIX 시스템, Linux 셸, 데이터베이스의 UNIX_TIMESTAMP 함수 등에서 널리 쓰입니다. 둘째는 1,000분의 1초 단위를 나타내는 <strong>밀리초(Milliseconds)</strong> 타임스탬프로, 13자리 정수로 표현되며 JavaScript의 Date.now(), Java의 System.currentTimeMillis(), REST API의 고정밀 이벤트 로깅에 표준처럼 활용됩니다. 최근 고빈도 거래나 마이크로서비스 분산 추적(Tracing)에서는 16자리 마이크로초(µs)나 19자리 나노초(ns) 단위까지 확장되어 사용되기도 합니다.</p>
+          <p>유닉스 시간 체계를 다룰 때 반드시 알아두어야 할 대표적인 기술적 이슈는 <strong>2038년 문제(Year 2038 Problem, Y2K38)</strong>입니다. 초기 32비트 시스템에서는 유닉스 타임스탬프를 부호 있는 32비트 정수(Signed 32-bit Integer)로 저장했는데, 이 자료형이 표현할 수 있는 최댓값은 <strong>2,147,483,647</strong>입니다. 이 수치는 UTC 기준 <strong>2038년 1월 19일 03시 14분 07초</strong>에 도달하며, 그다음 1초가 경과하는 순간 정수 오버플로(Overflow)가 발생해 시스템이 시간을 1901년 12월 13일로 잘못 인식하는 치명적 오작동을 일으킬 수 있습니다. 현대의 64비트 운영체제와 주요 프로그래밍 언어, 최신 데이터베이스는 64비트 정수를 채택하여 약 2,920억 년 후까지 안전하게 시간을 표현할 수 있도록 이 문제를 해결했습니다.</p>
+        </div>
+      </div>
+
+      <!-- 2. Programming Language & Excel Snippets (JS, Python, Java, SQL, Excel) -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">💻 <span data-i18n="codeTitle">주요 언어 및 Excel 유닉스 타임스탬프 변환 코드</span></h3>
+          <input type="text" id="codeSearch" style="max-width: 250px; font-family: var(--sans);" data-i18n-placeholder="codeSearchPlaceholder" placeholder="언어 검색 (예: JavaScript, Python, Excel)..." />
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colLangTool">언어 / 도구</th>
+                <th data-i18n="colGetNow">현재 유닉스 시간 (초)</th>
+                <th data-i18n="colTsToDate">타임스탬프 → 날짜 변환</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JavaScript</strong></td>
+                <td class="mono"><span class="clickable-code" data-copy="Math.floor(Date.now() / 1000)">Math.floor(Date.now() / 1000)</span></td>
+                <td class="mono"><span class="clickable-code" data-copy="new Date(ts * 1000).toISOString()">new Date(ts * 1000).toISOString()</span></td>
+              </tr>
+              <tr>
+                <td><strong>Python</strong></td>
+                <td class="mono"><span class="clickable-code" data-copy="int(time.time())">int(time.time())</span></td>
+                <td class="mono"><span class="clickable-code" data-copy="datetime.fromtimestamp(ts, tz=timezone.utc)">datetime.fromtimestamp(ts, tz=timezone.utc)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Java (8+)</strong></td>
+                <td class="mono"><span class="clickable-code" data-copy="Instant.now().getEpochSecond()">Instant.now().getEpochSecond()</span></td>
+                <td class="mono"><span class="clickable-code" data-copy="Instant.ofEpochSecond(ts)">Instant.ofEpochSecond(ts)</span></td>
+              </tr>
+              <tr>
+                <td><strong>SQL (MySQL / PG)</strong></td>
+                <td class="mono"><span class="clickable-code" data-copy="SELECT UNIX_TIMESTAMP();">SELECT UNIX_TIMESTAMP();</span></td>
+                <td class="mono"><span class="clickable-code" data-copy="SELECT FROM_UNIXTIME(ts);">SELECT FROM_UNIXTIME(ts);</span> / <span class="clickable-code" data-copy="SELECT TO_TIMESTAMP(ts);">TO_TIMESTAMP(ts)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Excel / Sheets</strong></td>
+                <td class="mono"><span class="clickable-code" data-copy="=(NOW()-DATE(1970,1,1))*86400">=(NOW()-DATE(1970,1,1))*86400</span></td>
+                <td class="mono"><span class="clickable-code" data-copy="=(A1/86400)+DATE(1970,1,1)">=(A1/86400)+DATE(1970,1,1)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="snippet-grid" id="snippetGrid"></div>
+      </div>
+
+      <!-- 3. Usage & FAQ -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">❓ <span data-i18n="faqTitle">사용법 및 자주 묻는 질문 (FAQ)</span></h3>
+          <span class="badge">Help &amp; Guide</span>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </article>
+
+    <!-- Footer with Required Legal & SEO Links -->
+    <footer>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="footerHome">홈 (Epoch 변환기)</a>
+        <span class="footer-sep">|</span>
+        <a href="privacy.html" data-i18n="footerPrivacy">개인정보 처리방침 (Privacy Policy)</a>
+        <span class="footer-sep">|</span>
+        <a href="terms.html" data-i18n="footerTerms">이용약관 (Terms of Service)</a>
+        <span class="footer-sep">|</span>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <p data-i18n="footerNote">모든 시간 계산은 브라우저 로컬 환경에서 즉시 처리되며 외부 서버로 전송되지 않습니다.</p>
     </footer>
   </main>
 
@@ -1701,8 +1989,15 @@
         colType: "유형",
         colOutputMain: "변환 결과",
         colOutputSub: "보조 결과",
-        codeTitle: "언어별 Epoch 변환 코드 레퍼런스",
-        codeSearchPlaceholder: "언어 검색 (예: Python, Go, SQL)...",
+        guideHeading: "유닉스 타임스탬프(Unix Timestamp) 완벽 가이드 & 개발자 레퍼런스",
+        guideSub: "개념 원리, 초·밀리초 단위 차이, 2038년 문제, 언어별 코드 스니펫 및 자주 묻는 질문",
+        guideConceptTitle: "유닉스 타임스탬프란 무엇인가? (기준 시점·단위·2038년 문제)",
+        codeTitle: "주요 언어 및 Excel 유닉스 타임스탬프 변환 코드",
+        codeSearchPlaceholder: "언어 검색 (예: JavaScript, Python, Excel)...",
+        colLangTool: "언어 / 도구",
+        colGetNow: "현재 유닉스 시간 (초)",
+        colTsToDate: "타임스탬프 → 날짜 변환",
+        faqTitle: "사용법 및 자주 묻는 질문 (FAQ)",
         diffTitle: "두 날짜 간 정밀 차이 계산",
         includeEndDate: "종료일 포함 (+1일)",
         startDateLabel: "시작 일시 (Start)",
@@ -1794,6 +2089,9 @@
         weekendTag: "주말",
         copy: "복사",
         copied: "복사됨!",
+        footerHome: "홈 (Epoch 변환기)",
+        footerPrivacy: "개인정보 처리방침 (Privacy Policy)",
+        footerTerms: "이용약관 (Terms of Service)",
         footerNote: "모든 시간 계산은 브라우저 로컬 환경에서 즉시 처리되며 외부 서버로 전송되지 않습니다."
       },
       en: {
@@ -1862,8 +2160,15 @@
         colType: "Type",
         colOutputMain: "Primary Result",
         colOutputSub: "Secondary Result",
-        codeTitle: "Epoch Code Snippets by Language",
-        codeSearchPlaceholder: "Search language (e.g. Python, Go, SQL)...",
+        guideHeading: "Complete Unix Timestamp Guide & Developer Reference",
+        guideSub: "Epoch fundamentals, Seconds vs. Milliseconds, Year 2038 Problem, Code Snippets & FAQ",
+        guideConceptTitle: "What is a Unix Timestamp? (Epoch Baseline, Precision Units & Year 2038 Problem)",
+        codeTitle: "Unix Timestamp Conversion Code in Major Languages & Excel",
+        codeSearchPlaceholder: "Search language (e.g. JavaScript, Python, Excel)...",
+        colLangTool: "Language / Tool",
+        colGetNow: "Get Current Epoch (s)",
+        colTsToDate: "Timestamp → Date",
+        faqTitle: "Usage Guide & Frequently Asked Questions (FAQ)",
         diffTitle: "Date-to-Date Difference Calculator",
         includeEndDate: "Include end date (+1 day)",
         startDateLabel: "Start Date & Time",
@@ -1955,6 +2260,9 @@
         weekendTag: "Weekend days",
         copy: "Copy",
         copied: "Copied!",
+        footerHome: "Home (Epoch Converter)",
+        footerPrivacy: "Privacy Policy",
+        footerTerms: "Terms of Service",
         footerNote: "All calculations run locally in your browser; no data is sent to any external server."
       },
       ja: {
@@ -2023,8 +2331,15 @@
         colType: "種別",
         colOutputMain: "変換結果",
         colOutputSub: "補足結果",
-        codeTitle: "言語別 Epoch 変換コードリファレンス",
-        codeSearchPlaceholder: "言語を検索（例: Python, Go, SQL）...",
+        guideHeading: "Unix タイムスタンプ完全ガイド & 開発者リファレンス",
+        guideSub: "基本概念、秒・ミリ秒単位の違い、2038年問題、言語別コードスニ펫およびFAQ",
+        guideConceptTitle: "Unix タイムスタンプとは？（エポック基準・単位・2038年問題）",
+        codeTitle: "主要言語および Excel の Unix タイムスタンプ変換コード",
+        codeSearchPlaceholder: "言語を検索（例: JavaScript, Python, Excel）...",
+        colLangTool: "言語 / ツール",
+        colGetNow: "現在の Unix 時間（秒）",
+        colTsToDate: "タイムスタンプ → 日付変換",
+        faqTitle: "使い方およびよくある質問 (FAQ)",
         diffTitle: "2つの日時の差分計算",
         includeEndDate: "終了日を含める (+1日)",
         startDateLabel: "開始日時 (Start)",
@@ -2116,6 +2431,9 @@
         weekendTag: "週末",
         copy: "コピー",
         copied: "コピー完了!",
+        footerHome: "ホーム (Epoch 変換)",
+        footerPrivacy: "プライバシーポリシー (Privacy Policy)",
+        footerTerms: "利用規約 (Terms of Service)",
         footerNote: "すべての計算はブラウザ内でローカル処理され、外部サーバーへ送信されることはありません。"
       },
       zh: {
@@ -2147,1551 +2465,4 @@
         lblYear: "年",
         lblMonth: "月",
         lblDay: "日",
-        lblHour: "时",
-        lblMin: "分",
-        lblSec: "秒",
-        resUnit: "识别单位",
-        resGmt: "GMT / UTC",
-        resLocal: "本地时间",
-        resIso: "ISO 8601",
-        resRel: "相对时间",
-        resEpochSec: "Epoch（秒）",
-        resEpochMs: "Epoch（毫秒）",
-        errInvalidTs: "请输入有效的数字型 Unix 时间戳。",
-        errInvalidDate: "请输入有效的日期和时间。",
-        errInvalidWeek: "请输入 1 到 53 之间的有效周数。",
-        errInvalidDoy: "请输入该年份有效的天数序号（1~365/366）。",
-        refTableTitle: "常用时间段起止时间戳对照表",
-        colPeriod: "时间段",
-        colStart: "开始 (00:00:00)",
-        colEnd: "结束 (23:59:59)",
-        pToday: "今天",
-        pYesterday: "昨天",
-        pTomorrow: "明天",
-        pWeek: "本周（周一至周日）",
-        pMonth: "本月",
-        pYear: "今年",
-        durTitle: "秒数时长分解器",
-        durBreakdown: "时长分解",
-        durTotalDays: "总天数",
-        durTotalHours: "总小时数",
-        durTotalMins: "总分钟数",
-        batchTitle: "批量转换器 (Batch Converter)",
-        sampleFill: "填充示例",
-        batchRun: "执行批量转换",
-        batchPlaceholder: "每行输入一个时间戳（秒/毫秒）或日期字符串（例如: 2026-11-30 15:30:00）...",
-        colInput: "输入内容",
-        colType: "类型",
-        colOutputMain: "主要结果",
-        colOutputSub: "附加结果",
-        codeTitle: "各编程语言 Epoch 转换代码示例",
-        codeSearchPlaceholder: "搜索语言（如 Python, Go, SQL）...",
-        diffTitle: "两个日期之间的精确差值计算",
-        includeEndDate: "包含结束日期 (+1天)",
-        startDateLabel: "开始时间 (Start)",
-        endDateLabel: "结束时间 (End)",
-        swapDates: "交换开始 ↔ 结束",
-        calcDiffBtn: "计算日期差值",
-        diffCalendarLabel: "按日历计算的精确间隔",
-        diffTotalDays: "总天数",
-        diffWeekdays: "工作日 / 周末天数",
-        diffTotalWeeks: "总周数",
-        diffTotalHours: "总小时数",
-        diffTotalMins: "总分钟数",
-        diffTotalSecs: "总秒数",
-        diffTotalMs: "总毫秒数",
-        diffStartEpoch: "开始 Epoch (秒 / ms)",
-        diffEndEpoch: "结束 Epoch (秒 / ms)",
-        diffReverseNote: "※ 结束时间早于开始时间，已按绝对值计算间隔。",
-        addSubTitle: "日期加减计算器",
-        baseDateLabel: "基准日期时间",
-        opAdd: "+ 增加 (Add)",
-        opSub: "- 减去 (Subtract)",
-        calcAddSubBtn: "计算目标日期",
-        resResultLocal: "计算结果（本地时间）",
-        resResultUtc: "计算结果（UTC）",
-        wkCurIso: "当前 ISO 8601 周数",
-        wkCurUs: "美国/周日起始周数",
-        wkTotalWeeks: "今年总 ISO 周数",
-        wkDateLookupTitle: "查询指定日期的周数",
-        wkNumLookupTitle: "周数 → 起止日期查询",
-        wkNumberLabel: "周数 (1~53)",
-        wkTableTitle: "全年 ISO 周数一览表",
-        colWeekNum: "ISO 周数",
-        colWeekStart: "开始日期（周一）",
-        colWeekEnd: "结束日期（周日）",
-        colStartEpoch: "开始 Epoch (UTC 00:00)",
-        resIsoWeek: "ISO 8601 周数",
-        resUsWeek: "周日起始周数",
-        resWeekRange: "该周起止日期（周一至周日）",
-        resQuarter: "季度",
-        doyProgressTitle: "今年已过天数与进度",
-        doyTodayNum: "今天是今年的第几天",
-        doyRemaining: "今年剩余天数",
-        doyPercent: "年度已过比例",
-        doyFromDateTitle: "日期 → 年中第几天 (1~366)",
-        doyToDateTitle: "年中天数序号 → 日期转换",
-        doyDayNumLabel: "天数序号 (1~366)",
-        doyMonthRefTitle: "各月月初与月末天数序号对照表",
-        colMonth: "月份",
-        colDaysInMonth: "当月天数",
-        colFirstDoy: "1日对应 Day #",
-        colLastDoy: "月末对应 Day #",
-        resDoyNum: "年中第几天",
-        resDoyRemain: "当年剩余天数",
-        resTargetDate: "转换后日期",
-        wcTitle: "世界时钟 (World Clock)",
-        wcSubtitle: "全球主要城市的当前当地时间与模拟指针表盘",
-        wcAddCityLabel: "添加城市",
-        wcAddCityBtn: "添加城市",
-        wcSelectPlaceholder: "选择城市或时区",
-        wcResetDefault: "恢复默认4个城市",
-        wcTimePlaceholder: "输入指定 Epoch 或日期...",
-        tzLiveFollow: "同步当前实时时间",
-        tzInputLocal: "本地基准",
-        tzInputUtc: "UTC 基准",
-        cdTitle: "目标时间实时倒计时",
-        cdEventPlaceholder: "输入事件名称（如：项目上线、新年倒计时）...",
-        presetEod: "今晚零点",
-        presetEom: "本月末",
-        presetNy: "明年1月1日",
-        cdRemaining: "倒计时进行中",
-        cdElapsed: "已超过目标时间",
-        cdTargetLocal: "目标时间（本地）",
-        cdTargetUtc: "目标时间（UTC）",
-        cdTargetEpoch: "目标 Epoch (秒 / ms)",
-        leapTitle: "闰年 (Leap Year) 判断与年份详情",
-        leapYes: "闰年（366天 · 2月有29天）",
-        leapNo: "平年（365天 · 2月有28天）",
-        leapRuleLabel: "判断规则",
-        leapSecondsLabel: "全年总秒数 (Seconds)",
-        leapPrevNext: "上一个 / 下一个闰年",
-        unitYears: "年",
-        unitMonths: "个月",
-        unitWeeks: "周",
-        unitDays: "天",
-        unitHours: "小时",
-        unitMinutes: "分钟",
-        unitSeconds: "秒",
-        weekdayTag: "工作日",
-        weekendTag: "周末",
-        copy: "复制",
-        copied: "已复制!",
-        footerNote: "所有时间计算均在浏览器本地完成，不会向任何外部服务器发送数据。"
-      }
-    };
-
-    const CITY_CATALOG = [
-      { id: "Asia/Seoul", city: "Seoul", sub: "Korea Standard Time" },
-      { id: "Europe/London", city: "London", sub: "Dublin, Lisbon" },
-      { id: "America/New_York", city: "New York", sub: "Washington DC, Toronto" },
-      { id: "Europe/Berlin", city: "Berlin", sub: "Paris, Rome, Madrid" },
-      { id: "UTC", city: "UTC / GMT", sub: "Greenwich Mean Time" },
-      { id: "Asia/Tokyo", city: "Tokyo", sub: "Osaka, Sapporo" },
-      { id: "Asia/Shanghai", city: "Beijing", sub: "Shanghai, Hong Kong, Taipei" },
-      { id: "Asia/Singapore", city: "Singapore", sub: "Kuala Lumpur" },
-      { id: "Asia/Kolkata", city: "Mumbai", sub: "New Delhi, Bangalore" },
-      { id: "Asia/Dubai", city: "Dubai", sub: "Abu Dhabi, Muscat" },
-      { id: "Europe/Paris", city: "Paris", sub: "Brussels, Amsterdam" },
-      { id: "America/Chicago", city: "Chicago", sub: "Mexico City, Dallas" },
-      { id: "America/Los_Angeles", city: "Los Angeles", sub: "San Francisco, Seattle" },
-      { id: "America/Sao_Paulo", city: "São Paulo", sub: "Rio de Janeiro" },
-      { id: "Australia/Sydney", city: "Sydney", sub: "Melbourne" }
-    ];
-
-    const DEFAULT_CITY_IDS = ["Asia/Seoul", "Europe/London", "America/New_York", "Europe/Berlin"];
-
-    let activeCityIds = (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem("epoch_wc_cities") || "null");
-        if (Array.isArray(saved) && saved.length > 0) return saved;
-      } catch (e) {}
-      return [...DEFAULT_CITY_IDS];
-    })();
-
-    function saveActiveCities() {
-      localStorage.setItem("epoch_wc_cities", JSON.stringify(activeCityIds));
-    }
-
-    const CODE_SNIPPETS = [
-      {
-        lang: "JavaScript / TypeScript",
-        code: `// Current Epoch (seconds & ms)
-const nowSec = Math.floor(Date.now() / 1000);
-const nowMs  = Date.now();
-
-// Timestamp (s) -> Date
-const date = new Date(1700000000 * 1000);
-
-// Date -> Timestamp (s)
-const epoch = Math.floor(new Date("2026-11-30T12:00:00Z").getTime() / 1000);`
-      },
-      {
-        lang: "Python",
-        code: `import time
-from datetime import datetime, timezone
-
-# Current Epoch (seconds)
-now_sec = int(time.time())
-
-# Timestamp -> UTC datetime
-dt = datetime.fromtimestamp(1700000000, tz=timezone.utc)
-
-# datetime -> Timestamp
-epoch = int(datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc).timestamp())`
-      },
-      {
-        lang: "Java (8+)",
-        code: `import java.time.Instant;
-
-// Current Epoch (seconds)
-long nowSec = Instant.now().getEpochSecond();
-
-// Timestamp -> Instant
-Instant instant = Instant.ofEpochSecond(1700000000L);
-
-// ISO String -> Epoch
-long epoch = Instant.parse("2026-11-30T12:00:00Z").getEpochSecond();`
-      },
-      {
-        lang: "Go",
-        code: `package main
-import "time"
-
-// Current Epoch (seconds)
-nowSec := time.Now().Unix()
-
-// Timestamp -> time.Time (UTC)
-t := time.Unix(1700000000, 0).UTC()
-
-// time.Time -> Epoch
-epoch := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC).Unix()`
-      },
-      {
-        lang: "Rust",
-        code: `use std::time::{SystemTime, UNIX_EPOCH};
-
-// Current Epoch (seconds)
-let now_sec = SystemTime::now()
-    .duration_since(UNIX_EPOCH)
-    .unwrap()
-    .as_secs();`
-      },
-      {
-        lang: "PostgreSQL / MySQL",
-        code: `-- PostgreSQL
-SELECT EXTRACT(EPOCH FROM NOW())::BIGINT;
-SELECT TO_TIMESTAMP(1700000000) AT TIME ZONE 'UTC';
-
--- MySQL
-SELECT UNIX_TIMESTAMP();
-SELECT FROM_UNIXTIME(1700000000);`
-      },
-      {
-        lang: "Linux Bash / macOS",
-        code: `# Current Epoch (seconds)
-date +%s
-
-# Timestamp -> Date (Linux GNU date)
-date -u -d @1700000000 "+%Y-%m-%d %H:%M:%S UTC"
-
-# Timestamp -> Date (macOS BSD date)
-date -u -r 1700000000 "+%Y-%m-%d %H:%M:%S UTC"`
-      },
-      {
-        lang: "C# (.NET)",
-        code: `// Current Epoch (seconds)
-long nowSec = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-
-// Timestamp -> DateTimeOffset
-DateTimeOffset dto = DateTimeOffset.FromUnixTimeSeconds(1700000000);`
-      }
-    ];
-
-    let currentLang = localStorage.getItem("epoch_lang") || "ko";
-    if (!I18N[currentLang]) currentLang = "ko";
-    let isLiveRunning = true;
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-    }
-
-    async function copyText(text, btnEl) {
-      try {
-        await navigator.clipboard.writeText(String(text));
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = String(text);
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      showToast(`${t("copied")} (${text})`);
-      if (btnEl) {
-        const orig = btnEl.textContent;
-        btnEl.classList.add("copied");
-        btnEl.textContent = t("copied");
-        setTimeout(() => {
-          btnEl.classList.remove("copied");
-          btnEl.textContent = orig;
-        }, 1200);
-      }
-    }
-
-    function pad(n, len = 2) {
-      return String(Math.trunc(Math.abs(n))).padStart(len, "0");
-    }
-
-    function formatYMD(y, m, d) {
-      return `${y}-${pad(m)}-${pad(d)}`;
-    }
-
-    function formatUtc(date) {
-      if (isNaN(date.getTime())) return "Invalid Date";
-      return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())} UTC`;
-    }
-
-    function formatLocal(date) {
-      if (isNaN(date.getTime())) return "Invalid Date";
-      const tzOffsetMin = -date.getTimezoneOffset();
-      const sign = tzOffsetMin >= 0 ? "+" : "-";
-      const absMin = Math.abs(tzOffsetMin);
-      const offH = pad(Math.floor(absMin / 60));
-      const offM = pad(absMin % 60);
-      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())} (UTC${sign}${offH}:${offM})`;
-    }
-
-    function formatRelative(targetMs) {
-      const diffSec = Math.round((targetMs - Date.now()) / 1000);
-      const rtf = new Intl.RelativeTimeFormat(currentLang, { numeric: "auto" });
-      const abs = Math.abs(diffSec);
-      if (abs < 60) return rtf.format(diffSec, "second");
-      if (abs < 3600) return rtf.format(Math.round(diffSec / 60), "minute");
-      if (abs < 86400) return rtf.format(Math.round(diffSec / 3600), "hour");
-      if (abs < 2592000) return rtf.format(Math.round(diffSec / 86400), "day");
-      if (abs < 31536000) return rtf.format(Math.round(diffSec / 2592000), "month");
-      return rtf.format(Math.round(diffSec / 31536000), "year");
-    }
-
-    function renderKvRows(rows) {
-      return `<div class="result-box">` + rows.map(r => `
-        <div class="result-row">
-          <div class="result-key">${r.key}</div>
-          <div class="result-val tabular">${r.val}</div>
-          ${r.copy !== false ? `<button class="copy-mini" type="button" data-copy="${String(r.copyVal ?? r.val).replace(/"/g, "&quot;")}">${t("copy")}</button>` : ""}
-        </div>
-      `).join("") + `</div>`;
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
-    }
-
-    // ==================== CALENDAR & WEEK HELPERS ====================
-    function isLeapYear(y) {
-      return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
-    }
-
-    function getDaysInMonth(y, m1to12) {
-      return new Date(Date.UTC(y, m1to12, 0)).getUTCDate();
-    }
-
-    function getDayOfYear(y, m1to12, d) {
-      const target = Date.UTC(y, m1to12 - 1, d);
-      const start = Date.UTC(y, 0, 1);
-      return Math.floor((target - start) / 86400000) + 1;
-    }
-
-    function getISOWeekInfo(y, m1to12, d) {
-      const target = new Date(Date.UTC(y, m1to12 - 1, d));
-      const dayNum = target.getUTCDay() || 7;
-      const thursday = new Date(Date.UTC(y, m1to12 - 1, d + 4 - dayNum));
-      const isoYear = thursday.getUTCFullYear();
-      const yearStart = new Date(Date.UTC(isoYear, 0, 1));
-      const weekNo = Math.ceil((((thursday - yearStart) / 86400000) + 1) / 7);
-      const monday = new Date(Date.UTC(y, m1to12 - 1, d - (dayNum - 1)));
-      const sunday = new Date(Date.UTC(y, m1to12 - 1, d + (7 - dayNum)));
-      return { isoYear, weekNo, monday, sunday };
-    }
-
-    function getTotalISOWeeksInYear(isoYear) {
-      return getISOWeekInfo(isoYear, 12, 28).weekNo;
-    }
-
-    function getDatesFromISOWeek(isoYear, weekNo) {
-      const jan4 = new Date(Date.UTC(isoYear, 0, 4));
-      const jan4Dow = jan4.getUTCDay() || 7;
-      const week1Mon = new Date(Date.UTC(isoYear, 0, 4 - (jan4Dow - 1)));
-      const monday = new Date(week1Mon.getTime() + (weekNo - 1) * 7 * 86400000);
-      const sunday = new Date(monday.getTime() + 6 * 86400000);
-      return { monday, sunday };
-    }
-
-    function getUSWeekNumber(y, m1to12, d) {
-      const jan1 = new Date(Date.UTC(y, 0, 1));
-      const jan1Dow = jan1.getUTCDay();
-      const doy0 = getDayOfYear(y, m1to12, d) - 1;
-      return Math.floor((doy0 + jan1Dow) / 7) + 1;
-    }
-
-    // ==================== LIVE CLOCK & SYNC ====================
-    function updateLiveClock() {
-      const now = new Date();
-      if (isLiveRunning) {
-        const ms = now.getTime();
-        const sec = Math.floor(ms / 1000);
-        document.getElementById("liveEpochSec").textContent = sec;
-        document.getElementById("liveEpochMs").textContent = ms;
-        document.getElementById("liveUtc").textContent = formatUtc(now);
-        document.getElementById("liveLocal").textContent = formatLocal(now);
-
-        const wk = getISOWeekInfo(now.getFullYear(), now.getMonth() + 1, now.getDate());
-        const doy = getDayOfYear(now.getFullYear(), now.getMonth() + 1, now.getDate());
-        document.getElementById("heroWeekBadge").textContent = `${wk.isoYear}-W${pad(wk.weekNo)}`;
-        document.getElementById("heroDoyBadge").textContent = `Day ${doy}`;
-      }
-
-      if (document.getElementById("tzLiveMode").checked) {
-        updateWorldClocks(now);
-      }
-
-      updateCountdownTick(now);
-    }
-
-    // ==================== TAB 1: EPOCH CONVERTER ====================
-    function parseTimestampToMs(raw) {
-      const trimmed = String(raw).trim();
-      if (!trimmed || !/^-?\d+(\.\d+)?$/.test(trimmed)) return null;
-      const num = Number(trimmed);
-      if (!Number.isFinite(num)) return null;
-      const absIntDigits = String(Math.floor(Math.abs(num))).length;
-      if (absIntDigits <= 11) return { ms: Math.round(num * 1000), unit: "Seconds (s)" };
-      if (absIntDigits <= 14) return { ms: Math.round(num), unit: "Milliseconds (ms)" };
-      if (absIntDigits <= 17) return { ms: Math.round(num / 1000), unit: "Microseconds (µs)" };
-      return { ms: Math.round(num / 1e6), unit: "Nanoseconds (ns)" };
-    }
-
-    function runTsToDate() {
-      const input = document.getElementById("tsInput").value;
-      const parsed = parseTimestampToMs(input);
-      const area = document.getElementById("tsResultArea");
-      if (!parsed) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidTs")}</div>`;
-        return;
-      }
-      document.getElementById("detectedUnitBadge").textContent = parsed.unit;
-      const d = new Date(parsed.ms);
-      if (isNaN(d.getTime())) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidTs")}</div>`;
-        return;
-      }
-      area.innerHTML = renderKvRows([
-        { key: t("resUnit"), val: parsed.unit, copy: false },
-        { key: t("resGmt"), val: formatUtc(d) },
-        { key: t("resLocal"), val: formatLocal(d) },
-        { key: t("resIso"), val: d.toISOString() },
-        { key: t("resRel"), val: formatRelative(parsed.ms), copy: false }
-      ]);
-    }
-
-    function fillDateFields(prefix, date, useUtc = false, includeTime = true) {
-      document.getElementById(`${prefix}Year`).value = useUtc ? date.getUTCFullYear() : date.getFullYear();
-      document.getElementById(`${prefix}Month`).value = (useUtc ? date.getUTCMonth() : date.getMonth()) + 1;
-      document.getElementById(`${prefix}Day`).value = useUtc ? date.getUTCDate() : date.getDate();
-      if (includeTime) {
-        document.getElementById(`${prefix}Hour`).value = useUtc ? date.getUTCHours() : date.getHours();
-        document.getElementById(`${prefix}Min`).value = useUtc ? date.getUTCMinutes() : date.getMinutes();
-        document.getElementById(`${prefix}Sec`).value = useUtc ? date.getUTCSeconds() : date.getSeconds();
-      }
-    }
-
-    function readDateFields(prefix, useUtc = false, hasTime = true) {
-      const y = Number(document.getElementById(`${prefix}Year`).value);
-      const m = Number(document.getElementById(`${prefix}Month`).value);
-      const d = Number(document.getElementById(`${prefix}Day`).value);
-      const h = hasTime ? Number(document.getElementById(`${prefix}Hour`).value || 0) : 0;
-      const min = hasTime ? Number(document.getElementById(`${prefix}Min`).value || 0) : 0;
-      const s = hasTime ? Number(document.getElementById(`${prefix}Sec`).value || 0) : 0;
-      if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d) || m < 1 || m > 12 || d < 1 || d > 31) {
-        return null;
-      }
-      if (d > getDaysInMonth(y, m)) return null;
-      const dt = useUtc ? new Date(Date.UTC(y, m - 1, d, h, min, s)) : new Date(y, m - 1, d, h, min, s);
-      if (isNaN(dt.getTime())) return null;
-      return dt;
-    }
-
-    function runDateToTs() {
-      const useUtc = document.getElementById("dateToTsTz").value === "utc";
-      const dt = readDateFields("d2t", useUtc, true);
-      const area = document.getElementById("d2tResultArea");
-      if (!dt) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-      const ms = dt.getTime();
-      const sec = Math.floor(ms / 1000);
-      area.innerHTML = renderKvRows([
-        { key: t("resEpochSec"), val: sec },
-        { key: t("resEpochMs"), val: ms },
-        { key: t("resGmt"), val: formatUtc(dt) },
-        { key: t("resLocal"), val: formatLocal(dt) },
-        { key: t("resIso"), val: dt.toISOString() }
-      ]);
-    }
-
-    function renderRefTable() {
-      const useUtc = document.getElementById("refTz").value === "utc";
-      const now = new Date();
-      const y = useUtc ? now.getUTCFullYear() : now.getFullYear();
-      const m = useUtc ? now.getUTCMonth() : now.getMonth();
-      const d = useUtc ? now.getUTCDate() : now.getDate();
-      const dow = useUtc ? now.getUTCDay() : now.getDay();
-      const diffToMon = dow === 0 ? -6 : 1 - dow;
-
-      const makeRange = (sy, sm, sd, ey, em, ed) => {
-        const s = useUtc ? Date.UTC(sy, sm, sd, 0, 0, 0) : new Date(sy, sm, sd, 0, 0, 0).getTime();
-        const e = useUtc ? Date.UTC(ey, em, ed, 23, 59, 59) : new Date(ey, em, ed, 23, 59, 59).getTime();
-        return [Math.floor(s / 1000), Math.floor(e / 1000)];
-      };
-
-      const rows = [
-        { label: t("pToday"), range: makeRange(y, m, d, y, m, d) },
-        { label: t("pYesterday"), range: makeRange(y, m, d - 1, y, m, d - 1) },
-        { label: t("pTomorrow"), range: makeRange(y, m, d + 1, y, m, d + 1) },
-        { label: t("pWeek"), range: makeRange(y, m, d + diffToMon, y, m, d + diffToMon + 6) },
-        { label: t("pMonth"), range: makeRange(y, m, 1, y, m + 1, 0) },
-        { label: t("pYear"), range: makeRange(y, 0, 1, y, 11, 31) }
-      ];
-
-      document.getElementById("refTableBody").innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${r.label}</strong></td>
-          <td><span class="clickable-code tabular" data-copy="${r.range[0]}">${r.range[0]}</span></td>
-          <td><span class="clickable-code tabular" data-copy="${r.range[1]}">${r.range[1]}</span></td>
-        </tr>
-      `).join("");
-    }
-
-    function runDurationCalc() {
-      const raw = Number(document.getElementById("durInput").value);
-      const area = document.getElementById("durResultArea");
-      if (!Number.isFinite(raw) || raw < 0) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidTs")}</div>`;
-        return;
-      }
-      const totalSec = Math.floor(raw);
-      const days = Math.floor(totalSec / 86400);
-      const rem1 = totalSec % 86400;
-      const hours = Math.floor(rem1 / 3600);
-      const rem2 = rem1 % 3600;
-      const mins = Math.floor(rem2 / 60);
-      const secs = rem2 % 60;
-
-      const breakdownStr = `${days}${t("unitDays")} ${hours}${t("unitHours")} ${mins}${t("unitMinutes")} ${secs}${t("unitSeconds")}`;
-      area.innerHTML = renderKvRows([
-        { key: t("durBreakdown"), val: breakdownStr },
-        { key: t("durTotalDays"), val: (totalSec / 86400).toFixed(4) },
-        { key: t("durTotalHours"), val: (totalSec / 3600).toFixed(2) },
-        { key: t("durTotalMins"), val: (totalSec / 60).toFixed(2) }
-      ]);
-    }
-
-    function runBatchConvert() {
-      const lines = document.getElementById("batchInput").value
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(Boolean);
-      const useUtc = document.getElementById("batchTz").value === "utc";
-      const area = document.getElementById("batchResultArea");
-      if (!lines.length) {
-        area.innerHTML = "";
-        return;
-      }
-
-      const rowsHtml = lines.map(line => {
-        const parsedTs = parseTimestampToMs(line);
-        if (parsedTs) {
-          const d = new Date(parsedTs.ms);
-          if (!isNaN(d.getTime())) {
-            const main = useUtc ? formatUtc(d) : formatLocal(d);
-            return `<tr>
-              <td class="mono">${line}</td>
-              <td><span class="badge">${parsedTs.unit}</span></td>
-              <td class="mono">${main}</td>
-              <td class="mono">${d.toISOString()}</td>
-            </tr>`;
-          }
-        }
-        let normalized = line;
-        if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(line)) {
-          normalized = line.replace(/\s+/, "T") + (useUtc ? "Z" : "");
-        } else if (/^\d{4}-\d{2}-\d{2}$/.test(line)) {
-          normalized = line + (useUtc ? "T00:00:00Z" : "T00:00:00");
-        }
-        const dt = new Date(normalized);
-        if (!isNaN(dt.getTime())) {
-          const sec = Math.floor(dt.getTime() / 1000);
-          return `<tr>
-            <td class="mono">${line}</td>
-            <td><span class="badge">Date</span></td>
-            <td class="mono"><span class="clickable-code" data-copy="${sec}">${sec} (s)</span></td>
-            <td class="mono"><span class="clickable-code" data-copy="${dt.getTime()}">${dt.getTime()} (ms)</span></td>
-          </tr>`;
-        }
-        return `<tr>
-          <td class="mono">${line}</td>
-          <td>-</td>
-          <td colspan="2" style="color: var(--danger);">${t("errInvalidDate")}</td>
-        </tr>`;
-      }).join("");
-
-      area.innerHTML = `<div class="table-wrap"><table>
-        <thead>
-          <tr>
-            <th>${t("colInput")}</th>
-            <th>${t("colType")}</th>
-            <th>${t("colOutputMain")}</th>
-            <th>${t("colOutputSub")}</th>
-          </tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-      </table></div>`;
-    }
-
-    function renderSnippets() {
-      const q = document.getElementById("codeSearch").value.trim().toLowerCase();
-      const filtered = CODE_SNIPPETS.filter(s => s.lang.toLowerCase().includes(q));
-      document.getElementById("snippetGrid").innerHTML = filtered.map(s => `
-        <div class="snippet-card">
-          <div class="snippet-head">
-            <span>${s.lang}</span>
-            <button class="copy-mini" type="button" data-copy="${s.code.replace(/"/g, "&quot;")}">${t("copy")}</button>
-          </div>
-          <div class="snippet-body">${s.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
-        </div>
-      `).join("");
-    }
-
-    // ==================== TAB 2: DATE DIFFERENCE & ADD/SUBTRACT ====================
-    function calcCalendarDiff(startDate, endDate, useUtc) {
-      let reversed = false;
-      let s = new Date(startDate.getTime());
-      let e = new Date(endDate.getTime());
-      if (e.getTime() < s.getTime()) {
-        reversed = true;
-        [s, e] = [e, s];
-      }
-
-      const getParts = (dt) => useUtc
-        ? { y: dt.getUTCFullYear(), m: dt.getUTCMonth(), d: dt.getUTCDate(), h: dt.getUTCHours(), min: dt.getUTCMinutes(), sec: dt.getUTCSeconds() }
-        : { y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), h: dt.getHours(), min: dt.getMinutes(), sec: dt.getSeconds() };
-
-      const sp = getParts(s);
-      const ep = getParts(e);
-
-      let years = ep.y - sp.y;
-      let months = ep.m - sp.m;
-      let days = ep.d - sp.d;
-      let hours = ep.h - sp.h;
-      let minutes = ep.min - sp.min;
-      let seconds = ep.sec - sp.sec;
-
-      if (seconds < 0) { seconds += 60; minutes -= 1; }
-      if (minutes < 0) { minutes += 60; hours -= 1; }
-      if (hours < 0) { hours += 24; days -= 1; }
-      if (days < 0) {
-        const prevMonthDays = useUtc
-          ? new Date(Date.UTC(ep.y, ep.m, 0)).getUTCDate()
-          : new Date(ep.y, ep.m, 0).getDate();
-        days += prevMonthDays;
-        months -= 1;
-      }
-      if (months < 0) { months += 12; years -= 1; }
-
-      return { years, months, days, hours, minutes, seconds, reversed };
-    }
-
-    function countWeekdaysAndWeekends(startDate, endDate, useUtc) {
-      let s = startDate.getTime() <= endDate.getTime() ? startDate : endDate;
-      let e = startDate.getTime() <= endDate.getTime() ? endDate : startDate;
-      const sMid = useUtc
-        ? Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate())
-        : Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
-      const eMid = useUtc
-        ? Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), e.getUTCDate())
-        : Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
-      const totalWholeDays = Math.max(0, Math.round((eMid - sMid) / 86400000));
-      const fullWeeks = Math.floor(totalWholeDays / 7);
-      const rem = totalWholeDays % 7;
-      let weekdays = fullWeeks * 5;
-      let weekends = fullWeeks * 2;
-      const startDow = new Date(sMid).getUTCDay();
-      for (let i = 0; i < rem; i++) {
-        const dow = (startDow + i) % 7;
-        if (dow === 0 || dow === 6) weekends++;
-        else weekdays++;
-      }
-      return { weekdays, weekends };
-    }
-
-    function runDateDiff() {
-      const useUtc = document.getElementById("diffTz").value === "utc";
-      const includeEnd = document.getElementById("diffIncludeEnd").checked;
-      const sDate = readDateFields("diffS", useUtc, true);
-      let eDate = readDateFields("diffE", useUtc, true);
-      const area = document.getElementById("diffResultArea");
-
-      if (!sDate || !eDate) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-
-      if (includeEnd) {
-        eDate = new Date(eDate.getTime() + 86400 * 1000);
-      }
-
-      const cal = calcCalendarDiff(sDate, eDate, useUtc);
-      const biz = countWeekdaysAndWeekends(sDate, eDate, useUtc);
-      const absMs = Math.abs(eDate.getTime() - sDate.getTime());
-      const totalSec = Math.floor(absMs / 1000);
-      const totalMin = totalSec / 60;
-      const totalHours = totalSec / 3600;
-      const totalDays = totalSec / 86400;
-      const wholeWeeks = Math.floor(Math.floor(totalDays) / 7);
-      const remDays = Math.floor(totalDays) % 7;
-
-      const summaryStr = `${cal.years}${t("unitYears")} ${cal.months}${t("unitMonths")} ${cal.days}${t("unitDays")} ${cal.hours}${t("unitHours")} ${cal.minutes}${t("unitMinutes")} ${cal.seconds}${t("unitSeconds")}`;
-      const weeksStr = `${wholeWeeks}${t("unitWeeks")} ${remDays}${t("unitDays")}`;
-      const bizStr = `${biz.weekdays.toLocaleString()} ${t("weekdayTag")} / ${biz.weekends.toLocaleString()} ${t("weekendTag")}`;
-
-      area.innerHTML = `
-        ${cal.reversed ? `<div class="error-msg" style="margin-bottom: 12px;">${t("diffReverseNote")}</div>` : ""}
-        <div class="highlight-banner">
-          <div>
-            <div class="highlight-banner-title">${t("diffCalendarLabel")}</div>
-            <div class="highlight-banner-val">${summaryStr}</div>
-          </div>
-          <button class="btn btn-primary btn-sm" type="button" data-copy="${summaryStr}">${t("copy")}</button>
-        </div>
-        ${renderKvRows([
-          { key: t("diffTotalDays"), val: `${totalDays.toFixed(4)} (${Math.floor(totalDays).toLocaleString()} ${t("unitDays")})`, copyVal: totalDays.toFixed(4) },
-          { key: t("diffWeekdays"), val: bizStr, copyVal: biz.weekdays },
-          { key: t("diffTotalWeeks"), val: weeksStr },
-          { key: t("diffTotalHours"), val: totalHours.toLocaleString(undefined, { maximumFractionDigits: 2 }), copyVal: totalHours.toFixed(2) },
-          { key: t("diffTotalMins"), val: totalMin.toLocaleString(undefined, { maximumFractionDigits: 2 }), copyVal: Math.floor(totalMin) },
-          { key: t("diffTotalSecs"), val: totalSec.toLocaleString(), copyVal: totalSec },
-          { key: t("diffTotalMs"), val: absMs.toLocaleString(), copyVal: absMs },
-          { key: t("diffStartEpoch"), val: `${Math.floor(sDate.getTime() / 1000)} / ${sDate.getTime()}`, copyVal: Math.floor(sDate.getTime() / 1000) },
-          { key: t("diffEndEpoch"), val: `${Math.floor(eDate.getTime() / 1000)} / ${eDate.getTime()}`, copyVal: Math.floor(eDate.getTime() / 1000) }
-        ])}
-      `;
-    }
-
-    function runAddSub() {
-      const useUtc = document.getElementById("addSubTz").value === "utc";
-      const op = document.getElementById("addSubOp").value === "sub" ? -1 : 1;
-      const base = readDateFields("as", useUtc, true);
-      const area = document.getElementById("addSubResultArea");
-      if (!base) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-
-      const dy = Number(document.getElementById("asDeltaYear").value || 0) * op;
-      const dm = Number(document.getElementById("asDeltaMonth").value || 0) * op;
-      const dw = Number(document.getElementById("asDeltaWeek").value || 0) * op;
-      const dd = Number(document.getElementById("asDeltaDay").value || 0) * op;
-      const dh = Number(document.getElementById("asDeltaHour").value || 0) * op;
-      const dmin = Number(document.getElementById("asDeltaMin").value || 0) * op;
-      const ds = Number(document.getElementById("asDeltaSec").value || 0) * op;
-
-      const res = new Date(base.getTime());
-      if (useUtc) {
-        res.setUTCFullYear(res.getUTCFullYear() + dy);
-        res.setUTCMonth(res.getUTCMonth() + dm);
-        res.setUTCDate(res.getUTCDate() + dw * 7 + dd);
-        res.setUTCHours(res.getUTCHours() + dh);
-        res.setUTCMinutes(res.getUTCMinutes() + dmin);
-        res.setUTCSeconds(res.getUTCSeconds() + ds);
-      } else {
-        res.setFullYear(res.getFullYear() + dy);
-        res.setMonth(res.getMonth() + dm);
-        res.setDate(res.getDate() + dw * 7 + dd);
-        res.setHours(res.getHours() + dh);
-        res.setMinutes(res.getMinutes() + dmin);
-        res.setSeconds(res.getSeconds() + ds);
-      }
-
-      area.innerHTML = renderKvRows([
-        { key: t("resResultLocal"), val: formatLocal(res) },
-        { key: t("resResultUtc"), val: formatUtc(res) },
-        { key: t("resIso"), val: res.toISOString() },
-        { key: t("resEpochSec"), val: Math.floor(res.getTime() / 1000) },
-        { key: t("resEpochMs"), val: res.getTime() }
-      ]);
-    }
-
-    // ==================== TAB 3: WEEK NUMBERS ====================
-    function renderWeekStats() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      const iso = getISOWeekInfo(y, m, d);
-      const usWk = getUSWeekNumber(y, m, d);
-      const totalWks = getTotalISOWeeksInYear(iso.isoYear);
-      const q = Math.floor((m - 1) / 3) + 1;
-
-      const monStr = formatYMD(iso.monday.getUTCFullYear(), iso.monday.getUTCMonth() + 1, iso.monday.getUTCDate());
-      const sunStr = formatYMD(iso.sunday.getUTCFullYear(), iso.sunday.getUTCMonth() + 1, iso.sunday.getUTCDate());
-
-      document.getElementById("wkStatIso").textContent = `${iso.isoYear}-W${pad(iso.weekNo)}`;
-      document.getElementById("wkStatIsoRange").textContent = `${monStr} ~ ${sunStr}`;
-      document.getElementById("wkStatUs").textContent = `Week ${usWk}`;
-      document.getElementById("wkStatQuarter").textContent = `Q${q} (${y})`;
-      document.getElementById("wkStatTotal").textContent = `${totalWks}`;
-      document.getElementById("wkStatRemWeeks").textContent = `${totalWks - iso.weekNo} ${t("unitWeeks")}`;
-    }
-
-    function runWeekDateLookup() {
-      const dt = readDateFields("wk", false, false);
-      const area = document.getElementById("wkDateResultArea");
-      if (!dt) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-      const y = dt.getFullYear();
-      const m = dt.getMonth() + 1;
-      const d = dt.getDate();
-      const iso = getISOWeekInfo(y, m, d);
-      const usWk = getUSWeekNumber(y, m, d);
-      const q = Math.floor((m - 1) / 3) + 1;
-      const monStr = formatYMD(iso.monday.getUTCFullYear(), iso.monday.getUTCMonth() + 1, iso.monday.getUTCDate());
-      const sunStr = formatYMD(iso.sunday.getUTCFullYear(), iso.sunday.getUTCMonth() + 1, iso.sunday.getUTCDate());
-
-      area.innerHTML = renderKvRows([
-        { key: t("resIsoWeek"), val: `${iso.isoYear}-W${pad(iso.weekNo)} (${iso.weekNo})` },
-        { key: t("resWeekRange"), val: `${monStr} ~ ${sunStr}` },
-        { key: t("resUsWeek"), val: `Week ${usWk}` },
-        { key: t("resQuarter"), val: `Q${q}` }
-      ]);
-    }
-
-    function runWeekRevLookup() {
-      const y = Number(document.getElementById("wkRevYear").value);
-      const w = Number(document.getElementById("wkRevNum").value);
-      const area = document.getElementById("wkRevResultArea");
-      const maxW = Number.isInteger(y) ? getTotalISOWeeksInYear(y) : 53;
-      if (!Number.isInteger(y) || !Number.isInteger(w) || w < 1 || w > maxW) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidWeek")} (1~${maxW})</div>`;
-        return;
-      }
-      const { monday, sunday } = getDatesFromISOWeek(y, w);
-      const monStr = formatYMD(monday.getUTCFullYear(), monday.getUTCMonth() + 1, monday.getUTCDate());
-      const sunStr = formatYMD(sunday.getUTCFullYear(), sunday.getUTCMonth() + 1, sunday.getUTCDate());
-      const startEpoch = Math.floor(monday.getTime() / 1000);
-      const endEpoch = Math.floor((sunday.getTime() + 86399000) / 1000);
-
-      area.innerHTML = renderKvRows([
-        { key: t("colWeekStart"), val: monStr },
-        { key: t("colWeekEnd"), val: sunStr },
-        { key: t("resEpochSec"), val: `${startEpoch} ~ ${endEpoch}`, copyVal: startEpoch }
-      ]);
-    }
-
-    function renderWeekYearTable() {
-      const y = Number(document.getElementById("wkTableYear").value) || new Date().getFullYear();
-      const total = getTotalISOWeeksInYear(y);
-      const now = new Date();
-      const curIso = getISOWeekInfo(now.getFullYear(), now.getMonth() + 1, now.getDate());
-
-      let html = "";
-      for (let w = 1; w <= total; w++) {
-        const { monday, sunday } = getDatesFromISOWeek(y, w);
-        const monStr = formatYMD(monday.getUTCFullYear(), monday.getUTCMonth() + 1, monday.getUTCDate());
-        const sunStr = formatYMD(sunday.getUTCFullYear(), sunday.getUTCMonth() + 1, sunday.getUTCDate());
-        const epoch = Math.floor(monday.getTime() / 1000);
-        const isCurrent = (y === curIso.isoYear && w === curIso.weekNo);
-        html += `<tr class="${isCurrent ? "highlight-row" : ""}">
-          <td class="mono"><strong>W${pad(w)}</strong></td>
-          <td class="mono">${monStr}</td>
-          <td class="mono">${sunStr}</td>
-          <td><span class="clickable-code tabular" data-copy="${epoch}">${epoch}</span></td>
-        </tr>`;
-      }
-      document.getElementById("wkTableBody").innerHTML = html;
-    }
-
-    // ==================== TAB 4: DAY OF THE YEAR ====================
-    function renderDoyProgress() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      const total = isLeapYear(y) ? 366 : 365;
-      const doy = getDayOfYear(y, m, d);
-      const rem = total - doy;
-      const pct = ((doy / total) * 100).toFixed(1);
-
-      document.getElementById("doyYearBadge").textContent = `${y} (${total} ${t("unitDays")})`;
-      document.getElementById("doyStatCurrent").textContent = `${doy} / ${total}`;
-      document.getElementById("doyStatRemain").textContent = `${rem} ${t("unitDays")}`;
-      document.getElementById("doyStatPct").textContent = `${pct}%`;
-      document.getElementById("doyProgressBar").style.width = `${pct}%`;
-    }
-
-    function runDoyFromDate() {
-      const dt = readDateFields("doy", false, false);
-      const area = document.getElementById("doyResultArea");
-      if (!dt) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-      const y = dt.getFullYear();
-      const m = dt.getMonth() + 1;
-      const d = dt.getDate();
-      const total = isLeapYear(y) ? 366 : 365;
-      const doy = getDayOfYear(y, m, d);
-      const rem = total - doy;
-      const iso = getISOWeekInfo(y, m, d);
-      const q = Math.floor((m - 1) / 3) + 1;
-
-      area.innerHTML = renderKvRows([
-        { key: t("resDoyNum"), val: `${doy} (${y}-${pad(doy, 3)})`, copyVal: doy },
-        { key: t("resDoyRemain"), val: `${rem} ${t("unitDays")}`, copyVal: rem },
-        { key: t("resIsoWeek"), val: `${iso.isoYear}-W${pad(iso.weekNo)}` },
-        { key: t("resQuarter"), val: `Q${q}` }
-      ]);
-
-      renderDoyMonthTable(y);
-    }
-
-    function runDoyToDate() {
-      const y = Number(document.getElementById("doyRevYear").value);
-      const num = Number(document.getElementById("doyRevNum").value);
-      const area = document.getElementById("doyRevResultArea");
-      const maxD = Number.isInteger(y) ? (isLeapYear(y) ? 366 : 365) : 366;
-      if (!Number.isInteger(y) || !Number.isInteger(num) || num < 1 || num > maxD) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDoy")} (1~${maxD})</div>`;
-        return;
-      }
-      const dtUtc = new Date(Date.UTC(y, 0, num));
-      const dateStr = formatYMD(dtUtc.getUTCFullYear(), dtUtc.getUTCMonth() + 1, dtUtc.getUTCDate());
-      const epochSec = Math.floor(dtUtc.getTime() / 1000);
-      const weekdayName = new Intl.DateTimeFormat(currentLang, { weekday: "long", timeZone: "UTC" }).format(dtUtc);
-
-      area.innerHTML = renderKvRows([
-        { key: t("resTargetDate"), val: `${dateStr} (${weekdayName})`, copyVal: dateStr },
-        { key: t("resEpochSec"), val: epochSec }
-      ]);
-    }
-
-    function renderDoyMonthTable(year) {
-      document.getElementById("doyMonthRefBadge").textContent = `${year} (${isLeapYear(year) ? "366" : "365"})`;
-      let rows = "";
-      for (let m = 1; m <= 12; m++) {
-        const daysInM = getDaysInMonth(year, m);
-        const firstDoy = getDayOfYear(year, m, 1);
-        const lastDoy = getDayOfYear(year, m, daysInM);
-        const monthName = new Intl.DateTimeFormat(currentLang, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, m - 1, 1)));
-        rows += `<tr>
-          <td><strong>${monthName}</strong></td>
-          <td class="mono">${daysInM}</td>
-          <td><span class="clickable-code tabular" data-copy="${firstDoy}">${firstDoy}</span></td>
-          <td><span class="clickable-code tabular" data-copy="${lastDoy}">${lastDoy}</span></td>
-        </tr>`;
-      }
-      document.getElementById("doyMonthTableBody").innerHTML = rows;
-    }
-
-    // ==================== TAB 5: ANALOG WORLD CLOCK CARDS ====================
-    function getNumericOffset(date, timeZone) {
-      try {
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone,
-          timeZoneName: "longOffset"
-        }).formatToParts(date);
-        const tzPart = parts.find(p => p.type === "timeZoneName");
-        if (tzPart) {
-          const cleaned = tzPart.value.replace("GMT", "");
-          return cleaned || "+00:00";
-        }
-      } catch (e) {}
-      return "+00:00";
-    }
-
-    function getZoneClockParts(date, timeZone) {
-      const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone,
-        hour: "numeric",
-        minute: "numeric",
-        second: "numeric",
-        hour12: false
-      }).formatToParts(date);
-      const map = {};
-      parts.forEach(p => { map[p.type] = Number(p.value); });
-      const hour24 = map.hour === 24 ? 0 : (map.hour || 0);
-      const minute = map.minute || 0;
-      const second = map.second || 0;
-
-      const dateStr = new Intl.DateTimeFormat(currentLang, {
-        timeZone,
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long"
-      }).format(date);
-
-      const timeStr = new Intl.DateTimeFormat(currentLang, {
-        timeZone,
-        hour: "numeric",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      }).format(date);
-
-      const offsetStr = getNumericOffset(date, timeZone);
-
-      return { hour24, minute, second, dateStr, timeStr, offsetStr };
-    }
-
-    function buildDialTicksSvg() {
-      let ticks = "";
-      for (let i = 0; i < 12; i++) {
-        const angle = i * 30;
-        ticks += `<line x1="50" y1="7.5" x2="50" y2="14.5" stroke="var(--clock-bezel)" stroke-width="3.2" stroke-linecap="butt" transform="rotate(${angle} 50 50)" />`;
-      }
-      return ticks;
-    }
-
-    const DIAL_TICKS_MARKUP = buildDialTicksSvg();
-
-    function populateCitySelect() {
-      const sel = document.getElementById("wcCitySelect");
-      const available = CITY_CATALOG.filter(c => !activeCityIds.includes(c.id));
-      if (available.length === 0) {
-        sel.innerHTML = `<option value="">—</option>`;
-        sel.disabled = true;
-      } else {
-        sel.disabled = false;
-        sel.innerHTML = `<option value="">${t("wcSelectPlaceholder")}</option>` +
-          available.map(c => `<option value="${c.id}">${c.city} (${c.sub})</option>`).join("");
-      }
-    }
-
-    function renderWorldClockCards(targetDate = new Date()) {
-      const grid = document.getElementById("wcGrid");
-      grid.innerHTML = activeCityIds.map(zoneId => {
-        const meta = CITY_CATALOG.find(c => c.id === zoneId) || { id: zoneId, city: zoneId, sub: "" };
-        const safeId = zoneId.replace(/[^a-zA-Z0-9]/g, "_");
-        return `
-          <div class="wc-card" data-zone="${zoneId}">
-            <button class="wc-remove-btn" type="button" data-remove-zone="${zoneId}" title="Remove">×</button>
-            <div>
-              <div class="wc-city">${meta.city}</div>
-              <div class="wc-sub">${meta.sub}</div>
-            </div>
-            <div class="wc-dial-wrap">
-              <svg class="wc-dial-svg" viewBox="0 0 100 100" aria-label="${meta.city} analog clock">
-                <circle cx="50" cy="50" r="45.5" fill="var(--clock-dial)" stroke="var(--clock-bezel)" stroke-width="4.5" />
-                ${DIAL_TICKS_MARKUP}
-                <line id="hand-h-${safeId}" x1="50" y1="50" x2="50" y2="26" stroke="var(--clock-hand)" stroke-width="4.4" stroke-linecap="round" />
-                <line id="hand-m-${safeId}" x1="50" y1="50" x2="50" y2="17" stroke="var(--clock-hand)" stroke-width="3.2" stroke-linecap="round" />
-                <line id="hand-s-${safeId}" x1="50" y1="59" x2="50" y2="14" stroke="var(--clock-second)" stroke-width="1.5" stroke-linecap="round" />
-                <circle cx="50" cy="50" r="3.6" fill="var(--clock-hand)" />
-                <circle cx="50" cy="50" r="1.2" fill="var(--clock-second)" />
-              </svg>
-            </div>
-            <div>
-              <div class="wc-date-line" id="wc-date-${safeId}">-</div>
-              <div class="wc-time-line tabular" id="wc-time-${safeId}" data-copy="">-</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      populateCitySelect();
-      updateWorldClocks(targetDate);
-    }
-
-    function updateWorldClocks(targetDate) {
-      activeCityIds.forEach(zoneId => {
-        const safeId = zoneId.replace(/[^a-zA-Z0-9]/g, "_");
-        const hEl = document.getElementById(`hand-h-${safeId}`);
-        if (!hEl) return;
-        const mEl = document.getElementById(`hand-m-${safeId}`);
-        const sEl = document.getElementById(`hand-s-${safeId}`);
-        const dateEl = document.getElementById(`wc-date-${safeId}`);
-        const timeEl = document.getElementById(`wc-time-${safeId}`);
-
-        const p = getZoneClockParts(targetDate, zoneId);
-        const secAngle = p.second * 6;
-        const minAngle = (p.minute + p.second / 60) * 6;
-        const hourAngle = ((p.hour24 % 12) + p.minute / 60 + p.second / 3600) * 30;
-
-        hEl.setAttribute("transform", `rotate(${hourAngle.toFixed(2)} 50 50)`);
-        mEl.setAttribute("transform", `rotate(${minAngle.toFixed(2)} 50 50)`);
-        sEl.setAttribute("transform", `rotate(${secAngle.toFixed(2)} 50 50)`);
-
-        dateEl.textContent = p.dateStr;
-        const fullTimeText = `${p.timeStr} ${p.offsetStr}`;
-        timeEl.textContent = fullTimeText;
-        const meta = CITY_CATALOG.find(c => c.id === zoneId);
-        timeEl.setAttribute("data-copy", `${meta ? meta.city : zoneId}: ${p.dateStr} ${fullTimeText}`);
-      });
-    }
-
-    function applyCustomTzInput() {
-      const raw = document.getElementById("tzCustomInput").value.trim();
-      const errArea = document.getElementById("tzErrorArea");
-      errArea.innerHTML = "";
-      if (!raw) {
-        updateWorldClocks(new Date());
-        return;
-      }
-      document.getElementById("tzLiveMode").checked = false;
-      const parsedTs = parseTimestampToMs(raw);
-      if (parsedTs) {
-        const d = new Date(parsedTs.ms);
-        if (!isNaN(d.getTime())) {
-          updateWorldClocks(d);
-          return;
-        }
-      }
-      const useUtc = document.getElementById("tzInputBasis").value === "utc";
-      let normalized = raw;
-      if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(raw)) {
-        normalized = raw.replace(/\s+/, "T") + (useUtc ? "Z" : "");
-      } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-        normalized = raw + (useUtc ? "T00:00:00Z" : "T00:00:00");
-      }
-      const dt = new Date(normalized);
-      if (isNaN(dt.getTime())) {
-        errArea.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-      updateWorldClocks(dt);
-    }
-
-    // ==================== TAB 6: COUNTDOWN & LEAP YEAR ====================
-    function updateCountdownTick(now = new Date()) {
-      const useUtc = document.getElementById("cdTz").value === "utc";
-      const target = readDateFields("cd", useUtc, true);
-      const badge = document.getElementById("cdStatusBadge");
-      const metaArea = document.getElementById("cdMetaArea");
-
-      if (!target) {
-        document.getElementById("cdDays").textContent = "-";
-        document.getElementById("cdHours").textContent = "--";
-        document.getElementById("cdMins").textContent = "--";
-        document.getElementById("cdSecs").textContent = "--";
-        metaArea.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        return;
-      }
-
-      const diffMs = target.getTime() - now.getTime();
-      const isPast = diffMs < 0;
-      const absSec = Math.floor(Math.abs(diffMs) / 1000);
-
-      const days = Math.floor(absSec / 86400);
-      const hours = Math.floor((absSec % 86400) / 3600);
-      const mins = Math.floor((absSec % 3600) / 60);
-      const secs = absSec % 60;
-
-      document.getElementById("cdDays").textContent = days.toLocaleString();
-      document.getElementById("cdHours").textContent = pad(hours);
-      document.getElementById("cdMins").textContent = pad(mins);
-      document.getElementById("cdSecs").textContent = pad(secs);
-
-      const labelText = document.getElementById("cdLabelInput").value.trim();
-      const statusText = isPast ? t("cdElapsed") : t("cdRemaining");
-      badge.textContent = labelText ? `${labelText} · ${statusText}` : statusText;
-      badge.className = isPast ? "badge badge-warning" : "badge badge-success";
-
-      const targetSec = Math.floor(target.getTime() / 1000);
-      const nextMetaHtml = renderKvRows([
-        { key: t("cdTargetLocal"), val: formatLocal(target) },
-        { key: t("cdTargetUtc"), val: formatUtc(target) },
-        { key: t("cdTargetEpoch"), val: `${targetSec} / ${target.getTime()}`, copyVal: targetSec }
-      ]);
-      if (metaArea.dataset.lastTarget !== String(target.getTime()) || metaArea.dataset.lastLang !== currentLang) {
-        metaArea.innerHTML = nextMetaHtml;
-        metaArea.dataset.lastTarget = String(target.getTime());
-        metaArea.dataset.lastLang = currentLang;
-      }
-    }
-
-    function runLeapYearCheck() {
-      const y = Number(document.getElementById("leapYearInput").value);
-      const area = document.getElementById("leapResultArea");
-      const strip = document.getElementById("leapStripArea");
-      if (!Number.isInteger(y) || y < 1 || y > 9999) {
-        area.innerHTML = `<div class="error-msg">${t("errInvalidDate")}</div>`;
-        strip.innerHTML = "";
-        return;
-      }
-
-      const leap = isLeapYear(y);
-      let ruleDesc = "";
-      if (y % 400 === 0) ruleDesc = `${y} ÷ 400 = 0`;
-      else if (y % 100 === 0) ruleDesc = `${y} ÷ 100 = 0 (≠ 400)`;
-      else if (y % 4 === 0) ruleDesc = `${y} ÷ 4 = 0`;
-      else ruleDesc = `${y} % 4 = ${y % 4}`;
-
-      let prevLeap = y - 1;
-      while (!isLeapYear(prevLeap)) prevLeap--;
-      let nextLeap = y + 1;
-      while (!isLeapYear(nextLeap)) nextLeap++;
-
-      const totalSec = (leap ? 366 : 365) * 86400;
-
-      area.innerHTML = `
-        <div class="highlight-banner" style="background: ${leap ? "var(--success-soft)" : "var(--surface-alt)"}; border-color: ${leap ? "rgba(22, 163, 74, 0.35)" : "var(--border)"};">
-          <div>
-            <div class="highlight-banner-title">${y}</div>
-            <div class="highlight-banner-val" style="color: ${leap ? "var(--success)" : "var(--text)"};">${leap ? t("leapYes") : t("leapNo")}</div>
-          </div>
-        </div>
-        ${renderKvRows([
-          { key: t("leapRuleLabel"), val: ruleDesc, copy: false },
-          { key: t("leapSecondsLabel"), val: totalSec.toLocaleString(), copyVal: totalSec },
-          { key: t("leapPrevNext"), val: `${prevLeap}  /  ${nextLeap}`, copy: false }
-        ])}
-      `;
-
-      let stripHtml = "";
-      for (let yr = y - 6; yr <= y + 9; yr++) {
-        if (yr < 1) continue;
-        const yrLeap = isLeapYear(yr);
-        stripHtml += `<div class="year-pill ${yrLeap ? "is-leap" : ""} ${yr === y ? "selected" : ""}" data-leap-year="${yr}">${yr}${yrLeap ? " ★" : ""}</div>`;
-      }
-      strip.innerHTML = stripHtml;
-    }
-
-    // ==================== LANGUAGE & THEME ====================
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem("epoch_lang", lang);
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        if (I18N[lang][key]) el.setAttribute("placeholder", I18N[lang][key]);
-      });
-
-      document.getElementById("toggleLiveText").textContent = isLiveRunning ? t("pause") : t("resume");
-      updateThemeLabel();
-
-      renderRefTable();
-      runTsToDate();
-      runDateToTs();
-      runDurationCalc();
-      runDateDiff();
-      runAddSub();
-      renderWeekStats();
-      runWeekDateLookup();
-      runWeekRevLookup();
-      renderWeekYearTable();
-      renderDoyProgress();
-      runDoyFromDate();
-      runDoyToDate();
-      populateCitySelect();
-      updateWorldClocks(new Date());
-      updateCountdownTick(new Date());
-      runLeapYearCheck();
-      if (document.getElementById("batchInput").value.trim()) runBatchConvert();
-    }
-
-    function updateThemeLabel() {
-      const isDark = document.documentElement.classList.contains("dark");
-      document.getElementById("themeText").textContent = isDark ? t("lightMode") : t("darkMode");
-    }
-
-    // Global Click Delegation
-    document.addEventListener("click", (e) => {
-      const removeZoneBtn = e.target.closest("[data-remove-zone]");
-      if (removeZoneBtn) {
-        const zId = removeZoneBtn.getAttribute("data-remove-zone");
-        if (activeCityIds.length > 1) {
-          activeCityIds = activeCityIds.filter(id => id !== zId);
-          saveActiveCities();
-          renderWorldClockCards(new Date());
-        }
-        return;
-      }
-      const copyTarget = e.target.closest("[data-copy]");
-      if (copyTarget) {
-        const val = copyTarget.getAttribute("data-copy");
-        if (val) copyText(val, copyTarget.classList.contains("copy-mini") ? copyTarget : null);
-        return;
-      }
-      const leapPill = e.target.closest("[data-leap-year]");
-      if (leapPill) {
-        document.getElementById("leapYearInput").value = leapPill.getAttribute("data-leap-year");
-        runLeapYearCheck();
-      }
-    });
-
-    // ==================== INITIALIZATION ====================
-    window.addEventListener("DOMContentLoaded", () => {
-      if (localStorage.getItem("epoch_theme") === "dark") {
-        document.documentElement.classList.add("dark");
-      }
-
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        document.documentElement.classList.toggle("dark");
-        localStorage.setItem("epoch_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-        updateThemeLabel();
-      });
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-      });
-
-      document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.addEventListener("click", () => switchTab(tab.dataset.tab));
-      });
-
-      document.getElementById("heroWeekBadge").addEventListener("click", () => switchTab("tab-week"));
-      document.getElementById("heroDoyBadge").addEventListener("click", () => switchTab("tab-doy"));
-
-      // Live controls
-      document.getElementById("copyLiveSecBtn").addEventListener("click", () => {
-        copyText(document.getElementById("liveEpochSec").textContent);
-      });
-      document.getElementById("copyLiveMsBtn").addEventListener("click", () => {
-        copyText(document.getElementById("liveEpochMs").textContent);
-      });
-      document.getElementById("toggleLiveBtn").addEventListener("click", () => {
-        isLiveRunning = !isLiveRunning;
-        document.getElementById("liveDot").classList.toggle("paused", !isLiveRunning);
-        document.getElementById("toggleLiveText").textContent = isLiveRunning ? t("pause") : t("resume");
-      });
-
-      // Default field values
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      const curIso = getISOWeekInfo(y, m, d);
-
-      document.getElementById("tsInput").value = Math.floor(now.getTime() / 1000);
-      fillDateFields("d2t", now, false, true);
-      fillDateFields("diffS", new Date(y, now.getMonth(), 1, 0, 0, 0), false, true);
-      fillDateFields("diffE", now, false, true);
-      fillDateFields("as", now, false, true);
-
-      fillDateFields("wk", now, false, false);
-      document.getElementById("wkRevYear").value = curIso.isoYear;
-      document.getElementById("wkRevNum").value = curIso.weekNo;
-      document.getElementById("wkTableYear").value = curIso.isoYear;
-
-      fillDateFields("doy", now, false, false);
-      document.getElementById("doyRevYear").value = y;
-      document.getElementById("doyRevNum").value = getDayOfYear(y, m, d);
-
-      fillDateFields("cd", new Date(y + 1, 0, 1, 0, 0, 0), false, true);
-      document.getElementById("leapYearInput").value = y;
-
-      // Tab 1 Listeners
-      document.getElementById("tsNowBtn").addEventListener("click", () => {
-        document.getElementById("tsInput").value = Math.floor(Date.now() / 1000);
-        runTsToDate();
-      });
-      document.getElementById("tsConvertBtn").addEventListener("click", runTsToDate);
-      document.getElementById("tsInput").addEventListener("input", runTsToDate);
-
-      document.getElementById("d2tNowBtn").addEventListener("click", () => {
-        fillDateFields("d2t", new Date(), document.getElementById("dateToTsTz").value === "utc", true);
-        runDateToTs();
-      });
-      document.getElementById("d2tZeroBtn").addEventListener("click", () => {
-        document.getElementById("d2tHour").value = 0;
-        document.getElementById("d2tMin").value = 0;
-        document.getElementById("d2tSec").value = 0;
-        runDateToTs();
-      });
-      document.getElementById("d2tConvertBtn").addEventListener("click", runDateToTs);
-      document.getElementById("dateToTsTz").addEventListener("change", runDateToTs);
-      document.getElementById("refTz").addEventListener("change", renderRefTable);
-
-      document.getElementById("durConvertBtn").addEventListener("click", runDurationCalc);
-      document.getElementById("durInput").addEventListener("input", runDurationCalc);
-      document.querySelectorAll(".dur-preset").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.getElementById("durInput").value = btn.dataset.sec;
-          runDurationCalc();
-        });
-      });
-
-      document.getElementById("batchSampleBtn").addEventListener("click", () => {
-        const s = Math.floor(Date.now() / 1000);
-        document.getElementById("batchInput").value = [s, s * 1000, 1700000000, "2026-11-30 15:30:00", "2027-01-01"].join("\n");
-        runBatchConvert();
-      });
-      document.getElementById("batchRunBtn").addEventListener("click", runBatchConvert);
-      document.getElementById("batchTz").addEventListener("change", runBatchConvert);
-      document.getElementById("codeSearch").addEventListener("input", renderSnippets);
-
-      // Tab 2 Listeners
-      document.getElementById("diffStartNowBtn").addEventListener("click", () => {
-        fillDateFields("diffS", new Date(), document.getElementById("diffTz").value === "utc", true);
-        runDateDiff();
-      });
-      document.getElementById("diffStartMidnightBtn").addEventListener("click", () => {
-        document.getElementById("diffSHour").value = 0;
-        document.getElementById("diffSMin").value = 0;
-        document.getElementById("diffSSec").value = 0;
-        runDateDiff();
-      });
-      document.getElementById("diffEndNowBtn").addEventListener("click", () => {
-        fillDateFields("diffE", new Date(), document.getElementById("diffTz").value === "utc", true);
-        runDateDiff();
-      });
-      document.getElementById("diffEndEndDayBtn").addEventListener("click", () => {
-        document.getElementById("diffEHour").value = 23;
-        document.getElementById("diffEMin").value = 59;
-        document.getElementById("diffESec").value = 59;
-        runDateDiff();
-      });
-      document.getElementById("diffSwapBtn").addEventListener("click", () => {
-        ["Year", "Month", "Day", "Hour", "Min", "Sec"].forEach(f => {
-          const sEl = document.getElementById(`diffS${f}`);
-          const eEl = document.getElementById(`diffE${f}`);
-          [sEl.value, eEl.value] = [eEl.value, sEl.value];
-        });
-        runDateDiff();
-      });
-      document.getElementById("diffCalcBtn").addEventListener("click", runDateDiff);
-      document.getElementById("diffTz").addEventListener("change", runDateDiff);
-      document.getElementById("diffIncludeEnd").addEventListener("change", runDateDiff);
-
-      document.getElementById("addSubNowBtn").addEventListener("click", () => {
-        fillDateFields("as", new Date(), document.getElementById("addSubTz").value === "utc", true);
-        runAddSub();
-      });
-      document.getElementById("addSubCalcBtn").addEventListener("click", runAddSub);
-      document.getElementById("addSubTz").addEventListener("change", runAddSub);
-      document.getElementById("addSubOp").addEventListener("change", runAddSub);
-
-      // Tab 3 Listeners (Week Numbers)
-      document.getElementById("wkDateTodayBtn").addEventListener("click", () => {
-        fillDateFields("wk", new Date(), false, false);
-        runWeekDateLookup();
-      });
-      document.getElementById("wkDateCalcBtn").addEventListener("click", runWeekDateLookup);
-      document.getElementById("wkRevCalcBtn").addEventListener("click", runWeekRevLookup);
-      document.getElementById("wkTablePrevYear").addEventListener("click", () => {
-        document.getElementById("wkTableYear").value = Number(document.getElementById("wkTableYear").value) - 1;
-        renderWeekYearTable();
-      });
-      document.getElementById("wkTableNextYear").addEventListener("click", () => {
-        document.getElementById("wkTableYear").value = Number(document.getElementById("wkTableYear").value) + 1;
-        renderWeekYearTable();
-      });
-      document.getElementById("wkTableCurYear").addEventListener("click", () => {
-        document.getElementById("wkTableYear").value = new Date().getFullYear();
-        renderWeekYearTable();
-      });
-      document.getElementById("wkTableYear").addEventListener("change", renderWeekYearTable);
-
-      // Tab 4 Listeners (Day of Year)
-      document.getElementById("doyTodayBtn").addEventListener("click", () => {
-        fillDateFields("doy", new Date(), false, false);
-        runDoyFromDate();
-      });
-      document.getElementById("doyCalcBtn").addEventListener("click", runDoyFromDate);
-      document.getElementById("doyRevCalcBtn").addEventListener("click", runDoyToDate);
-
-      // Tab 5 Listeners (Analog World Clock Cards)
-      document.getElementById("wcAddCityBtn").addEventListener("click", () => {
-        const val = document.getElementById("wcCitySelect").value;
-        if (val && !activeCityIds.includes(val)) {
-          activeCityIds.push(val);
-          saveActiveCities();
-          renderWorldClockCards(document.getElementById("tzLiveMode").checked ? new Date() : undefined);
-          if (!document.getElementById("tzLiveMode").checked) applyCustomTzInput();
-        }
-      });
-
-      document.getElementById("wcResetBtn").addEventListener("click", () => {
-        activeCityIds = [...DEFAULT_CITY_IDS];
-        saveActiveCities();
-        document.getElementById("tzCustomInput").value = "";
-        document.getElementById("tzErrorArea").innerHTML = "";
-        document.getElementById("tzLiveMode").checked = true;
-        renderWorldClockCards(new Date());
-      });
-
-      document.getElementById("tzLiveMode").addEventListener("change", (e) => {
-        if (e.target.checked) {
-          document.getElementById("tzErrorArea").innerHTML = "";
-          updateWorldClocks(new Date());
-        } else {
-          applyCustomTzInput();
-        }
-      });
-      document.getElementById("tzApplyBtn").addEventListener("click", applyCustomTzInput);
-      document.getElementById("tzInputBasis").addEventListener("change", () => {
-        if (!document.getElementById("tzLiveMode").checked) applyCustomTzInput();
-      });
-
-      // Tab 6 Listeners (Countdown & Leap Year)
-      document.querySelectorAll(".cd-preset").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const cur = new Date();
-          const useUtc = document.getElementById("cdTz").value === "utc";
-          let target;
-          const p = btn.dataset.preset;
-          if (p === "1h") target = new Date(cur.getTime() + 3600 * 1000);
-          else if (p === "eod") target = useUtc
-            ? new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth(), cur.getUTCDate() + 1, 0, 0, 0))
-            : new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 0, 0, 0);
-          else if (p === "eom") target = useUtc
-            ? new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth() + 1, 0, 23, 59, 59))
-            : new Date(cur.getFullYear(), cur.getMonth() + 1, 0, 23, 59, 59);
-          else target = useUtc
-            ? new Date(Date.UTC(cur.getUTCFullYear() + 1, 0, 1, 0, 0, 0))
-            : new Date(cur.getFullYear() + 1, 0, 1, 0, 0, 0);
-          fillDateFields("cd", target, useUtc, true);
-          updateCountdownTick(new Date());
-        });
-      });
-      document.getElementById("cdTz").addEventListener("change", () => updateCountdownTick(new Date()));
-
-      document.getElementById("leapThisYearBtn").addEventListener("click", () => {
-        document.getElementById("leapYearInput").value = new Date().getFullYear();
-        runLeapYearCheck();
-      });
-      document.getElementById("leapCheckBtn").addEventListener("click", runLeapYearCheck);
-      document.getElementById("leapYearInput").addEventListener("input", runLeapYearCheck);
-
-      renderSnippets();
-      renderWorldClockCards(new Date());
-      applyLanguage(currentLang);
-      updateLiveClock();
-      setInterval(updateLiveClock, 100);
-    });
-  </script>
-</body>
-</html>
+        lblHour: "
